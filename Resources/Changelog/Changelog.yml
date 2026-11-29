@@ -13356,3 +13356,37 @@ Entries:
   id: 6605
   time: '2026-11-27T23:14:51.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2220
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        Wells, sinks and toilets in the wastes now give dirty water that tastes
+        bad RP-only (DOES NOT apply to Vault or Enclave) Placebo and non
+        mechanic. `MisfitsWaterDirtyPlacebo` new prototype to not replace
+        existing prototype.
+    - type: Tweak
+      message: >-
+        Changed default N14 water treatment machines to only make clean water
+        while they have power, additionally broken water treatment machines can
+        be repaired with a welder, steel, cable and a screwdriver after steel
+        sheets & cable is added.
+    - type: Tweak
+      message: >-
+        Boil dirty water to make it clean water. CHARCOAL WILL no longer work to
+        'purify' dirty water.
+    - type: Tweak
+      message: >-
+        Dirty water itself makes your OCs 'sick', but it is a flavor RP
+        introduction, so no mechanical +/-
+    - type: Add
+      message: >-
+        WELLS now freeze when it SNOWS, you're like 'huh thats not how it
+        works', well we'll use cryosuction phenomena to assist it. Logic and
+        rationale in Fallout??
+    - type: Add
+      message: >-
+        Admins can mark a water plant on the map with waterplantmarker in
+        console.
+  id: 6606
+  time: '2026-11-29T01:09:06.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2226

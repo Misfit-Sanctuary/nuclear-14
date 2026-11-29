@@ -52,6 +52,8 @@ public enum WastelandMapTrackedBlipKind : byte
     ScoutForce, // #Cythisiax Added - rough spot where scouts saw an enemy force
     ScoutDugIn, // #Cythisiax Added - enemy force that has sat in one area long enough to dig in
     ScoutBase, // #Cythisiax Added - enemy faction is mostly at home in their base
+    WaterPlantOffline, // #Cythisiax Added - water plant site with no machine running
+    WaterPlantOnline, // #Cythisiax Added - water plant site with at least one powered machine
 }
 
 [Serializable, NetSerializable]

@@ -747,6 +747,13 @@ public sealed class MapViewerControl : Control
                 handle.DrawCircle(markerPos, 4f, Color.Black);
                 handle.DrawCircle(markerPos, 2f, Color.White);
                 break;
+            // #Cythisiax Added - water plants show as a water drop on the map
+            case WastelandMapTrackedBlipKind.WaterPlantOffline:
+            case WastelandMapTrackedBlipKind.WaterPlantOnline:
+                DrawDiamond(handle, markerPos + new Vector2(0f, -7f), 8f, color);
+                handle.DrawCircle(markerPos + new Vector2(0f, 3f), 8f, color);
+                handle.DrawCircle(markerPos + new Vector2(0f, 3f), 3f, Color.White);
+                break;
             // End Misfits Add
         }
     }
@@ -957,6 +964,8 @@ public sealed class MapViewerControl : Control
             WastelandMapTrackedBlipKind.ScoutForce => new Color(1f, 0.25f, 0.2f, 1f), // #Cythisiax Added - enemy sighting red
             WastelandMapTrackedBlipKind.ScoutDugIn => new Color(1f, 0.75f, 0.2f, 1f), // #Cythisiax Added - dug in amber
             WastelandMapTrackedBlipKind.ScoutBase => new Color(0.7f, 0.7f, 0.7f, 1f), // #Cythisiax Added - quiet grey for an enemy at home
+            WastelandMapTrackedBlipKind.WaterPlantOffline => new Color(0.5f, 0.58f, 0.66f, 1f), // #Cythisiax Added - grey when no machine is running
+            WastelandMapTrackedBlipKind.WaterPlantOnline => new Color(0.2f, 0.75f, 1f, 1f), // #Cythisiax Added - blue when water is being made
             // End Misfits Add
             _ => new Color(0.98f, 0.84f, 0.15f, 0.95f),
         };
