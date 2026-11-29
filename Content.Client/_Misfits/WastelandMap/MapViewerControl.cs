@@ -74,6 +74,12 @@ public sealed class MapViewerControl : Control
     // Zoom: 1.0 = fit to window. Values > 1 are zoomed in.
     private float _zoom = 1f;
 
+    // #Cythisiax Added - pins shrink when the whole map is squeezed into a small window so they don't cover it.
+    // Full size once the map is drawn about 1600 wide (zoomed in), never smaller than 55%.
+    private const float PinFullSizeWidth = 1600f;
+    private const float PinMinScale = 0.55f;
+    private float _pinScale = 1f;
+
     // Pan offset in UI pixels from the centered position.
     private Vector2 _pan = Vector2.Zero;
 
@@ -506,11 +512,18 @@ public sealed class MapViewerControl : Control
         handle.DrawTextureRect(_texture, UIBox2.FromDimensions(x, y, drawW, drawH));
         DrawRegions(handle, x, y, drawW, drawH); // #Cythisiax Added - area boxes sit under every marker
 
+        // #Cythisiax Added - how big pins are for this zoom
+        _pinScale = Math.Clamp(MathF.Sqrt(drawW / PinFullSizeWidth), PinMinScale, 1f);
+        var mapTransform = handle.GetTransform();
+
         if (TryGetPlayerUv(out var playerUv))
         {
             var markerX = x + playerUv.X * drawW;
             var markerY = y + playerUv.Y * drawH;
-            DrawMarker(handle, new Vector2(markerX, markerY));
+            var playerPos = new Vector2(markerX, markerY);
+            SetPinTransform(handle, playerPos, mapTransform); // #Cythisiax Added - shrink the player marker with the pins
+            DrawMarker(handle, playerPos);
+            handle.SetTransform(mapTransform);
         }
 
         foreach (var blip in _trackedBlips)
@@ -521,7 +534,9 @@ public sealed class MapViewerControl : Control
             var blipX = x + uv.X * drawW;
             var blipY = y + uv.Y * drawH;
             var blipPos = new Vector2(blipX, blipY);
+            SetPinTransform(handle, blipPos, mapTransform); // #Cythisiax Added - pin drawn smaller when zoomed out
             DrawTrackedHolotagMarker(handle, blipPos, blip.Kind);
+            handle.SetTransform(mapTransform); // #Cythisiax Added - label text stays full size so it stays readable
             DrawTrackedHolotagLabel(handle, blipPos, blip.Label, blip.Kind);
         }
 
@@ -604,6 +619,19 @@ public sealed class MapViewerControl : Control
         var v = 1f - (position.Y - _worldBounds.Bottom) / _worldBounds.Height;
         uv = new Vector2(u, v);
         return u >= 0f && u <= 1f && v >= 0f && v <= 1f;
+    }
+
+    // #Cythisiax Added - scales whatever is drawn next around the pin's own spot, so it shrinks in place
+    private void SetPinTransform(DrawingHandleScreen handle, Vector2 pinPos, Matrix3x2 mapTransform)
+    {
+        if (_pinScale >= 1f)
+            return;
+
+        handle.SetTransform(
+            Matrix3x2.CreateTranslation(-pinPos) *
+            Matrix3x2.CreateScale(_pinScale) *
+            Matrix3x2.CreateTranslation(pinPos) *
+            mapTransform);
     }
 
     private void DrawMarker(DrawingHandleScreen handle, Vector2 markerPos)
@@ -763,7 +791,7 @@ public sealed class MapViewerControl : Control
         if (string.IsNullOrWhiteSpace(label))
             return;
 
-        var labelPos = markerPos + new Vector2(14f, -14f);
+        var labelPos = markerPos + new Vector2(14f, -14f) * _pinScale; // #Cythisiax Edited - label hugs the smaller pin
         var textDimensions = handle.GetDimensions(_blipLabelFont, label, 1f);
         var padding = new Vector2(4f, 2f); // #Misfits Tweak - tighter padding for smaller font
         var rectTopLeft = labelPos - padding;
