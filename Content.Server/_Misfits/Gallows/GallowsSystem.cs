@@ -77,15 +77,6 @@ public sealed class GallowsSystem : SharedGallowsSystem
                         hideLog: true, ignoreActionBlocker: true);
                 }
             }
-
-            if (now >= gallows.NextCoughBloodTime)
-            {
-                gallows.NextCoughBloodTime = now + gallows.CoughBloodCooldown;
-
-                _chat.TrySendInGameICMessage(victim, Loc.GetString("gallows-struggle-blood"), InGameICChatType.Emote,
-                    ChatTransmitRange.Normal, hideLog: true, ignoreActionBlocker: true);
-                _bloodstream.TryModifyBloodLevel(victim, -gallows.CoughBloodAmount);
-            }
         }
     }
 
@@ -185,7 +176,6 @@ public sealed class GallowsSystem : SharedGallowsSystem
         var now = _timing.CurTime;
         ent.Comp.Hanging = true;
         ent.Comp.NextStruggleTime = now + ent.Comp.StruggleCooldown;
-        ent.Comp.NextCoughBloodTime = now + ent.Comp.CoughBloodCooldown;
 
         args.Handled = true;
     }

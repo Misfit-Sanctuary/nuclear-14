@@ -1,11 +1,11 @@
-﻿# Misfits - Psychiatric / pain-management chemistry reactions
+﻿#  - Psychiatric / pain-management chemistry reactions
 
 # ============================================================================
 # PSYCHIATRIC / HALLUCINATION TREATMENT
 # ============================================================================
 
 - type: reaction
-  id: MisfitsClearhead
+  id: Clearhead
   reactants:
     Fixer:
       amount: 2
@@ -16,30 +16,30 @@
     Water:
       amount: 1
   products:
-    MisfitsClearhead: 3
+    Clearhead: 5
 
 - type: reaction
-  id: MisfitsChlorpromazine
+  id: Chlorpromazine
   minTemp: 330
   reactants:
-    MisfitsClearhead:
+    Clearhead:
       amount: 2
     Haloperidol:
       amount: 2
     Pax:
       amount: 1
-    MisfitsCalmex:
+    Calmex:
       amount: 1
     Antiseptic:
       amount: 1
   products:
-    MisfitsChlorpromazine: 2
+    Chlorpromazine: 7
 
 - type: reaction
-  id: MisfitsLucidine
+  id: Lucidine
   minTemp: 340
   reactants:
-    MisfitsChlorpromazine:
+    Chlorpromazine:
       amount: 2
     Fixer:
       amount: 2
@@ -48,15 +48,15 @@
     Epoetine:
       amount: 1
   products:
-    MisfitsLucidine: 2
+    Lucidine: 7
 
 - type: reaction
-  id: MisfitsPsychocline
+  id: Psychocline
   minTemp: 345
   reactants:
-    MisfitsLucidine:
+    Lucidine:
       amount: 2
-    MisfitsCalmex:
+    Calmex:
       amount: 2
     Antidote:
       amount: 2
@@ -65,13 +65,13 @@
     Pax:
       amount: 1
   products:
-    MisfitsPsychocline: 2
+    Psychocline: 9
 
 - type: reaction
-  id: MisfitsNeurostatic
+  id: Neurostatic
   minTemp: 360
   reactants:
-    MisfitsPsychocline:
+    Psychocline:
       amount: 2
     Promethine:
       amount: 2
@@ -82,71 +82,71 @@
     Silicon:
       amount: 1
   products:
-    MisfitsNeurostatic: 2
+    Neurostatic: 9
 
 # ============================================================================
 # PAIN MANAGEMENT
 # ============================================================================
 
 - type: reaction
-  id: MisfitsAnodyne
+  id: Anodyne
   reactants:
-    MisfitsWillowbark:
+    Willowbark:
       amount: 2
     Antiseptic:
       amount: 1
     Water:
       amount: 1
   products:
-    MisfitsAnodyne: 2
+    Anodyne: 4
 
 - type: reaction
-  id: MisfitsAnalgesine
+  id: Analgesine
   minTemp: 325
   reactants:
-    MisfitsAnodyne:
+    Anodyne:
       amount: 2
     Fixer:
       amount: 1
     Ethanol:
       amount: 1
   products:
-    MisfitsAnalgesine: 2
+    Analgesine: 4
 
 - type: reaction
-  id: MisfitsNerveblock
+  id: Nerveblock
   minTemp: 340
   reactants:
-    MisfitsAnalgesine:
+    Analgesine:
       amount: 2
-    MisfitsCalmex:
+    Calmex:
       amount: 1
     Epoetine:
       amount: 1
     Antiseptic:
       amount: 1
   products:
-    MisfitsNerveblock: 2
+    Nerveblock: 5
 
 - type: reaction
-  id: MisfitsTraumadol
+  id: Traumadol
   reactants:
-    MisfitsAnalgesine:
+    Analgesine:
       amount: 2
-    HealingMixture:
+    Stimpak:
       amount: 2
     HealingPowder:
       amount: 1
     Antiseptic:
       amount: 1
   products:
-    MisfitsTraumadol: 2
+    Traumadol: 6
 
 - type: reaction
-  id: MisfitsAnesthezine
+  id: Anesthezine
   minTemp: 345
   reactants:
-    MisfitsNerveblock:
+    Nerveblock:
       amount: 2
     ChloralHydrate:
       amount: 2
@@ -155,13 +155,13 @@
     Pax:
       amount: 1
   products:
-    MisfitsAnesthezine: 2
+    Anesthezine: 6
 
 - type: reaction
-  id: MisfitsNeuroblock
+  id: Neuroblock
   minTemp: 360
   reactants:
-    MisfitsNerveblock:
+    Nerveblock:
       amount: 2
     Promethine:
       amount: 1
@@ -170,19 +170,19 @@
     Phalanximine:
       amount: 2
   products:
-    MisfitsNeuroblock: 2
+    Neuroblock: 7
 
 # ============================================================================
 # CROSS-SPECIALTY ENDGAME
 # ============================================================================
 
 - type: reaction
-  id: MisfitsNeuroreguline
+  id: Neuroreguline
   minTemp: 370
   reactants:
-    MisfitsNeurostatic:
+    Neurostatic:
       amount: 2
-    MisfitsNeuroblock:
+    Neuroblock:
       amount: 2
     Promethine:
       amount: 2
@@ -191,33 +191,33 @@
     Phalanximine:
       amount: 1
   products:
-    MisfitsNeuroreguline: 2
+    Neuroreguline: 8
 
 # ============================================================================
 # CHEAP CLINICAL NARC PRECURSOR
 # ============================================================================
 
 - type: reaction
-  id: MisfitsVigilazine
+  id: Vigilazine
   reactants:
     Ephedrine:
       amount: 2
     Water:
       amount: 1
-    Pax:
+    Fixer:
       amount: 1
   products:
-    MisfitsVigilazine: 2
+    Vigilazine: 4
 
 # ============================================================================
 # NARC ROUTINE MAINTENANCE
 # ============================================================================
 
 - type: reaction
-  id: MisfitsWakeguard
+  id: Wakeguard
   minTemp: 325
   reactants:
-    MisfitsVigilazine:
+    Vigilazine:
       amount: 2
     Ephedrine:
       amount: 1
@@ -228,19 +228,19 @@
     Antiseptic:
       amount: 1
   products:
-    MisfitsWakeguard: 2
+    Wakeguard: 6
 
 # ============================================================================
 # SPECIALIST LONG-DURATION NARC TREATMENT
 # ============================================================================
 
 - type: reaction
-  id: MisfitsSomnoreguline
+  id: Somnoreguline
   minTemp: 355
   reactants:
-    MisfitsWakeguard:
+    Wakeguard:
       amount: 2
-    MisfitsClearwake:
+    Clearwake:
       amount: 1
     Ephedrine:
       amount: 2
@@ -253,4 +253,4 @@
     Phalanximine:
       amount: 1
   products:
-    MisfitsSomnoreguline: 2
+    Somnoreguline: 10

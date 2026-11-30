@@ -13,7 +13,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobBrahmin
-      
+
 - type: entity
   name: Chicken Spawner
   id: N14SpawnMobChicken
@@ -28,7 +28,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobChicken
-      
+
 - type: entity
   name: Bighorner Spawner
   id: N14SpawnMobBighorner
@@ -43,7 +43,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobBighorner
-      
+
 - type: entity
   name: Radstag Spawner
   id: N14SpawnMobRadstag
@@ -133,7 +133,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRabbit
-      
+
 #MARK: Hostile Animals
 - type: entity
   name: Molerat Spawner
@@ -179,7 +179,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRadhog
-      
+
 - type: entity
   name: Feral Dog Spawner
   id: N14SpawnMobFeralDog
@@ -194,7 +194,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobDogFeral
-      
+
 - type: entity
   name: Gecko Spawner
   id: N14SpawnMobGecko
@@ -254,7 +254,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobNightstalkerCub
-      
+
 - type: entity
   name: Nightstalker Spawner
   id: N14SpawnMobNightstalker
@@ -269,7 +269,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobNightstalker
-      
+
 - type: entity
   name: Yao Guai Spawner
   id: N14SpawnMobYaoguai
@@ -300,7 +300,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobDeathclaw
-      
+
 - type: entity
   name: Deathclaw Albino Spawner
   id: N14SpawnMobDeathclawAlbino
@@ -315,7 +315,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobDeathclawAlbino
-      
+
 - type: entity
   name: Deathclaw Metal Spawner
   id: N14SpawnMobDeathclawMetal
@@ -330,7 +330,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobDeathclawMetal
-      
+
 - type: entity
   name: Lurker Spawner
   id: N14SpawnMobLurker
@@ -361,7 +361,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobBloatfly
-      
+
 - type: entity
   name: Giant Ant Spawner
   id: N14SpawnMobGiantAnt
@@ -376,7 +376,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobGiantAnt
-      
+
 - type: entity
   name: Giant Fire Ant Spawner
   id: N14SpawnMobGiantFireAnt
@@ -391,7 +391,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobGiantFireAnt
-      
+
 - type: entity
   name: Radroach Spawner
   id: N14SpawnMobRadroach
@@ -406,7 +406,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRadroach
-      
+
 - type: entity
   name: Radscorpion Spawner
   id: N14SpawnMobRadscorpion
@@ -421,7 +421,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRadscorpion
-      
+
 - type: entity
   name: Barkscorpion Spawner
   id: N14SpawnMobRadscorpionBark
@@ -436,7 +436,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRadscorpionBark
-      
+
 - type: entity
   name: Cazador Spawner
   id: N14SpawnMobCazador
@@ -503,7 +503,7 @@
       - N14MobRaiderSkrimishersawnoff
       - N14MobRaiderSkrimisherautoshotgun
       - N14MobRaiderSkrimishershotgun
-      
+
 - type: entity
   name: Locusts Spawner - Hivelord
   id: N14SpawnMobRaiderBoss
@@ -707,7 +707,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobGhoulFeral
-      
+
 - type: entity
   name: Feral Ghoul Reaver Spawner
   id: N14SpawnMobFeralGhoulReaver
@@ -722,7 +722,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobGhoulFeralReaver
-      
+
 - type: entity
   name: Feral Ghoul Rotter Spawner
   id: N14SpawnMobFeralGhoulRotter
@@ -737,7 +737,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobGhoulFeralRotter
-      
+
 - type: entity
   name: Maypole Spawner
   id: N14SpawnMobGhoulMaypole
@@ -768,7 +768,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotAssaultronHostile
-      
+
 - type: entity
   name: Protectron Spawner
   id: N14SpawnMobProtectron
@@ -783,7 +783,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotProtectronHostile
-      
+
 - type: entity
   name: Protectron Builder Spawner
   id: N14SpawnMobProtectronBuilder
@@ -798,7 +798,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotProtectronBuilderHostile
-      
+
 - type: entity
   name: Protectron Fire Spawner
   id: N14SpawnMobProtectronFire
@@ -813,7 +813,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotProtectronFireHostile
-      
+
 - type: entity
   name: Protectron Police Spawner
   id: N14SpawnMobProtectronPoliceHostile
@@ -828,7 +828,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotProtectronPoliceHostile
-      
+
 - type: entity
   name: Mr Handy Spawner
   id: N14SpawnMobMrHandyClaw
@@ -843,7 +843,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotMrHandyClaw
-      
+
 - type: entity
   name: Mr Handy Gun Spawner
   id: N14SpawnMobMrHandyGun
@@ -858,7 +858,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotMrHandyGun
-      
+
 - type: entity
   name: Mr Handy Saw Spawner
   id: N14SpawnMobMrHandySaw
@@ -873,7 +873,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotMrHandySaw
-      
+
 - type: entity
   name: Mr Gutsy Spawner
   id: N14SpawnMobMrHandyGutsy
@@ -888,7 +888,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotMrHandyGutsy
-      
+
 - type: entity
   name: Robobrain Spawner
   id: N14SpawnMobRobobrain
@@ -903,7 +903,7 @@
   - type: ConditionalSpawner
     prototypes:
       - N14MobRobotRobobrain
-      
+
 - type: entity
   name: Eyebot Spawner
   id: N14SpawnMobEyebot
@@ -1123,7 +1123,7 @@
       - N14MobNPCCaravanMercFal
       - N14MobNPCCaravanMerc10SMG
       - N14MobNPCCaravanMercM14
-      - N14MobNPCCaravanMercSniper 
+      - N14MobNPCCaravanMercSniper
       - N14MobNPCCaravanMercWebley
       - N14MobNPCCaravanMerc9Pistol
       - N14MobNPCCaravanMerc357Revolver
