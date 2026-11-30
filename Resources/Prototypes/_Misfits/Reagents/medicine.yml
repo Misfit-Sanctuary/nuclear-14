@@ -685,6 +685,8 @@
         - penicillin-7
       - !type:ChemVomit
         probability: 0.005
+      - !type:ModifyFeralization
+        delta: -7.5
 
 - type: reagent
   id: PrussianBlue
@@ -755,15 +757,15 @@
       - !type:HealthChange
         damage:
           groups:
-            Brute: -0.75
-            Burn: -0.75
+            Brute: -1.75
+            Burn: -1.75
           types:
             Poison: -0.5
             Radiation: -0.25
       - !type:ModifyBleedAmount
         amount: 0.1
       - !type:ModifyFeralization
-        delta: -0.5
+        delta: -2.5
 
 - type: reagent
   id: HealingSalve
@@ -797,10 +799,22 @@
       - !type:HealthChange
         damage:
           groups:
-            Brute: -2
-            Burn: -3.5
+            Burn: -2
+          types:
+            Slash: -2 # This is 0.5/s worse than a puncturase/lacerinol mixture.
+            Piercing: -2
+            Blunt: -0.5
       - !type:ModifyBleedAmount
         amount: -0.25
+      - !type:HealthChange
+        conditions:
+        - !type:ReagentThreshold
+          min: 31
+        damage:
+          types:
+            Slash: 4
+            Piercing: 4
+            Blunt: 2
 
 # ============================================================================
 # COMBAT / PERFORMANCE CHEMS
