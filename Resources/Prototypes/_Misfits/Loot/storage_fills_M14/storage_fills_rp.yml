@@ -4122,7 +4122,7 @@
   components:
   - type: StorageFill
     contents:
-    # Currency: 12 choices, about 90.0% chance of one result
+    # Currency: 12 choices
     - id: N14CurrencyCap10
       prob: 0.2
       orGroup: Currency
@@ -4159,9 +4159,6 @@
     - id: N14CurrencyPrewarMoney500
       prob: 0.002
       orGroup: Currency
-    - id: N14EmptySlot
-      prob: 0.10
-      orGroup: Currency
 
 # ============================================================================
 # N14StorageFillSafePrewarFill
@@ -4180,10 +4177,7 @@
     - id: N14IDDoctor
       prob: 0.02
       orGroup: Documents
-    - id: N14EmptySlot
-      prob: 0.3
-      orGroup: Documents
-    # Currency: 7 choices, about 78.0% chance of one result
+    # Currency: 7 choices
     - id: N14CurrencyPrewarMoney10
       prob: 0.21
       orGroup: Currency
@@ -4204,9 +4198,6 @@
       orGroup: Currency
     - id: N14CurrencyCap500
       prob: 0.001
-      orGroup: Currency
-    - id: N14EmptySlot
-      prob: 0.14
       orGroup: Currency
     # Valuables: 1 choices, about 2.2% chance of one result
     - id: N14IngotGold5
