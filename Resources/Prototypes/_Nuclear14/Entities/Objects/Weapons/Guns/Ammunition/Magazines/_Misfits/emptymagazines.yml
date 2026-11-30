@@ -3,15 +3,15 @@
   id: !type:CreateVariants
     values: [N14MagazinePistol22lrEmpty, N14MagazineAmerican180DrumEmpty, N14MagazinePistol9mmEmpty,
              N14MagazineSMG9mmEmpty, N14MagazineSMG9mmDrumEmpty, N14MagazinePistol10mmEmpty, N14MagazineSMG10mmEmpty, N14MagazinePistol44Empty,
-             N14MagazineShotgun20Empty, Magazine545RifleEmpty, Magazine556RifleEmpty, Magazine762RifleEmpty, 
-             N14MagazinePistol45Empty, Magazine45SubMachineGunEmpty, Magazine308RifleSniperEmpty, MagazineOver308RifleSniperEmpty, Magazine762AmmoBeltEmpty, 
+             N14MagazineShotgun20Empty, Magazine545RifleEmpty, Magazine556RifleEmpty, Magazine762RifleEmpty,
+             N14MagazinePistol45Empty, Magazine45SubMachineGunEmpty, Magazine308RifleSniperEmpty, MagazineOver308RifleSniperEmpty, Magazine762AmmoBeltEmpty,
              Magazine308RifleEmpty, Magazine308RifleLongEmpty]
   suffix: empty
   parent: !type:CreateVariants
     values: [N14MagazinePistol22lr, N14MagazineAmerican180Drum, N14MagazinePistol9mm,
              N14MagazineSMG9mm, N14MagazineSMG9mmDrum, N14MagazinePistol10mm, N14MagazineSMG10mm, N14MagazinePistol44,
-             N14MagazineShotgun20, Magazine545Rifle, Magazine556Rifle, Magazine762Rifle, 
-             N14MagazinePistol45, Magazine45SubMachineGun, Magazine308RifleSniper, MagazineOver308RifleSniper, Magazine762AmmoBelt, 
+             N14MagazineShotgun20, Magazine545Rifle, Magazine556Rifle, Magazine762Rifle,
+             N14MagazinePistol45, Magazine45SubMachineGun, Magazine308RifleSniper, MagazineOver308RifleSniper, Magazine762AmmoBelt,
              Magazine308Rifle, Magazine308RifleLong]
   components:
   - type: BallisticAmmoProvider

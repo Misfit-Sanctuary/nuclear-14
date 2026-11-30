@@ -11,8 +11,8 @@
 # - Kebabs & Skewers
 # - Meat
 # - Rice
-# - Sushi 
- 
+# - Sushi
+
 # Breads & Sandwiches
 - type: microwaveMealRecipe
   id: MisfitsRecipeCabbageMeatBread
@@ -57,7 +57,7 @@
   solids:
     N14RedfishCutletRaw: 1
 
-# Deserts 
+# Deserts
 - type: microwaveMealRecipe
   id: MisfitsRecipeCarrotGummy
   name: Carrot Vitamin Gummy
@@ -168,7 +168,7 @@
   solids:
     N14FoodCannabisButter: 2
     MisfitsFoodChocolateBar: 2
-    N14FoodEggChicken: 3 
+    N14FoodEggChicken: 3
 
 - type: microwaveMealRecipe
   id: N14RecipeCannabisButter
@@ -195,7 +195,7 @@
   time: 5
   reagents:
     ExtractRazorgrainFlour: 5
-    N14MilkBrahmin: 5 
+    N14MilkBrahmin: 5
     Egg: 6
   solids:
     MisfitsFoodChocolateBar: 1
@@ -253,7 +253,7 @@
   result: MisfitsFoodMeatDumpling_Jet
   time: 5
   reagents:
-    MovespeedMixture: 5
+    Jet: 5
   solids:
     MisfitsFoodMeatDumpling: 1
     MaterialWoodPlank1: 1
@@ -282,7 +282,7 @@
     TableSalt: 5
   solids:
     FoodMeatCutletCooked: 1
-    
+
 - type: microwaveMealRecipe
   id: MisfitsRecipeMeatJerky2
   name: Meat Jerky
@@ -324,9 +324,9 @@
   solids:
     N14CookedFoodRiceBoiled: 1
 
-# Sushi 
+# Sushi
 - type: microwaveMealRecipe
-  id: MisfitsRecipeLegionSuperRaw 
+  id: MisfitsRecipeLegionSuperRaw
   name: Fried Legion Patriotic Roll
   result: MisfitsFoodSushiLegionSuperRaw
   time: 5
@@ -338,7 +338,7 @@
     MisfitsFoodSushiSpicyRaw: 1
 
 - type: microwaveMealRecipe
-  id: MisfitsRecipeSushiCheeseRaw 
+  id: MisfitsRecipeSushiCheeseRaw
   name: Fried Cream Cheese Sushi
   result: MisfitsFoodSushiCheeseRaw
   time: 5
@@ -350,7 +350,7 @@
     N14RedfishCutletRaw: 1
 
 - type: microwaveMealRecipe
-  id: MisfitsRecipeSushiCooked 
+  id: MisfitsRecipeSushiCooked
   name: Fried Simple Sushi
   result: MisfitsFoodSushiCooked
   time: 5
@@ -360,7 +360,7 @@
     N14RedfishCutletCooked: 1
 
 - type: microwaveMealRecipe
-  id: MisfitsRecipeSushiFishRaw 
+  id: MisfitsRecipeSushiFishRaw
   name: Fried Fish Sushi
   result: MisfitsFoodSushiFishRaw
   time: 5
@@ -370,7 +370,7 @@
     N14RedfishCutletRaw: 1
 
 - type: microwaveMealRecipe
-  id: MisfitsRecipeSushiMeatLargeRaw 
+  id: MisfitsRecipeSushiMeatLargeRaw
   name: Fried Large Sushi
   result: MisfitsFoodSushiMeatLargeRaw
   time: 10
@@ -404,7 +404,7 @@
     MisfitsFoodSushiNCRRaw: 1
 
 - type: microwaveMealRecipe
-  id: MisfitsRecipeSushiRaw 
+  id: MisfitsRecipeSushiRaw
   name: Simple Sushi
   result: MisfitsFoodSushiRaw
   time: 5
@@ -414,5 +414,5 @@
     N14RedfishCutletRaw: 1
 
 
-    
+
 

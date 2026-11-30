@@ -28,7 +28,7 @@
     - type: SliceableFood
       count: 6
       slice: N14CookedFoodBakedCannabisBrownie
-      
+
 - type: entity
   name: brownies
   parent: N14CookedFoodBakedBase
@@ -54,7 +54,7 @@
     - type: SliceableFood
       count: 6
       slice: FoodBakedBrownie
-      
+
 - type: entity
   name: cookie
   parent: N14CookedFoodBakedBase
@@ -63,7 +63,7 @@
   components:
     - type: Sprite
       state: COOKIE!!!
-      
+
 - type: entity
   name: chocolate chip pancake
   parent: N14CookedFoodBakedBase
@@ -103,7 +103,7 @@
     - type: Tag
       tags:
         - Pancake
-      
+
 
 #Shortcake Cookie: 1 butter slice, 5u ExtractRazorgrainFlour, 5u milk -> 5 sec
 - type: entity
@@ -195,7 +195,7 @@
     solutions:
       food:
         reagents:
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 5
         - ReagentId: Protein
           Quantity: 5

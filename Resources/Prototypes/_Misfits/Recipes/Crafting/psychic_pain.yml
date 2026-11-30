@@ -1,30 +1,27 @@
-﻿# Misfits - low-tech pain-treatment entry point
-#
-# Contains the Willowbark consumable entity, construction entry, and graph.
-#
-
-# ============================================================================
+﻿# ============================================================================
 # CONSUMABLE ENTITY
 # ============================================================================
 
 - type: entity
   parent: N14HealingPowder
-  id: MisfitsWillowbark
+  id: Willowbark
   name: willowbark analgesic
-  description: A bitter pouch of crushed wasteland herbs used to dull persistent pain.
+  description: A bitter tin of crushed wasteland herbs used to dull persistent pain.
   components:
   - type: Sprite
     sprite: _Nuclear14/Objects/Specific/Medical/ms13_medical_new.rsi
-    state: tin
+    layers:
+    - state: tin
+    - state: tin-fill
   - type: SolutionContainerManager
     solutions:
       food:
         maxVol: 10
         reagents:
-        - ReagentId: MisfitsWillowbark
+        - ReagentId: Willowbark
           Quantity: 10
   - type: Construction
-    graph: MisfitsWillowbark
+    graph: Willowbark
     node: willowbark
 
 # ============================================================================
@@ -33,8 +30,8 @@
 
 - type: construction
   name: willowbark analgesic
-  id: MisfitsWillowbark
-  graph: MisfitsWillowbark
+  id: Willowbark
+  graph: Willowbark
   startNode: start
   targetNode: willowbark
   category: construction-category-medical
@@ -50,7 +47,7 @@
 # ============================================================================
 
 - type: constructionGraph
-  id: MisfitsWillowbark
+  id: Willowbark
   start: start
   graph:
   - node: start
@@ -60,8 +57,7 @@
       - material: BrocFlower
       - material: XanderRoot
       - material: AgaveLeaf
-      - material: BrocFlower
         doAfter: 2
 
   - node: willowbark
-    entity: MisfitsWillowbark
+    entity: Willowbark
