@@ -111,59 +111,59 @@ reagent-desc-helix9 = An experimental Med-Tek cellular repair serum. Restores ge
 # PSYCHIATRIC AND HALLUCINATION TREATMENT
 # ============================================================================
 
-reagent-name-id: clearhead = clearhead
-reagent-desc-id: clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
+reagent-name-clearhead = clearhead
+reagent-desc-clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
 
 # Compatibility keys for the later psychiatric definition of MisfitsChlorpromazine.
-reagent-name-id: chlorpromazine = chlorpromazine
-reagent-desc-id: chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
+reagent-name-chlorpromazine = chlorpromazine
+reagent-desc-chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
 
-reagent-name-id: lucidine = lucidine
-reagent-desc-id: lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
+reagent-name-lucidine = lucidine
+reagent-desc-lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
 
-reagent-name-id: psychocline = psychocline
-reagent-desc-id: psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
+reagent-name-psychocline = psychocline
+reagent-desc-psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
 
-reagent-name-id: neurostatic = neurostatic
-reagent-desc-id: neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
+reagent-name-neurostatic = neurostatic
+reagent-desc-neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
 
 # ============================================================================
 # PAIN MANAGEMENT
 # ============================================================================
 
-reagent-name-id: willowbark = willowbark analgesic
-reagent-desc-id: willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
+reagent-name-willowbark = willowbark analgesic
+reagent-desc-willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
 
-reagent-name-id: anodyne = anodyne
-reagent-desc-id: anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
+reagent-name-anodyne = anodyne
+reagent-desc-anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
 
-reagent-name-id: analgesine = analgesine
-reagent-desc-id: analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
+reagent-name-analgesine = analgesine
+reagent-desc-analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
 
-reagent-name-id: nerveblock = nerveblock
-reagent-desc-id: nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
+reagent-name-nerveblock = nerveblock
+reagent-desc-nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
 
-reagent-name-id: traumadol = traumadol
-reagent-desc-id: traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
+reagent-name-traumadol = traumadol
+reagent-desc-traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
 
-reagent-name-id: anesthezine = anesthezine
-reagent-desc-id: anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
+reagent-name-anesthezine = anesthezine
+reagent-desc-anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
 
-reagent-name-id: neuroblock = neuroblock
-reagent-desc-id: neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
+reagent-name-neuroblock = neuroblock
+reagent-desc-neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
 
-reagent-name-id: neuroreguline = neuroreguline
-reagent-desc-id: neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
+reagent-name-neuroreguline = neuroreguline
+reagent-desc-neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
 
 # ============================================================================
 # NARCOLEPSY AND SLEEP MEDICINE
 # ============================================================================
 
-reagent-name-id: vigilazine = vigilazine
-reagent-desc-id: vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
+reagent-name-vigilazine = vigilazine
+reagent-desc-vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
 
-reagent-name-id: wakeguard = wakeguard
-reagent-desc-id: wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
+reagent-name-wakeguard = wakeguard
+reagent-desc-wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
 
-reagent-name-id: somnoreguline = somnoreguline
-reagent-desc-id: somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
+reagent-name-somnoreguline = somnoreguline
+reagent-desc-somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
