@@ -701,6 +701,19 @@
       - state: green
       - state: recruit
 
+- type: entity
+  parent: MisfitsSpawnPointNCRCadet
+  id: MisfitsSpawnPointNCRChiefRanger
+  name: NCR Chief Ranger
+  components:
+  - type: SpawnPoint
+    job_id: NCRChiefRanger
+  - type: Sprite
+    sprite: _Nuclear14/Markers/Jobs/rangers.rsi
+    layers:
+    - state: green
+    - state: veteran
+
 # NCR Office of Science and Industry (OSI) spawn points. # #Misfits Add
 # Spawn near the NCRA labs/medic area like the NCR Doctor.
 - type: entity

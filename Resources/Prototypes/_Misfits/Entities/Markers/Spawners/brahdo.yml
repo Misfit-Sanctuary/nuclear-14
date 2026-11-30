@@ -16,7 +16,7 @@
   name: Brahdo Spawner
   id: N14SpawnMobBrahdoLight
   parent: MarkerBase
-  suffix: LeLight
+  suffix: Small
   components:
   - type: Sprite
     layers:
@@ -44,7 +44,7 @@
   name: Brahdo Spawner
   id: N14SpawnMobBrahdoArmorNCR
   parent: MarkerBase
-  suffix: NCR
+  suffix: Old
   components:
   - type: Sprite
     layers:
@@ -58,7 +58,7 @@
   name: Brahdo Spawner
   id: N14SpawnMobBrahdoLightLegion
   parent: MarkerBase
-  suffix: Legion
+  suffix: Tank
   components:
   - type: Sprite
     layers:
@@ -72,7 +72,7 @@
   name: Brahdo Spawner
   id: N14SpawnMobBrahdoLightTribal
   parent: MarkerBase
-  suffix: Tribal
+  suffix: Ghoul
   components:
   - type: Sprite
     layers:
@@ -80,5 +80,4 @@
       - state: ai
   - type: ConditionalSpawner
     prototypes:
-      - MisfitsMobBrahdo_Fast
-
+      - MisfitsMobBrahdo_Ghoul
