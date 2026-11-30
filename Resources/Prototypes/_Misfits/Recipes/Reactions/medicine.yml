@@ -1,24 +1,22 @@
-﻿# Misfits - proposed chemistry reactions for additional Fallout medicines / chems
-#
 # ============================================================================
 # MEDICINE / SURVIVAL
 # ============================================================================
 
-# Broad-spectrum medicine refined from MisfitsPenicillin and Antiseptic.
+# Broad-spectrum medicine refined from Penicillin and Antiseptic.
 - type: reaction
-  id: MisfitsReactionAntibiotics
+  id: ReactionAntibiotics
   reactants:
-    MisfitsPenicillin:
+    Penicillin:
       amount: 2
     Antiseptic:
       amount: 2
     Water:
       amount: 1
   products:
-    MisfitsAntibiotics: 3
+    Antibiotics: 5
 
 - type: reaction
-  id: MisfitsReactionRadShield
+  id: ReactionRadShield
   minTemp: 354
   reactants:
     Antiseptic:
@@ -33,11 +31,11 @@
       amount: 1
       catalyst: true
   products:
-    MisfitsRadShield: 6
+    RadShield: 9
 
 # Rare, high-tech emergency decontaminant.
 - type: reaction
-  id: MisfitsReactionX111Compound
+  id: ReactionX111Compound
   minTemp: 434
   reactants:
     RadAway:
@@ -54,23 +52,23 @@
       amount: 1
       catalyst: true
   products:
-    MisfitsX111Compound: 4
+    X111Compound: 4
 
 # Fallout: New Vegas canon: Jet + Purified Water.
 - type: reaction
-  id: MisfitsReactionRushingWater
+  id: ReactionRushingWater
   reactants:
-    MovespeedMixture:
+    Jet:
       amount: 1
     Water:
       amount: 1
     Fixer:
       amount: 1
   products:
-    MisfitsRushingWater: 2
+    RushingWater: 2
 
 - type: reaction
-  id: MisfitsReactionBloodShield
+  id: ReactionBloodShield
   reactants:
     ExtractCactusWater:
       amount: 1
@@ -79,51 +77,52 @@
     ExtractBroc:
       amount: 1
   products:
-    MisfitsBloodShield: 2
+    BloodShield: 3
 
 - type: reaction
-  id: MisfitsReactionBarkskinPowder
+  id: ReactionBarkskinPowder
   reactants:
     ExtractDatura:
       amount: 2
-    ExtractStarlightBerries:
+    N14FireAntNectar:
       amount: 2
     ExtractFungus:
       amount: 2
   products:
-    MisfitsBarkskinPowder: 2
+    BarkskinPowder: 4
 
 # Laboratory shortcut for the field-crafted tourniquet.
 # Field crafting below is closer to canon: buffalo gourd + binding material.
 - type: reaction
-  id: MisfitsReactionSnakebiteTourniquet
+  id: ReactionSnakebiteTourniquet
   reactants:
     ExtractBuffaloGourd:
       amount: 1
     Antiseptic:
       amount: 1
   products:
-    MisfitsSnakebiteTourniquet: 2
+    SnakebiteTourniquet: 2
 
 # Lonesome Road canon: vodka + jalapeno + white horsenettle.
 # Glowpepper is N14's wasteland hot-pepper substitute.
+# Ethanol since Vodka is a very limited resource.
 - type: reaction
-  id: MisfitsReactionFieryPurgative
+  id: ReactionFieryPurgative
   minTemp: 354
   reactants:
-    Vodka:
+    Ethanol:
       amount: 1
     ExtractGlowpepper:
       amount: 1
     ExtractWhiteHorsenettle:
       amount: 1
   products:
-    MisfitsFieryPurgative: 3
+    FieryPurgative: 3
 
 # Fallout 4 canon: 3 Antiseptic + 1 Blood Pack + 2 Purified Water +
-# 2 RadAway + 1 Stimpak. Blood and HealingMixture represent those container items.
+# 2 RadAway + 1 Stimpak. Blood and Stimpak represent those container items.
 - type: reaction
-  id: MisfitsReactionRefreshingBeverage
+  id: ReactionRefreshingBeverage
   minTemp: 354
   reactants:
     Antiseptic:
@@ -134,16 +133,16 @@
       amount: 2
     RadAway:
       amount: 3
-    RobustHealingMixture:
+    SuperStimpak:
       amount: 2
     Antidote:
       amount: 1
   products:
-    MisfitsRefreshingBeverage: 9
+    RefreshingBeverage: 9
 
 # Fallout 76-inspired irradiated blood-pack mixture.
 - type: reaction
-  id: MisfitsReactionGlowingBloodPack
+  id: ReactionGlowingBloodPack
   reactants:
     Blood:
       amount: 3
@@ -155,13 +154,13 @@
       amount: 1
       catalyst: true
   products:
-    MisfitsGlowingBloodPack: 2
+    GlowingBloodPack: 4
 
 # Fallout 4 herbal anodyne adapted to available N14 flora.
 # Carrot, fungus, nettle and razorgrain stand in for carrot flower, glowing fungus,
 # thistle/melon blossom and wild razorgrain.
 - type: reaction
-  id: MisfitsReactionHerbalAnodyne
+  id: ReactionHerbalAnodyne
   reactants:
     ExtractCarrot:
       amount: 2
@@ -174,11 +173,11 @@
     Water:
       amount: 2
   products:
-    MisfitsHerbalAnodyne: 8
+    HerbalAnodyne: 8
 
 # Fallout 4 herbal antimicrobial adapted to available N14 flora.
 - type: reaction
-  id: MisfitsReactionHerbalAntimicrobial
+  id: ReactionHerbalAntimicrobial
   reactants:
     ExtractCarrot:
       amount: 1
@@ -191,11 +190,11 @@
     Water:
       amount: 2
   products:
-    MisfitsHerbalAntimicrobial: 7
+    HerbalAntimicrobial: 7
 
 # Fallout 4 herbal stimulant adapted to available N14 flora.
 - type: reaction
-  id: MisfitsReactionHerbalStimulant
+  id: ReactionHerbalStimulant
   reactants:
     ExtractFungusRad:
       amount: 1
@@ -208,13 +207,13 @@
     Water:
       amount: 2
   products:
-    MisfitsHerbalStimulant: 7
+    HerbalStimulant: 7
 
 # Fallout 76 canon uses blood sac + bloodleaf + glass + steel.
 # Blood and Broc substitute for blood sac/bloodleaf while Silicon/Iron retain the
 # manufactured transfusion-pack feel.
 - type: reaction
-  id: MisfitsReactionSkeetoSpit
+  id: ReactionSkeetoSpit
   reactants:
     Blood:
       amount: 2
@@ -227,11 +226,11 @@
     Epinephrine:
       amount: 1
   products:
-    MisfitsSkeetoSpit: 5
+    SkeetoSpit: 5
 
-# Wasteland-grown MisfitsPenicillin from fungal culture.
+# Wasteland-grown Penicillin from fungal culture.
 - type: reaction
-  id: MisfitsReactionPenicillin
+  id: ReactionPenicillin
   reactants:
     ExtractFungus:
       amount: 2
@@ -240,11 +239,11 @@
     Water:
       amount: 1
   products:
-    MisfitsPenicillin: 4
+    Penicillin: 4
 
 # Prussian-blue inspired ferric pigment chemistry.
 - type: reaction
-  id: MisfitsReactionPrussianBlue
+  id: ReactionPrussianBlue
   minTemp: 340
   reactants:
     Iron:
@@ -256,11 +255,11 @@
     Hyronalin:
       amount: 1
   products:
-    MisfitsPrussianBlue: 3
+    PrussianBlue: 6
 
-# Original Misfits wasteland remedy.
+# Original  wasteland remedy.
 - type: reaction
-  id: MisfitsReactionPilgrimsRemedy
+  id: ReactionPilgrimsRemedy
   reactants:
     ExtractAgaveNectar:
       amount: 1
@@ -273,11 +272,11 @@
     Water:
       amount: 1
   products:
-    MisfitsPilgrimsRemedy: 5
+    PilgrimsRemedy: 5
 
 # Fallout 76-inspired basic healing salve, translated to N14 medicinal flora.
 - type: reaction
-  id: MisfitsReactionHealingSalve
+  id: ReactionHealingSalve
   minTemp: 330
   reactants:
     ExtractBroc:
@@ -286,15 +285,13 @@
       amount: 1
     ExtractAgaveNectar:
       amount: 1
-    Water:
-      amount: 1
   products:
-    MisfitsHealingSalve: 4
+    HealingSalve: 2
 
 # DAYTRIPPER
 # Cheap recreational psychoactive chem.
 - type: reaction
-  id: MisfitsDaytripper
+  id: Daytripper
   impact: Low
   reactants:
     Mentats:
@@ -313,85 +310,85 @@
 # ============================================================================
 
 # Fury is canonically made with a Berserk syringe + Buffout in Fallout 4.
-# Misfits already has Berserkermix, so use the real server precursor instead of
+#  already has Berserkermix, so use the real server precursor instead of
 # approximating it with Psycho. This also makes Fury meaningfully expensive.
 - type: reaction
-  id: MisfitsReactionFury
+  id: ReactionFury
   minTemp: 340
   reactants:
     Berserkermix:
       amount: 3
     Buffout:
       amount: 2
-    DamageResistMixture:
+    MedX:
       amount: 1
   products:
-    MisfitsFury: 2
+    Fury: 3
 
-# MisfitsCalmex is rare/non-craftable in Fallout 4; this is a Misfits chemistry route.
+# Calmex is rare/non-craftable in Fallout 4; this is a  chemistry route.
 - type: reaction
-  id: MisfitsReactionCalmex
+  id: ReactionCalmex
   minTemp: 354
   reactants:
     Mentats:
       amount: 2
-    DamageResistMixture:
+    MedX:
       amount: 2
     Daytripper:
       amount: 1
     Ethanol:
       amount: 1
   products:
-    MisfitsCalmex: 2
+    Calmex: 4
 
 # Fallout 4 canon: Acid x2 + Nuka-Cola x1 + Psycho x1.
 - type: reaction
-  id: MisfitsReactionOverdrive
+  id: ReactionOverdrive
   minTemp: 340
   reactants:
     SulfuricAcid:
       amount: 2
     NukaCola:
       amount: 2
-    DamageModifyingMixture:
+    MedX:
       amount: 2
     Epinephrine:
       amount: 1
   products:
-    MisfitsOverdrive: 2
+    Overdrive: 4
 
 # X-Cell was a pre-war prototype and is not normally craftable.
-# This route intentionally consumes two of Misfits' own premium precursors:
+# This route intentionally consumes two of ' own premium precursors:
 # Berserkermix supplies the extreme physical stimulant base while Promethine
 # supplies the advanced cellular stabilizer. A batch should hurt to lose.
 - type: reaction
-  id: MisfitsReactionXCell
+  id: ReactionXCell
   minTemp: 374
   reactants:
     Buffout:
       amount: 2
-    Mentats:
-      amount: 2
+    MentatsBerry:
+      amount: 2 # Prevents Bufftats reaction pre-empting X-Cell
     Daytripper:
       amount: 2
     RadX:
       amount: 2
     Epinephrine:
       amount: 2
-    DamageResistMixture:
+    MedX:
       amount: 1
-    RobustMovespeedMixture:
+    Jet:
       amount: 1
     Berserkermix:
       amount: 2
     Promethine:
       amount: 1
   products:
-    MisfitsXCell: 2
+    XCell: 5
 
-# MisfitsCrank has no canonical Fallout crafting formula; server-original stimulant route.
+# Crank has no canonical Fallout crafting formula; server-original stimulant route.
 - type: reaction
-  id: MisfitsReactionCrank
+  id: ReactionCrank
   minTemp: 354
   reactants:
     Epinephrine:
@@ -401,71 +398,71 @@
     Ethanol:
       amount: 1
   products:
-    MisfitsCrank: 3
+    Crank: 3
 
 # ============================================================================
 # CUSTOM POISONS / ANTIDOTES / EMERGENCY MEDICINE
 # ============================================================================
 
 - type: reaction
-  id: MisfitsReactionGhostcapExtract
+  id: ReactionGhostcapExtract
   reactants:
     ExtractFungus:
       amount: 2
     ExtractDatura:
       amount: 1
   products:
-    MisfitsGhostcapExtract: 3
+    GhostcapExtract: 3
 
 # Black Goo is used as the toxic carrier. Since blackgoo itself destroys valuable
 # healing medicine during synthesis, this makes Widows' Mercy costly even before
 # the creature venoms are added.
 - type: reaction
-  id: MisfitsReactionWidowsMercy
+  id: ReactionWidowsMercy
   reactants:
     blackgoo:
       amount: 2
-    CazadorVenom:
+    N14CazadorAcid:
       amount: 2
-    NightstalkerVenom:
+    NightstalkerBlood:
       amount: 1
     ExtractDatura:
       amount: 2
     ExtractWhiteHorsenettle:
       amount: 2
   products:
-    MisfitsWidowsMercy: 2
+    WidowsMercy: 2
 
-# Black Goo serves as the unstable medical-toxin base, then FireToxin and datura
+# Black Goo serves as the unstable medical-toxin base, then ireAntNectar and datura
 # turn it into a fast, aggressive poison.
 - type: reaction
-  id: MisfitsReactionRedBellPoison
+  id: ReactionRedBellPoison
   reactants:
     blackgoo:
       amount: 1
-    FireToxin:
+    N14FireAntNectar:
       amount: 2
-    CazadorVenom:
+    N14CazadorAcid:
       amount: 1
     ExtractDatura:
       amount: 2
     ExtractGlowpepper:
       amount: 2
   products:
-    MisfitsRedBellPoison: 2
+    RedBellPoison: 2
 
 # Concentrated hybrid venom. Kept simple so it can also plausibly be harvested/synthesized.
 - type: reaction
-  id: MisfitsReactionAshViperVenom
+  id: ReactionAshViperVenom
   reactants:
-    NightstalkerVenom:
+    NightstalkerBlood:
       amount: 2
     N14FireAntNectar:
       amount: 2
     N14CazadorAcid:
       amount: 1
   products:
-    MisfitsAshViperVenom: 2
+    AshViperVenom: 2
 
 # Experimental resuscitation cocktail.
 # This is intentionally one of the most expensive medicines in the tree.
@@ -473,14 +470,14 @@
 # to keep moving, and a trace of Black Goo represents the dangerous incompatible-med
 # intermediate that makes Lazarus as hazardous as it is effective.
 - type: reaction
-  id: MisfitsReactionLazarusCompound
+  id: ReactionLazarusCompound
   minTemp: 374
   reactants:
     Epinephrine:
       amount: 3
     Epoetine:
       amount: 2
-    RobustHealingMixture:
+    SuperStimpak:
       amount: 2
     Antidote:
       amount: 2
@@ -495,52 +492,52 @@
     blackgoo:
       amount: 1
   products:
-    MisfitsLazarusCompound: 10
+    LazarusCompound: 10
 
 # Emergency wakefulness stimulant.
 - type: reaction
-  id: MisfitsReactionClearwake
+  id: ReactionClearwake
   reactants:
     Epinephrine:
       amount: 2
     NukaCola:
       amount: 1
-    MovespeedMixture:
+    Jet:
       amount: 1
   products:
-    MisfitsClearwake: 4
+    Clearwake: 4
 
 # Specific antidote. A trace of Widows' Mercy is a catalyst/sample and is not consumed.
 - type: reaction
-  id: MisfitsReactionWidowbane
+  id: ReactionWidowbane
   reactants:
     Antidote:
       amount: 2
     ExtractTarberries:
       amount: 2
-    MisfitsWidowsMercy:
+    WidowsMercy:
       amount: 1
       catalyst: true
   products:
-    MisfitsWidowbane: 4
+    Widowbane: 4
 
 # Specific antidote for Red Bell Poison; poison sample acts as a catalyst/reference.
 - type: reaction
-  id: MisfitsReactionCinderSerum
+  id: ReactionCinderSerum
   reactants:
     Antidote:
       amount: 2
     ExtractCactusWater:
       amount: 2
-    MisfitsRedBellPoison:
+    RedBellPoison:
       amount: 1
       catalyst: true
   products:
-    MisfitsCinderSerum: 4
+    CinderSerum: 4
 
 # Brutal broad toxin purge.
 - type: reaction
-  id: MisfitsReactionGravesalt
+  id: ReactionGravesalt
   minTemp: 354
   reactants:
     Antidote:
@@ -550,4 +547,69 @@
     Ammonia:
       amount: 1
   products:
-    MisfitsGravesalt: 4
+    Gravesalt: 4
+
+#  botany: a costly Sedin-style recovery chemical.
+- type: reaction
+  id: SeedReclaimer
+  reactants:
+    EZNutrient:
+      amount: 2
+    LazarusCompound:
+      amount: 1
+    Dylovene:
+      amount: 1
+  products:
+    SeedReclaimer: 4
+
+# Helix-9: high-tech DNA repair compound, synthesized at elevated temperature.
+- type: reaction
+  id: ReactionHelix9
+  minTemp: 374
+  reactants:
+    Cryoxadone:
+      amount: 2
+    RadAway:
+      amount: 2
+    Phalanximine:
+      amount: 1
+    ExtractFungusRad:
+      amount: 1
+  products:
+    Helix9: 5
+
+- type: reaction
+  id: HydrationPoulticeReaction
+  quantized: true
+  minTemp: 330
+  reactants:
+    ExtractAgaveNectar:
+      amount: 5
+    ExtractBananaYucca:
+      amount: 5
+    Water:
+      amount: 10
+    Ash:
+      amount: 5
+  effects:
+  - !type:CreateEntityReactionEffect
+    entity: MisfitsHydrationPoultice
+
+- type: reaction
+  id: NutrientPoulticeReaction
+  quantized: true
+  reactants:
+    ExtractAgaveNectar:
+      amount: 5
+    ExtractTato:
+      amount: 5
+    Nutriment:
+      amount: 5
+    Water:
+      amount: 5
+    Ash:
+      amount: 5
+  effects:
+  - !type:CreateEntityReactionEffect
+    entity: MisfitsNutrientPoultice
+
