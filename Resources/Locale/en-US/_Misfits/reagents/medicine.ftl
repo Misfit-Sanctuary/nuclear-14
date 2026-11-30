@@ -111,59 +111,59 @@ reagent-desc-helix9 = An experimental Med-Tek cellular repair serum. Restores ge
 # PSYCHIATRIC AND HALLUCINATION TREATMENT
 # ============================================================================
 
-reagent-name-misfits-clearhead = clearhead
-reagent-desc-misfits-clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
+reagent-name-id: clearhead = clearhead
+reagent-desc-id: clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
 
 # Compatibility keys for the later psychiatric definition of MisfitsChlorpromazine.
-reagent-name-misfits-chlorpromazine = chlorpromazine
-reagent-desc-misfits-chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
+reagent-name-id: chlorpromazine = chlorpromazine
+reagent-desc-id: chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
 
-reagent-name-misfits-lucidine = lucidine
-reagent-desc-misfits-lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
+reagent-name-id: lucidine = lucidine
+reagent-desc-id: lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
 
-reagent-name-misfits-psychocline = psychocline
-reagent-desc-misfits-psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
+reagent-name-id: psychocline = psychocline
+reagent-desc-id: psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
 
-reagent-name-misfits-neurostatic = neurostatic
-reagent-desc-misfits-neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
+reagent-name-id: neurostatic = neurostatic
+reagent-desc-id: neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
 
 # ============================================================================
 # PAIN MANAGEMENT
 # ============================================================================
 
-reagent-name-misfits-willowbark = willowbark analgesic
-reagent-desc-misfits-willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
+reagent-name-id: willowbark = willowbark analgesic
+reagent-desc-id: willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
 
-reagent-name-misfits-anodyne = anodyne
-reagent-desc-misfits-anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
+reagent-name-id: anodyne = anodyne
+reagent-desc-id: anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
 
-reagent-name-misfits-analgesine = analgesine
-reagent-desc-misfits-analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
+reagent-name-id: analgesine = analgesine
+reagent-desc-id: analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
 
-reagent-name-misfits-nerveblock = nerveblock
-reagent-desc-misfits-nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
+reagent-name-id: nerveblock = nerveblock
+reagent-desc-id: nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
 
-reagent-name-misfits-traumadol = traumadol
-reagent-desc-misfits-traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
+reagent-name-id: traumadol = traumadol
+reagent-desc-id: traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
 
-reagent-name-misfits-anesthezine = anesthezine
-reagent-desc-misfits-anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
+reagent-name-id: anesthezine = anesthezine
+reagent-desc-id: anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
 
-reagent-name-misfits-neuroblock = neuroblock
-reagent-desc-misfits-neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
+reagent-name-id: neuroblock = neuroblock
+reagent-desc-id: neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
 
-reagent-name-misfits-neuroreguline = neuroreguline
-reagent-desc-misfits-neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
+reagent-name-id: neuroreguline = neuroreguline
+reagent-desc-id: neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
 
 # ============================================================================
 # NARCOLEPSY AND SLEEP MEDICINE
 # ============================================================================
 
-reagent-name-misfits-vigilazine = vigilazine
-reagent-desc-misfits-vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
+reagent-name-id: vigilazine = vigilazine
+reagent-desc-id: vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
 
-reagent-name-misfits-wakeguard = wakeguard
-reagent-desc-misfits-wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
+reagent-name-id: wakeguard = wakeguard
+reagent-desc-id: wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
 
-reagent-name-misfits-somnoreguline = somnoreguline
-reagent-desc-misfits-somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
+reagent-name-id: somnoreguline = somnoreguline
+reagent-desc-id: somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
