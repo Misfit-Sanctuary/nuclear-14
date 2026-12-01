@@ -116,5 +116,6 @@ public sealed partial class GrabIntentComponent : Component
     public SoundSpecifier? GrabSound = new SoundPathSpecifier("/Audio/Effects/thudswoosh.ogg");
 
     [DataField]
-    public SoundSpecifier? SuffocateSound = new SoundPathSpecifier("/Audio/Effects/choke.ogg");
+    // #Cythisiax Fixed - choke.ogg never existed so every choke grab threw halfway through, using the cough sounds instead
+    public SoundSpecifier? SuffocateSound = new SoundCollectionSpecifier("MaleCoughs");
 }

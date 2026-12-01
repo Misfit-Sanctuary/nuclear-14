@@ -644,6 +644,13 @@ public abstract class SharedMeleeWeaponSystem : EntitySystem
         // Validate client
         for (var i = entities.Count - 1; i >= 0; i--)
         {
+            // #Cythisiax Fixed - a target deleted mid swing came through as entity 0 and crashed the arc check, drop it
+            if (!HasComp<TransformComponent>(entities[i]))
+            {
+                entities.RemoveAt(i);
+                continue;
+            }
+
             if (ArcRaySuccessful(entities[i],
                     userPos,
                     direction.ToWorldAngle(),
