@@ -9,6 +9,8 @@
 // loadout list, it costs points from the character's budget and checks the same requirements it always
 // has. Click a slot to see both lists for it, right click a slot to go back to the default. Picking a loadout item
 // shows its name, description, tint and heirloom options above the list when the item allows them.
+// Gear they can't take yet but can earn, more rank or more hours, sits there as a red tile and the
+// mouse over says what it needs.
 // The sheet only holds the picks, whoever opens it decides how they get saved.
 
 using System.Linq;
@@ -66,6 +68,7 @@ public sealed class LoadoutSheet : BoxContainer
 
     private static readonly Color RankLockColor = Color.FromHex("#ff5555");
     private static readonly Color RankLockTint = new(1f, 0.45f, 0.45f, 0.85f);
+    private static readonly Color RankLockFill = Color.FromHex("#5a1c1c"); // #Cythisiax Edited - locked tiles fill red instead of a tint
 
     public event Action? KitChanged;
     public event Action? LoadoutChanged;
@@ -536,16 +539,28 @@ public sealed class LoadoutSheet : BoxContainer
         if (_kit != null)
         {
             var grid = NewGrid();
-            foreach (var (id, tier, allowed) in _kit.EntriesFor(Job.ID, _selectedSlot, Pin))
+            // #Cythisiax Edited - hand in role hours for gear that needs them
+            foreach (var (id, tier, allowed, hours, tracker) in _kit.EntriesFor(Job.ID, _selectedSlot, Pin, _jobRequirements.GetRawPlayTimeTrackers()))
             {
                 var name = ItemName(id);
                 if (filter.Length > 0 && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                // gear above this role's rank shows red and says so on the tile
-                var rankLock = allowed ? null : Loc.GetString("loadout-kit-tier-locked");
+                // #Cythisiax Edited - gear they can't take yet goes red, the mouse over says what it needs
+                var level = _kit.LevelFor(Job.ID, Pin);
+                string? rankLock = null;
+                if (!allowed)
+                {
+                    var needs = new List<string>();
+                    if (tier > level)
+                        needs.Add(Loc.GetString("loadout-kit-tier-locked"));
+                    if (hours > 0)
+                        needs.Add(Loc.GetString("loadout-kit-hours-locked", ("hours", hours), ("role", TrackerName(tracker))));
+                    rankLock = string.Join("\n", needs);
+                }
                 var item = id.Id;
-                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item, name,
+                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item,
+                    rankLock == null ? name : $"{name}\n{rankLock}",
                     () => SetSpot(new SheetPick(item, item, null)), rankLock));
             }
 
@@ -575,20 +590,63 @@ public sealed class LoadoutSheet : BoxContainer
                     proto, _entities, _prototypes, _cfg, _sponsors, out var reasons);
 
                 // same as the old tab, gear this role and character can't take isn't shown, other factions' stuff and so on
+                // #Cythisiax Edited - except gear that only needs more hours, that shows red with what it needs
                 var picked = current?.Loadout?.LoadoutName == proto.ID;
-                if (!usable && !picked)
+                var timeLock = usable ? null : TimeLock(proto, view);
+                if (!usable && !picked && timeLock == null)
                     continue;
 
                 var affordable = proto.Cost <= remaining;
-                var tooltip = affordable ? name : Loc.GetString("loadout-sheet-no-points");
+                var tooltip = timeLock != null ? $"{name}\n{timeLock}"
+                    : affordable ? name : Loc.GetString("loadout-sheet-no-points");
                 var loadoutProto = proto;
                 grid.AddChild(BuildTile(new EntProtoId(proto.Items[0]), name, proto.Cost, usable && affordable, picked, tooltip,
                     () => SetSpot(new SheetPick(loadoutProto.Items[0], null,
-                        new LoadoutPreference(loadoutProto.ID, job: Job.ID) { Selected = true }))));
+                        new LoadoutPreference(loadoutProto.ID, job: Job.ID) { Selected = true })), timeLock));
             }
 
             AddSection(Loc.GetString("loadout-sheet-loadout-gear"), grid);
         }
+    }
+
+    // #Cythisiax Added - When a loadout fails only on hours played it can still be earned, so it's shown
+    // locked with the reasons. Null when anything else blocks it, like the wrong faction or species.
+    private string? TimeLock(LoadoutPrototype proto, HumanoidCharacterProfile view)
+    {
+        var playtime = _jobRequirements.GetRawPlayTimeTrackers();
+        var whitelisted = _jobRequirements.IsWhitelisted();
+        var reasons = new List<string>();
+        foreach (var requirement in proto.Requirements)
+        {
+            if (_requirements.CheckRequirementsValid(new List<CharacterRequirement> { requirement }, Job, view,
+                    playtime, whitelisted, proto, _entities, _prototypes, _cfg, _sponsors, out var why))
+                continue;
+
+            var earnable = !requirement.Inverted && requirement is CharacterPlaytimeRequirement
+                or CharacterDepartmentTimeRequirement or CharacterOverallTimeRequirement;
+            if (!earnable)
+                return null;
+
+            foreach (var reason in why)
+                reasons.Add(FormattedMessage.FromMarkupPermissive(reason).ToString());
+        }
+
+        return reasons.Count == 0 ? null : string.Join("\n", reasons);
+    }
+
+    // the role a playtime tracker counts, for the mouse over
+    private string TrackerName(string? tracker)
+    {
+        if (tracker == null)
+            return string.Empty;
+
+        foreach (var job in _prototypes.EnumeratePrototypes<JobPrototype>())
+        {
+            if (job.PlayTimeTracker == tracker)
+                return job.LocalizedName;
+        }
+
+        return tracker;
     }
 
     private static GridContainer NewGrid()
@@ -650,19 +708,8 @@ public sealed class LoadoutSheet : BoxContainer
             });
         }
 
-        if (rankLock != null)
-        {
-            box.AddChild(new Label
-            {
-                Text = rankLock,
-                ClipText = true,
-                HorizontalExpand = true,
-                Align = Label.AlignMode.Center,
-                FontColorOverride = RankLockColor,
-                StyleClasses = { "LabelSubText" },
-            });
-        }
-
+        // #Cythisiax Edited - locked tiles don't print the reason any more, the whole tile goes red and
+        // the mouse over says what it needs, so nothing gets cut off
         var tile = new ContainerButton
         {
             ToggleMode = true,
@@ -672,9 +719,19 @@ public sealed class LoadoutSheet : BoxContainer
             MaxWidth = 132,
             ToolTip = tooltip,
             StyleClasses = { ContainerButton.StyleClassButton },
-            Modulate = rankLock != null ? RankLockTint : allowed ? Color.White : new Color(1f, 1f, 1f, 0.4f),
+            Modulate = rankLock != null ? Color.White : allowed ? Color.White : new Color(1f, 1f, 1f, 0.4f),
             Children = { box },
         };
+
+        if (rankLock != null)
+        {
+            tile.StyleBoxOverride = new StyleBoxFlat
+            {
+                BackgroundColor = RankLockFill,
+                BorderColor = RankLockColor,
+                BorderThickness = new Thickness(1),
+            };
+        }
 
         tile.OnPressed += _ => onPick();
         return tile;

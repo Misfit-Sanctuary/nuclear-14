@@ -49,7 +49,7 @@
     jumpsuit: N14ClothingUniformNCRDesert # Corvax-Change
     shoes: N14ClothingBootsLeatherFilled
     #belt: ClothingBeltNCR #Misfits Change - Belts spawn in loadouts now, so Recruit doesn't get one in their starting gear to avoid inventory clutter for new players.
-    # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
+    pocket1: NCRtrooperloadoutkits # #Cythisiax Fixed - rank kit back as the default gear, the req vendor is going away
     id: N14IDNCRDogtag
   innerClothingSkirt: N14ClothingUniformNCRDesert # Corvax-Change
   satchel: N14ClothingBackpackSatchelNCRFilled

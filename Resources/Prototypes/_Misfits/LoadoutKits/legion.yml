@@ -110,10 +110,14 @@
     - { id: N14CeremonialSword, slot: Secondary, tier: 5 }
     - { id: N14ClothingHeadHatDeanPrimeHelmet, slot: Helmet, tier: 5 }
     - { id: MisfitsLegionPrimeDecanusArmor, slot: Armor, tier: 5 }
+    # #Cythisiax Added - Gravis power armor, was a Prime Decanus loadout after 20 hours as Prime Decanus
+    - { id: N14ClothingOuterPowerArmorLegion, slot: Armor, tier: 5, tracker: CaesarLegionPrimeDecanus, hours: 20 }
     - { id: ExGrenade, slot: Misc, tier: 5 }
     - { id: Handcuffs, slot: Misc, tier: 5 }
     - { id: N14ClothingHeadHatDeanVeteranHelmet, slot: Helmet, tier: 6 }
     - { id: MisfitsLegionVeteranDecanusArmor, slot: Armor, tier: 6 }
+    # #Cythisiax Added - Principes power armor, was a Veteran Decanus loadout after 25 hours as Veteran Decanus
+    - { id: N14ClothingOuterPowerArmorLegionPrinceps, slot: Armor, tier: 6, tracker: CaesarLegionVeteranDecanus, hours: 25 }
     # #Cythisiax Added - extra Legion gear nobody could pick before, tiered by the armor it gives
     - { id: N14ClothingOuterDeanLegionnaireRecruitArmor, slot: Armor, tier: 4 }
     - { id: N14ClothingOuterDeanLegionnaireVeteranArmor, slot: Armor, tier: 6 }

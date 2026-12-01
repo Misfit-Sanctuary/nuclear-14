@@ -61,7 +61,7 @@
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses
-    # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
+    pocket1: NCRLTloadoutkits # #Cythisiax Fixed - rank kit back as the default gear, the req vendor is going away
     pocket2: RadioHandheld
     id: N14IDNCRDogtagOfficer
   innerClothingSkirt: N14ClothingOfficerUniformNCRDesert

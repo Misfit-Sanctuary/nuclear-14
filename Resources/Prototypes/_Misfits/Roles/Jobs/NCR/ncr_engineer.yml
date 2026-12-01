@@ -56,7 +56,7 @@
     hands: N14ClothingHandsGlovesCombat
     eyes: N14ClothingEyesGlassesWelding
     id: N14IDNCRDogtagEngineer
-    # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
+    pocket1: NCRengineerloadoutkits # #Cythisiax Fixed - rank kit back as the default gear, the req vendor is going away
   innerClothingSkirt: N14ClothingUniformNCRDesert # Corvax-Change
   satchel: N14ClothingBackpackSatchelNCRFilled
   storage: # Corvax-Change

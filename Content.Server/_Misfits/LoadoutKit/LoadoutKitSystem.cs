@@ -59,6 +59,7 @@ public sealed class LoadoutKitSystem : EntitySystem
     [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly FactionRankSystem _rank = default!;
     [Dependency] private readonly ClothingPinSystem _pins = default!;
+    [Dependency] private readonly Content.Server.Players.PlayTimeTracking.PlayTimeTrackingManager _playTime = default!; // #Cythisiax Added - gear that needs hours in a role
 
     // more than every slot filled is never a real loadout
     private const int MaxPicks = 40;
@@ -93,7 +94,7 @@ public sealed class LoadoutKitSystem : EntitySystem
             return;
 
         var pin = await _rank.GetWornPinAsync(session, ev.CharacterName, ev.Job);
-        if (ev.Picks.Count > MaxPicks || !kit.IsValid(ev.Job, ev.Picks, pin))
+        if (ev.Picks.Count > MaxPicks || !kit.IsValid(ev.Job, ev.Picks, pin, Playtime(session))) // #Cythisiax Edited - hours too
         {
             // send back what's really saved so the sheet doesn't show picks that were turned down
             var current = await LoadPicks(session, ev.CharacterName, ev.Job, kit, pin);
@@ -531,6 +532,12 @@ public sealed class LoadoutKitSystem : EntitySystem
 
     #region Saved picks
 
+    // #Cythisiax Added - the player's role hours, empty when they aren't loaded so hour gear stays locked
+    private IReadOnlyDictionary<string, TimeSpan> Playtime(ICommonSession session)
+    {
+        return _playTime.TryGetTrackerTimes(session, out var times) ? times : new Dictionary<string, TimeSpan>();
+    }
+
     private async Task<List<LoadoutKitPick>> LoadPicks(ICommonSession session, string characterName, string job, LoadoutKitPrototype kit, string? pin)
     {
         FactionCharacterKit? row;
@@ -547,6 +554,8 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (row == null)
             return new List<LoadoutKitPick>();
 
+        var playtime = Playtime(session); // #Cythisiax Added
+
         // keep only what's still on the list, and never more than a slot holds
         var result = new List<LoadoutKitPick>();
         var counts = new Dictionary<string, int>();
@@ -554,7 +563,7 @@ public sealed class LoadoutKitSystem : EntitySystem
         {
             if (!kit.TryGetSlot(pick.Slot, out var slot)
                 || counts.GetValueOrDefault(pick.Slot) >= slot.Count
-                || !kit.Allows(job, pick.Slot, pick.Item, pin))
+                || !kit.Allows(job, pick.Slot, pick.Item, pin, playtime)) // #Cythisiax Edited - hours too
                 continue;
 
             counts[pick.Slot] = counts.GetValueOrDefault(pick.Slot) + 1;

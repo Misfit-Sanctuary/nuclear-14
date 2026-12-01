@@ -2214,6 +2214,7 @@ namespace Content.Client.Lobby.UI
 
                 _isDirty = value;
                 UpdateSaveButton();
+                UpdateSheetSaveState(); // #Cythisiax Added - the Loadout tab's saved button follows unsaved changes
             }
         }
 

@@ -5,7 +5,10 @@
 // level is at least the item's tier, and sections or single items can be kept to certain jobs.
 // A faction can also give its rank pins their own levels, then the pin the player wears decides what
 // they can pick instead of the job, so a Private and a Specialist in the same job get different gear.
+// An item can also ask for hours played in a role, like the Legion power armor needing 20 hours as a
+// Prime Decanus. Without the hours it shows locked, and the server won't save it or hand it out.
 
+using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
 
@@ -51,10 +54,11 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // Every item this job can put in this slot, in list order, each item once
-    public List<EntProtoId> ItemsFor(string job, string slot, string? pin = null)
+    public List<EntProtoId> ItemsFor(string job, string slot, string? pin = null,
+        IReadOnlyDictionary<string, TimeSpan>? playtime = null)
     {
         var result = new List<EntProtoId>();
-        foreach (var (id, _, allowed) in EntriesFor(job, slot, pin))
+        foreach (var (id, _, allowed, _, _) in EntriesFor(job, slot, pin, playtime))
         {
             if (allowed)
                 result.Add(id);
@@ -73,10 +77,13 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // Every item in this slot the job could ever see, with the tier it needs and whether this job has
-    // that tier, so the builder can show higher tier gear greyed out instead of hiding it
-    public List<(EntProtoId Id, int Tier, bool Allowed)> EntriesFor(string job, string slot, string? pin = null)
+    // that tier, so the builder can show higher tier gear greyed out instead of hiding it. Hours is how
+    // many hours are still missing for items that ask for playtime, 0 when there's nothing missing, and
+    // Tracker is the role those hours go in. Without playtime handed in, items that ask for hours count as locked.
+    public List<(EntProtoId Id, int Tier, bool Allowed, int Hours, string? Tracker)> EntriesFor(string job, string slot,
+        string? pin = null, IReadOnlyDictionary<string, TimeSpan>? playtime = null)
     {
-        var result = new List<(EntProtoId Id, int Tier, bool Allowed)>();
+        var result = new List<(EntProtoId Id, int Tier, bool Allowed, int Hours, string? Tracker)>();
         if (!JobTiers.ContainsKey(job))
             return result;
 
@@ -95,15 +102,28 @@ public sealed partial class LoadoutKitPrototype : IPrototype
                 if (entry.Jobs is { Count: > 0 } entryJobs && !entryJobs.Contains(job))
                     continue;
 
-                result.Add((entry.Id, entry.Tier, entry.Tier <= level));
+                var missing = MissingHours(entry, playtime);
+                result.Add((entry.Id, entry.Tier, entry.Tier <= level && missing == 0, missing, entry.Tracker?.Id));
             }
         }
 
         return result;
     }
 
+    // hours still needed for an item that asks for playtime, 0 when it doesn't or they have them
+    private static int MissingHours(LoadoutKitEntry entry, IReadOnlyDictionary<string, TimeSpan>? playtime)
+    {
+        if (entry.Hours <= 0 || entry.Tracker is not { } tracker)
+            return 0;
+
+        var played = playtime?.GetValueOrDefault(tracker) ?? TimeSpan.Zero;
+        var needed = TimeSpan.FromHours(entry.Hours) - played;
+        return needed <= TimeSpan.Zero ? 0 : (int) Math.Ceiling(needed.TotalHours);
+    }
+
     // Checks a whole kit, right slots, allowed items and no slot over its count
-    public bool IsValid(string job, IReadOnlyList<LoadoutKitPick> picks, string? pin = null)
+    public bool IsValid(string job, IReadOnlyList<LoadoutKitPick> picks, string? pin = null,
+        IReadOnlyDictionary<string, TimeSpan>? playtime = null)
     {
         if (!JobTiers.ContainsKey(job))
             return false;
@@ -118,7 +138,7 @@ public sealed partial class LoadoutKitPrototype : IPrototype
             if (counts[pick.Slot] > slot.Count)
                 return false;
 
-            if (!Allows(job, pick.Slot, pick.Item, pin))
+            if (!Allows(job, pick.Slot, pick.Item, pin, playtime))
                 return false;
         }
 
@@ -126,12 +146,13 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // whether this pick can go in this slot, an empty pick is fine on any worn spot
-    public bool Allows(string job, string slot, string item, string? pin = null)
+    public bool Allows(string job, string slot, string item, string? pin = null,
+        IReadOnlyDictionary<string, TimeSpan>? playtime = null)
     {
         if (item == LoadoutKitPick.Empty)
             return TryGetSlot(slot, out var worn) && worn.EquipSlot != null;
 
-        return ItemsFor(job, slot, pin).Contains(item);
+        return ItemsFor(job, slot, pin, playtime).Contains(item);
     }
 
     public static LoadoutKitPrototype? ForJob(IPrototypeManager prototypes, string job)
@@ -221,4 +242,11 @@ public sealed partial class LoadoutKitEntry
 
     [DataField]
     public List<ProtoId<JobPrototype>>? Jobs;
+
+    // #Cythisiax Added - hours needed in this playtime tracker before the item unlocks
+    [DataField]
+    public ProtoId<PlayTimeTrackerPrototype>? Tracker;
+
+    [DataField]
+    public int Hours;
 }

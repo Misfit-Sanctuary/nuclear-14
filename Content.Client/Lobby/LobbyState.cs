@@ -125,6 +125,20 @@ namespace Content.Client.Lobby
 
         private void OnReadyToggled(BaseButton.ButtonToggledEventArgs args)
         {
+            // #Cythisiax Added - asks first when a role's faction gear was never set up
+            if (args.Pressed)
+            {
+                Lobby!.ReadyButton.Pressed = false;
+                var reminder = _entityManager.System<Content.Client._Misfits.LoadoutKit.LoadoutReminderSystem>();
+                reminder.Check(reminder.ReadyJobs(), () =>
+                {
+                    if (Lobby != null)
+                        Lobby.ReadyButton.Pressed = true;
+                    SetReady(true);
+                });
+                return;
+            }
+
             SetReady(args.Pressed);
         }
 

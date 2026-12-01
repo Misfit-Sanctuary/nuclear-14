@@ -260,6 +260,16 @@ public sealed class LobbyUIController : UIController, IOnStateEntered<LobbyState
         return (_characterSetup, _profileEditor);
     }
 
+    // #Cythisiax Added - opens character setup on the Loadout tab for one role, for the join reminder
+    public void OpenLoadoutFor(string job)
+    {
+        if (_stateManager.CurrentState is not LobbyState lobby)
+            return;
+
+        lobby.SwitchState(LobbyGui.LobbyGuiState.CharacterSetup);
+        _profileEditor?.OpenLoadoutFor(job);
+    }
+
     #region Helpers
 
     /// Gets the highest priority job for the profile.

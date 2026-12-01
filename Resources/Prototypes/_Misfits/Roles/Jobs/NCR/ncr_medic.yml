@@ -56,7 +56,7 @@
     shoes: N14ClothingBootsLeatherFilled
     belt: ClothingBeltNCR
     id: N14IDNCRDogtagDoctor
-    # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
+    pocket2: NCRmedicloadoutkits # #Cythisiax Fixed - rank kit back as the default gear, the req vendor is going away
   innerClothingSkirt: N14ClothingUniformNCRDesert # Corvax-Change
   satchel: N14ClothingBackpackSatchelNCRFilled
   storage: # Corvax-Change

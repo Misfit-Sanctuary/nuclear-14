@@ -2,6 +2,7 @@
 // or latejoin list with the character's look for the preview, asks the server what's saved and sends
 // the player's kit back when they hit save. The character setup Loadout tab listens here too, it asks
 // for each role's kit as it's shown and saves them when the character is saved.
+// Saving from the kit window also tells the loadout reminder the role has been set up.
 
 using Content.Shared._Misfits.LoadoutKit;
 using Content.Shared.Preferences;
@@ -18,6 +19,9 @@ public sealed class LoadoutKitPreferenceSystem : EntitySystem
     private LoadoutKitWindow? _window;
 
     public event Action<LoadoutKitStateEvent>? StateReceived;
+
+    // the kit window saved a role, with the character name and job
+    public event Action<string?, string>? WindowSaved;
 
     public override void Initialize()
     {
@@ -70,7 +74,11 @@ public sealed class LoadoutKitPreferenceSystem : EntitySystem
         var characterName = profile?.Name;
         _window?.Close();
         _window = new LoadoutKitWindow(kit, job, profile);
-        _window.OnSave += picks => Save(characterName, job.ID, picks);
+        _window.OnSave += picks =>
+        {
+            Save(characterName, job.ID, picks);
+            WindowSaved?.Invoke(characterName, job.ID);
+        };
         _window.OnClose += () => _window = null;
         _window.OpenCentered();
 

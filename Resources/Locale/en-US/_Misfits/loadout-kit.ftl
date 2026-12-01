@@ -43,3 +43,13 @@ loadout-sheet-no-roles = Turn on a role in the Jobs tab to set up its loadout
 loadout-kit-default = Default
 loadout-sheet-default-tooltip = Spawn with what this role normally wears here
 loadout-sheet-nothing-tooltip = Spawn with nothing here
+
+# #Cythisiax Added - reminder when joining with a role whose loadout was never set up
+loadout-reminder-title = Loadout
+loadout-reminder-text = You never selected or modified your loadout!
+loadout-reminder-customize = Customize
+loadout-reminder-default = Default
+loadout-sheet-not-saved = Loadout Not Saved
+loadout-sheet-saved = Saved
+# #Cythisiax Added - gear that needs hours in a role
+loadout-kit-hours-locked = Needs {$hours} more hours as {$role}

@@ -5,9 +5,14 @@
 // is saved, then go to the server along with it. The server also says which rank pin they wear in the
 // role, for factions that hand out gear by pin. The old category list is still there underneath for the
 // trim and cleanup code, it's just hidden.
+// Touching faction gear also gives the role its own loadout set, so the join reminder knows it was looked at.
+// Next to the role dropdown a red Loadout Not Saved button shows while the role was never saved, click it
+// and the character saves with that role set up, then it turns into a green Saved.
+// The join reminder's Customize opens this tab straight on the role it asked about.
 
 using System.Linq;
 using Content.Client._Misfits.LoadoutKit;
+using Content.Client.Stylesheets;
 using Content.Shared._Misfits.LoadoutKit;
 using Content.Shared._Misfits.Supporter;
 using Content.Shared.Clothing.Loadouts.Prototypes;
@@ -26,6 +31,10 @@ namespace Content.Client.Lobby.UI
         private LoadoutSheet? _sheet;
         private readonly List<string> _sheetRoles = new();
         private string? _sheetRole;
+        private Button? _sheetSaveState;
+
+        // a role asked for from outside, listed even when it's not turned on in the Jobs tab
+        private string? _sheetForcedRole;
 
         // faction gear edits per role, sent when the character is saved
         private readonly Dictionary<string, List<LoadoutKitPick>> _pendingKits = new();
@@ -65,6 +74,7 @@ namespace Content.Client.Lobby.UI
                 {
                     new Label { Text = Loc.GetString("loadout-sheet-role") },
                     roleButton,
+                    BuildSheetSaveState(),
                 },
             });
             LoadoutsTab.AddChild(_sheetHost);
@@ -81,6 +91,59 @@ namespace Content.Client.Lobby.UI
             };
 
             KitSystem.StateReceived += OnSheetKitState;
+        }
+
+        private Button BuildSheetSaveState()
+        {
+            _sheetSaveState = new Button { MinWidth = 150 };
+            _sheetSaveState.OnPressed += _ =>
+            {
+                if (Profile == null || _sheetRole == null || SheetRoleSaved())
+                    return;
+
+                if (!Profile.HasRoleLoadout(_sheetRole))
+                {
+                    var picks = _sheet?.LoadoutPicks() ?? Profile.RoleLoadouts(_sheetRole, _prototypeManager);
+                    Profile = Profile.WithRoleLoadout(_sheetRole, picks, _prototypeManager);
+                }
+
+                SaveLoadoutSheetKits();
+                Save?.Invoke();
+                UpdateSheetSaveState();
+            };
+            return _sheetSaveState;
+        }
+
+        // saved means the stored character has this role set up and nothing is waiting to be saved
+        private bool SheetRoleSaved()
+        {
+            if (_sheetRole == null || IsDirty || CharacterSlot is not { } slot
+                || _preferencesManager.Preferences?.Characters.GetValueOrDefault(slot) is not HumanoidCharacterProfile stored)
+                return false;
+
+            return stored.HasRoleLoadout(_sheetRole);
+        }
+
+        private void UpdateSheetSaveState()
+        {
+            if (_sheetSaveState == null)
+                return;
+
+            var saved = SheetRoleSaved();
+            _sheetSaveState.Text = Loc.GetString(saved ? "loadout-sheet-saved" : "loadout-sheet-not-saved");
+            _sheetSaveState.StyleClasses.Remove(StyleNano.StyleClassButtonColorRed);
+            _sheetSaveState.StyleClasses.Remove(StyleNano.StyleClassButtonColorGreen);
+            _sheetSaveState.StyleClasses.Add(saved ? StyleNano.StyleClassButtonColorGreen : StyleNano.StyleClassButtonColorRed);
+            _sheetSaveState.Visible = Profile != null && _sheetRole != null;
+        }
+
+        // Opens the Loadout tab on one role, for the join reminder's Customize
+        public void OpenLoadoutFor(string job)
+        {
+            _sheetForcedRole = job;
+            _sheetRole = job;
+            CTabContainer.SelectTab(LoadoutsTab);
+            RefreshLoadoutSheet();
         }
 
         private void ShutdownLoadoutSheet()
@@ -119,6 +182,10 @@ namespace Content.Client.Lobby.UI
                 // nothing turned on yet, show the role the preview uses so the tab isn't empty
                 if (_sheetRoles.Count == 0)
                     _sheetRoles.Add(_controller.GetPreferredJob(Profile).ID);
+
+                if (_sheetForcedRole != null && !_sheetRoles.Contains(_sheetForcedRole)
+                    && _prototypeManager.HasIndex<JobPrototype>(_sheetForcedRole))
+                    _sheetRoles.Add(_sheetForcedRole);
             }
 
             for (var i = 0; i < _sheetRoles.Count; i++)
@@ -137,6 +204,7 @@ namespace Content.Client.Lobby.UI
         {
             _sheet?.Orphan();
             _sheet = null;
+            UpdateSheetSaveState();
             if (_sheetHost == null)
                 return;
 
@@ -174,6 +242,11 @@ namespace Content.Client.Lobby.UI
                     return;
 
                 _pendingKits[role] = _sheet.KitPicks();
+
+                // the role's own set, so the reminder at join knows this role was set up
+                if (Profile != null && !Profile.HasRoleLoadout(role))
+                    Profile = Profile.WithRoleLoadout(role, _sheet.LoadoutPicks(), _prototypeManager);
+
                 IsDirty = true;
             };
 

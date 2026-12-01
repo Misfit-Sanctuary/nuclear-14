@@ -1,14 +1,15 @@
-- type: loadout
-  id: LoadoutLegionPrincipes
-  category: Roles
-  cost: 16
-  exclusive: true
-  requirements:
-    - !type:CharacterJobRequirement
-     jobs:
-        - CaesarLegionVeteranDecanus
-    - !type:CharacterPlaytimeRequirement
-      tracker: CaesarLegionVeteranDecanus
-      min: 90000 # 25 hours
-  items:
-    - N14ClothingOuterPowerArmorLegionPrinceps
+# #Cythisiax Commented - Principes power armor moved to the Legion loadout kit, same rank and hours
+# - type: loadout
+#   id: LoadoutLegionPrincipes
+#   category: Roles
+#   cost: 16
+#   exclusive: true
+#   requirements:
+#     - !type:CharacterJobRequirement
+#      jobs:
+#         - CaesarLegionVeteranDecanus
+#     - !type:CharacterPlaytimeRequirement
+#       tracker: CaesarLegionVeteranDecanus
+#       min: 90000 # 25 hours
+#   items:
+#     - N14ClothingOuterPowerArmorLegionPrinceps

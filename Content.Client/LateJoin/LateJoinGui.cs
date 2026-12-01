@@ -98,7 +98,7 @@ namespace Content.Client.LateJoin
                     Logger.InfoS("latejoin", $"Late joining as ID: {jobId}");
                     _consoleHost.ExecuteCommand($"joingame {CommandParsing.Escape(jobId)} {station}");
                     Close();
-                });
+                }, Close); // #Cythisiax Added - Customize goes to character setup, so the list closes
             };
 
             _gameTicker.LobbyJobsAvailableUpdated += JobsAvailableUpdated;

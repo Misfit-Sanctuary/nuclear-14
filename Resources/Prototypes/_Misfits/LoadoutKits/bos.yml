@@ -132,6 +132,15 @@
     - { id: N14ClothingOuterMBoSPaladinArmor, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterWBoSPaladinArmor, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterBrotherhoodWashingtonCoat, slot: Armor, tier: 1 }
+    # #Cythisiax Added - Midwest and Washington power armor, each at the Paladin rank with the same armor
+    - { id: N14ClothingOuterPowerArmorMidwest, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterPowerArmorWashT51, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterPowerArmorMidwestSilver, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterPowerArmorMidwestCommander, slot: Armor, tier: 3 }
+    - { id: N14ClothingOuterPowerArmorT51BC, slot: Armor, tier: 3 }
+    - { id: MisfitsClothingOuterPowerArmorBoS509HeadPaladin, slot: Armor, tier: 3 }
+    - { id: N14ClothingPAGauntletsMBoS, slot: Gloves, tier: 1 }
+    - { id: N14ClothingPABootsMBoS, slot: Boots, tier: 1 }
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
   - name: Scribes
     jobs: [BoSScribe, BoSMidScribe, BoSWestScribe, BoSArchivist, BoSWestElderCommander]
@@ -201,3 +210,4 @@
     # #Cythisiax Added - Elder coats
     - { id: N14ClothingOuterBrotherhoodElderCoat, slot: Armor, tier: 3 }
     - { id: N14ClothingOuterBrotherhoodWashingtonCommander, slot: Armor, tier: 3 }
+    - { id: MisfitsClothingOuterPowerArmorBoS509Elder, slot: Armor, tier: 3 } # #Cythisiax Added - Elder power armor
