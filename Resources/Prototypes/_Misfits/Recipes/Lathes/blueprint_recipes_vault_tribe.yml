@@ -1411,6 +1411,20 @@
     Leather: 350
     Plastic: 250
 
+- type: latheRecipe
+  id: N14BPWillowsArmoredSaddle
+  result: ClothingBrahdoSaddle_Tribe
+  category: N14BlueprintTribeArmorT4
+  completetime: 10
+  requiresBlueprint: true
+  availableFaction:
+  - Tribe
+  materials:
+    Steel: 1500
+    Cloth: 500
+    Thread : 250
+    Leather: 1500
+
 # =====================================================================
 # TRIBE AMMO RECIPES
 # =====================================================================
@@ -1935,17 +1949,17 @@
     Steel: 1500
     Thread: 10
 
-- type: latheRecipe
-  id: N14BPTribeClothingHeadHatCombatHelmetMK2
-  result: N14ClothingHeadHatCombatHelmetMK2
-  category: N14BlueprintTribeArmorT4
-  completetime: 10
-  requiresBlueprint: true
-  availableFaction:
-  - Tribe
-  materials:
-    Steel: 5000
-    Cloth: 100
-    Leather: 100
-    Circuitry : 100
+#- type: latheRecipe
+#  id: N14BPTribeClothingHeadHatCombatHelmetMK2
+#  result: N14ClothingHeadHatCombatHelmetMK2
+#  category: N14BlueprintTribeArmorT4
+#  completetime: 10
+#  requiresBlueprint: true
+#  availableFaction:
+#  - Tribe
+#  materials:
+#    Steel: 5000
+#    Cloth: 100
+#    Leather: 100
+#    Circuitry : 100
 

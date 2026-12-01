@@ -773,6 +773,25 @@
   - type: ClothingAddFaction
     faction: Tribal
 
+- type: entity
+  parent: N14IDPassportBlank
+  id: N14IDTribeSuperElderPendant
+  name: Willowers Elder
+  description: This talisman marks an elder of the local village, one that guides the tribe in all matters. Each of the rifle rounds is engraved with a previous elder's name.
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/identification.rsi
+    state: boss
+  - type: PresetIdCard
+    job: SuperElder
+  # #Misfits Add - enables Tree TacMap tracking without dropping the inherited door tag.
+  - type: Tag
+    tags:
+    - IdCardTribe
+    - DoorBumpOpener
+  - type: ClothingAddFaction
+    faction: Tribal
+
 # Followers
 - type: entity
   parent: N14IDDoctor

@@ -11,8 +11,8 @@
   showBorder: true
   overrideConsoleVisibility: false
   canBeAntag: false
-  name: job-name-willow-elder
-  description: job-description-willow-elder
+  name: willowers elder
+  description: willowers elder
   playTimeTracker: SuperElder
   requirements:
     - !type:CharacterSpeciesRequirement
@@ -51,6 +51,14 @@
         - SyntheticProtectronTribal
       - type: TribalHuntParticipant
         targetDepartment: Tribe
+      - type: TribalHuntLeader
+        startAction: ActionTribalStartHunt
+        targetDepartment: Tribe
+        requiredOfferings: 8
+        huntDuration: 900
+        rewardDuration: 180
+        rewardSpeedBonus: 0.20
+        activatorJobs: [ SuperElder ]
   - !type:AddTraitSpecial
     traits: [ LanguageTribal ]
 
@@ -67,7 +75,7 @@
     back: N14ClothingBackpackTrekker # Corvax-Change
     pocket1: N14TribalKnife
     pocket2: Triballoadoutkits
-    id: N14IDTribeBulletsPendant # not command — wears the member pendant
+    id: N14IDTribeSuperElderPendant # not command — changed to the same pendant as the chief, elders are second in command, it should show.
   innerClothingSkirt: N14ClothingUniformJumpskirtTribal
   satchel: N14ClothingBackpackSatchelTribalFilled
   storage: # Corvax-Change
