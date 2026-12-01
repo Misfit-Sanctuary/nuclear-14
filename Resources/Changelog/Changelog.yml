@@ -13466,3 +13466,50 @@ Entries:
   id: 6612
   time: '2026-12-01T06:49:06.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2232
+- author: Cythisiax
+  changes:
+    - type: Fix
+      message: >-
+        People showing as laying down while touching PVS edges, sometimes
+        sticking to ppl lying down.
+    - type: Fix
+      message: Martial arts combo target spamming errors.
+    - type: Fix
+      message: NPCs with guns firing ammo that shoots itself from nowhere.
+    - type: Fix
+      message: >-
+        Power armor moving into nowhere spamming bad coordinate errors on
+        landmines.
+    - type: Fix
+      message: Admin player panel audit log throwing instead of getting logged.
+    - type: Fix
+      message: Duplicate chlorpromazine locale keys.
+    - type: Fix
+      message: >-
+        Raider rope belts rolling more items than fit and deleting the extras
+        with errors, max amounts trimmed to fit the 6x2 belt.
+    - type: Fix
+      message: >-
+        Gallows can be broken now, the NCR ones were indestructible. Takes 150
+        damage and drops 2 to 4 planks.
+    - type: Remove
+      message: >-
+        Gallows no longer spams forced gasp and choke emotes every few seconds
+        while activated.
+    - type: Fix
+      message: Psycho syringes actually have Psycho in them now instead of Med-X.
+    - type: Fix
+      message: Left and right eye scars were drawn on the wrong side.
+    - type: Fix
+      message: Cutting clean gauze gave 2 cloth for 1, no more infinite cloth.
+    - type: Fix
+      message: Bows can't blow up in your face at low luck anymore.
+    - type: Fix
+      message: Mayor spawns with the mayor badge instead of wastelander dogtags.
+    - type: Fix
+      message: >-
+        Temple Guards and Acolytes get their own Legion medallion instead of
+        showing as Auxilia.
+  id: 6613
+  time: '2026-12-01T16:03:17.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2234
