@@ -2,7 +2,8 @@
 // character has turned on in the Jobs tab, picking one shows that role's sheet with its faction gear and
 // the normal loadout list together, and every role keeps its own picks and its own points. Loadout picks
 // go straight onto the character like they always did. Faction gear picks wait here until the character
-// is saved, then go to the server along with it. The old category list is still there underneath for the
+// is saved, then go to the server along with it. The server also says which rank pin they wear in the
+// role, for factions that hand out gear by pin. The old category list is still there underneath for the
 // trim and cleanup code, it's just hidden.
 
 using System.Linq;
@@ -181,19 +182,21 @@ namespace Content.Client.Lobby.UI
             if (kit == null)
                 return;
 
+            // asked every time even with unsaved picks, the answer carries the rank pin they wear
             if (_pendingKits.TryGetValue(role, out var pending))
                 _sheet.SetKitPicks(pending);
-            else
-                KitSystem.Request(Profile.Name, role);
+
+            KitSystem.Request(Profile.Name, role);
         }
 
         private void OnSheetKitState(LoadoutKitStateEvent ev)
         {
-            if (_sheet == null || Profile?.Name != ev.CharacterName || _sheet.Job.ID != ev.Job
-                || _pendingKits.ContainsKey(ev.Job))
+            if (_sheet == null || Profile?.Name != ev.CharacterName || _sheet.Job.ID != ev.Job)
                 return;
 
-            _sheet.SetKitPicks(ev.Picks);
+            _sheet.Pin = ev.Pin;
+            if (!_pendingKits.ContainsKey(ev.Job))
+                _sheet.SetKitPicks(ev.Picks);
         }
 
         private void SaveLoadoutSheetKits()

@@ -1,0 +1,144 @@
+# #Cythisiax Added - Enclave loadout list, the gear they spawn with picked on the lobby Loadout sheet.
+# Gear goes by the rank pin they wear, not just the job, so a Private and a Specialist in the same job get
+# different picks. Every pin has a step from 1 to 15 and each step gets everything below it. Weapons are
+# laid out by damage per second and damage per shot. Lasers for enlisted, plasma from Sergeant up, the big
+# plasma guns for senior NCOs and officers. Enlisted wear combat armor, NCOs advanced power armor,
+# officers the officer coat and the Reformer Hellfire. Scientists have their own small list.
+- type: loadoutKit
+  id: Enclave
+  jobTiers:
+    EnclaveEnlisted: 1
+    EnclaveNCO: 4
+    EnclaveVertibirdPilot: 4
+    EnclaveJuniorOfficer: 9
+    EnclaveSeniorOfficer: 11
+    EnclaveCommander: 13
+    EnclaveReformer: 15
+    EnclaveJuniorScientist: 1
+    EnclaveScientist: 2
+    EnclaveHeadScientist: 3
+  pinTiers:
+    ClothingNeckPinEnclavePrivate: 1
+    ClothingNeckPinEnclavePFC: 2
+    ClothingNeckPinEnclaveSpecialist: 3
+    ClothingNeckPinEnclaveSergeant: 4
+    ClothingNeckPinEnclaveStaffSergeant: 5
+    ClothingNeckPinEnclaveSFC: 6
+    ClothingNeckPinEnclaveMasterSergeant: 7
+    ClothingNeckPinEnclaveSergeantMajor: 8
+    ClothingNeckPinEnclaveSecondLieutenant: 9
+    ClothingNeckPinEnclaveFirstLieutenant: 10
+    ClothingNeckPinEnclaveCaptain: 11
+    ClothingNeckPinEnclaveMajor: 12
+    ClothingNeckPinEnclaveLtColonel: 13
+    ClothingNeckPinEnclaveColonel: 14
+    ClothingNeckPinEnclaveGeneral: 15
+    ClothingNeckPinEnclaveJuniorScientist: 1
+    ClothingNeckPinEnclaveScientist: 2
+    ClothingNeckPinEnclaveHeadScientist: 3
+  slots:
+  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
+  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
+  - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
+  - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
+  - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
+  - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
+  - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
+  - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
+  - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
+  - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
+  - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }
+  - { id: Belt, name: loadout-kit-slot-belt, equipSlot: belt, column: Right, icon: belt }
+  - { id: Boots, name: loadout-kit-slot-boots, equipSlot: shoes, column: Right, icon: shoes }
+  - { id: Misc, name: loadout-kit-slot-misc, count: 5, column: Misc, icon: pocket }
+  sections:
+  - name: Enclave armory
+    jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot, EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer]
+    entries:
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 1 } # AER-9
+    - { id: N14WeaponLaserRifleWattz2000, slot: Primary, tier: 1 }
+    - { id: N14WeaponLaserRifleRecharger, slot: Primary, tier: 1 }
+    - { id: N14WeaponLaserRifleAuto, slot: Primary, tier: 2 } # AER-9 auto
+    - { id: N14WeaponLaserRCW, slot: Primary, tier: 2 }
+    - { id: N14WeaponLaserRifleAER12, slot: Primary, tier: 3 }
+    - { id: N14WeaponLaserRiflePrototypeAER14, slot: Primary, tier: 3 }
+    - { id: N14WeaponLaserRifleWattz3000, slot: Primary, tier: 3 }
+    - { id: N14WeaponPulseCarbine, slot: Primary, tier: 3 }
+    - { id: N14WeaponPlasmaRifle, slot: Primary, tier: 4 }
+    - { id: N14WeaponLaserRifleAER15, slot: Primary, tier: 5 }
+    - { id: N14WeaponPlasmaRifleUrban, slot: Primary, tier: 6 }
+    - { id: N14WeaponPlasmaRifleAuto, slot: Primary, tier: 7 }
+    - { id: N14WeaponPlasmaMultiplas, slot: Primary, tier: 9 }
+    - { id: N14WeaponPlasmaCaster, slot: Primary, tier: 14 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserPistolRecharger, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserMagnetoPistol, slot: Secondary, tier: 2 }
+    - { id: N14WeaponPulsePistol, slot: Secondary, tier: 2 }
+    - { id: N14WeaponPlasmaPistol, slot: Secondary, tier: 4 }
+    - { id: N14WeaponPlasmaDefender, slot: Secondary, tier: 6 }
+    - { id: N14ClothingHeadHatEnclavePeacekeeperCap, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatEnclaveCombatHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatEnclaveHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatEnclaveHelmetHood, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatEnclaveSecurityHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatEnclaveIntel, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadHatEnclaveHelmetAdvanced, slot: Helmet, tier: 3 }
+    - { id: N14ClothingHeadHatEnclaveZuluCombatHelmet, slot: Helmet, tier: 3 }
+    - { id: N14ClothingHeadHatEnclaveOfficer, slot: Helmet, tier: 9 }
+    - { id: N14ClothingEyesGlassesPilot, slot: Eyes, tier: 1 }
+    - { id: N14ClothingMaskBreather, slot: Mask, tier: 1 }
+    - { id: N14ClothingHeadsetEnclave, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBackpackSatchelMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBackpackDuffelMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclave, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclaveBlue, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclaveGrey, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclaveSecurity, slot: Uniform, tier: 1 }
+    - { id: N14ClothingOuterEnclavePeacekeeper, slot: Armor, tier: 1, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveCombatArmor, slot: Armor, tier: 1, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveZuluGruntCombatArmor, slot: Armor, tier: 1, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveCombatArmorMK2, slot: Armor, tier: 2, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveZuluCombatArmorMK2, slot: Armor, tier: 2, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveAdvancedCombatArmor, slot: Armor, tier: 3, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaveZuluAdvancedCombatArmor, slot: Armor, tier: 3, jobs: [EnclaveEnlisted, EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterPowerArmorAdvanced1, slot: Armor, tier: 4, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterPowerArmorAdvanced2, slot: Armor, tier: 4, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterPowerArmorAdvanced2Tesla, slot: Armor, tier: 7, jobs: [EnclaveNCO, EnclaveVertibirdPilot] }
+    - { id: N14ClothingOuterEnclaverOfficerCoat, slot: Armor, tier: 9, jobs: [EnclaveJuniorOfficer, EnclaveSeniorOfficer, EnclaveCommander, EnclaveReformer] }
+    - { id: N14ClothingOuterPowerArmorAdvanced2HellfireMisfit, slot: Armor, tier: 15, jobs: [EnclaveReformer] }
+    - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
+    - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
+    - { id: ClothingBeltEnclave, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
+    - { id: RadioHandheld, slot: Misc, tier: 1 }
+    - { id: N14Binoculars, slot: Misc, tier: 4 }
+    - { id: MisfitsMilitaryDetonator, slot: Misc, tier: 4 }
+  - name: Enclave science
+    jobs: [EnclaveJuniorScientist, EnclaveScientist, EnclaveHeadScientist]
+    entries:
+    - { id: N14WeaponLaserPistolRecharger, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14WeaponPlasmaPistol, slot: Secondary, tier: 2 }
+    - { id: N14WeaponLaserMagnetoPistol, slot: Secondary, tier: 3 }
+    - { id: N14ClothingHeadHatEnclaveScientist, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatHelmetRadHelmetEnclave, slot: Helmet, tier: 1 }
+    - { id: N14ClothingEyesGlassesGoggles, slot: Eyes, tier: 1 }
+    - { id: N14ClothingMaskBreather, slot: Mask, tier: 1 }
+    - { id: N14ClothingHeadsetEnclave, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackSatchelMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclave, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclaveBlue, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformJumpsuitEnclaveGrey, slot: Uniform, tier: 1 }
+    - { id: N14ClothingOuterRadSuitEnclave, slot: Armor, tier: 1 }
+    - { id: ClothingHandsGlovesLatex, slot: Gloves, tier: 1 }
+    - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsLeatherFilled, slot: Boots, tier: 1 }
+    - { id: RadioHandheld, slot: Misc, tier: 1 }
+    - { id: N14MedkitRadiationFilled, slot: Misc, tier: 1 }
+    - { id: N14MedkitCombatFilled, slot: Misc, tier: 1 }
+    - { id: ToolboxMechanicalFilled, slot: Misc, tier: 1 }
+    - { id: ToolboxElectricalFilled, slot: Misc, tier: 1 }
+    - { id: MisfitsMilitaryDetonator, slot: Misc, tier: 1 }

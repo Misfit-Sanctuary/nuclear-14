@@ -3,6 +3,8 @@
 // the items allowed in them. Whatever they pick is what they spawn wearing and carrying as that role. It
 // works like the NCR req vendors. Each job has an authority level, an item is only offered when the job's
 // level is at least the item's tier, and sections or single items can be kept to certain jobs.
+// A faction can also give its rank pins their own levels, then the pin the player wears decides what
+// they can pick instead of the job, so a Private and a Specialist in the same job get different gear.
 
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -18,6 +20,10 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     // the jobs that get this kit and their authority level, same numbers as the req vendors
     [DataField]
     public Dictionary<ProtoId<JobPrototype>, int> JobTiers = new();
+
+    // #Cythisiax Added - rank pins with their own level, the worn pin wins over the job's level
+    [DataField]
+    public Dictionary<EntProtoId, int> PinTiers = new();
 
     [DataField(required: true)]
     public List<LoadoutKitSlot> Slots = new();
@@ -45,10 +51,10 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // Every item this job can put in this slot, in list order, each item once
-    public List<EntProtoId> ItemsFor(string job, string slot)
+    public List<EntProtoId> ItemsFor(string job, string slot, string? pin = null)
     {
         var result = new List<EntProtoId>();
-        foreach (var (id, _, allowed) in EntriesFor(job, slot))
+        foreach (var (id, _, allowed) in EntriesFor(job, slot, pin))
         {
             if (allowed)
                 result.Add(id);
@@ -57,18 +63,24 @@ public sealed partial class LoadoutKitPrototype : IPrototype
         return result;
     }
 
-    public int LevelFor(string job)
+    // the pin's level when the kit gives that pin one, the job's level otherwise
+    public int LevelFor(string job, string? pin = null)
     {
-        return JobTiers.TryGetValue(job, out var level) ? level : 0;
+        if (!JobTiers.TryGetValue(job, out var level))
+            return 0;
+
+        return pin != null && PinTiers.TryGetValue(pin, out var pinLevel) ? pinLevel : level;
     }
 
     // Every item in this slot the job could ever see, with the tier it needs and whether this job has
     // that tier, so the builder can show higher tier gear greyed out instead of hiding it
-    public List<(EntProtoId Id, int Tier, bool Allowed)> EntriesFor(string job, string slot)
+    public List<(EntProtoId Id, int Tier, bool Allowed)> EntriesFor(string job, string slot, string? pin = null)
     {
         var result = new List<(EntProtoId Id, int Tier, bool Allowed)>();
-        if (!JobTiers.TryGetValue(job, out var level))
+        if (!JobTiers.ContainsKey(job))
             return result;
+
+        var level = LevelFor(job, pin);
 
         foreach (var section in Sections)
         {
@@ -91,7 +103,7 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // Checks a whole kit, right slots, allowed items and no slot over its count
-    public bool IsValid(string job, IReadOnlyList<LoadoutKitPick> picks)
+    public bool IsValid(string job, IReadOnlyList<LoadoutKitPick> picks, string? pin = null)
     {
         if (!JobTiers.ContainsKey(job))
             return false;
@@ -106,7 +118,7 @@ public sealed partial class LoadoutKitPrototype : IPrototype
             if (counts[pick.Slot] > slot.Count)
                 return false;
 
-            if (!Allows(job, pick.Slot, pick.Item))
+            if (!Allows(job, pick.Slot, pick.Item, pin))
                 return false;
         }
 
@@ -114,12 +126,12 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     }
 
     // whether this pick can go in this slot, an empty pick is fine on any worn spot
-    public bool Allows(string job, string slot, string item)
+    public bool Allows(string job, string slot, string item, string? pin = null)
     {
         if (item == LoadoutKitPick.Empty)
             return TryGetSlot(slot, out var worn) && worn.EquipSlot != null;
 
-        return ItemsFor(job, slot).Contains(item);
+        return ItemsFor(job, slot, pin).Contains(item);
     }
 
     public static LoadoutKitPrototype? ForJob(IPrototypeManager prototypes, string job)

@@ -11,7 +11,10 @@
 //  - Picking a primary or secondary takes away the rank weapon kit. They get the ammo from whichever of the
 //    faction's rank kit sets each weapon comes in, their own rank's sets first, in their bag. The first
 //    weapon also brings that set's gauze, stimpak and food, never its armor, clothing or grenades.
-// Items that came off the list since they saved just get left out.
+// Factions that hand out gear by rank pin check it against the pin they wear in that role. At spawn a role
+// with rank pins waits until its pin is on, so a rank that was full and got dropped a step gets that
+// step's gear. Weapons no rank kit carries come with two spare magazines or cells of their own.
+// Items that came off the list since they saved, or that their rank can't have anymore, just get left out.
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -27,6 +30,7 @@ using Content.Shared._Misfits.Clothing.Pins;
 using Content.Shared._Misfits.FactionRank;
 using Content.Shared._Misfits.LoadoutKit;
 using Content.Shared.Clothing.Components;
+using Content.Shared.Containers.ItemSlots;
 using Content.Shared.Explosion.Components;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
@@ -66,6 +70,7 @@ public sealed class LoadoutKitSystem : EntitySystem
         SubscribeNetworkEvent<RequestLoadoutKitEvent>(OnRequest);
         SubscribeNetworkEvent<SaveLoadoutKitEvent>(OnSave);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
+        SubscribeLocalEvent<FactionPinAppliedEvent>(OnPinApplied); // #Cythisiax Added
     }
 
     private async void OnRequest(RequestLoadoutKitEvent ev, EntitySessionEventArgs args)
@@ -74,8 +79,9 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (LoadoutKitPrototype.ForJob(_proto, ev.Job) is not { } kit)
             return;
 
-        var picks = await LoadPicks(session, ev.CharacterName, ev.Job, kit);
-        RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, picks, false), session);
+        var pin = await _rank.GetWornPinAsync(session, ev.CharacterName, ev.Job);
+        var picks = await LoadPicks(session, ev.CharacterName, ev.Job, kit, pin);
+        RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, picks, false, pin), session);
     }
 
     private async void OnSave(SaveLoadoutKitEvent ev, EntitySessionEventArgs args)
@@ -85,11 +91,12 @@ public sealed class LoadoutKitSystem : EntitySystem
             || LoadoutKitPrototype.ForJob(_proto, ev.Job) is not { } kit)
             return;
 
-        if (ev.Picks.Count > MaxPicks || !kit.IsValid(ev.Job, ev.Picks))
+        var pin = await _rank.GetWornPinAsync(session, ev.CharacterName, ev.Job);
+        if (ev.Picks.Count > MaxPicks || !kit.IsValid(ev.Job, ev.Picks, pin))
         {
             // send back what's really saved so the sheet doesn't show picks that were turned down
-            var current = await LoadPicks(session, ev.CharacterName, ev.Job, kit);
-            RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, current, false), session);
+            var current = await LoadPicks(session, ev.CharacterName, ev.Job, kit, pin);
+            RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, current, false, pin), session);
             return;
         }
 
@@ -109,20 +116,33 @@ public sealed class LoadoutKitSystem : EntitySystem
             return;
         }
 
-        RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, ev.Picks.ToList(), true), session);
+        RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, ev.Picks.ToList(), true, pin), session);
     }
 
     #region Spawn
 
-    private async void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
+    private void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
+        // roles with rank pins wait for the pin to go on first
         if (args.JobId == null
-            || !_proto.HasIndex<JobPrototype>(args.JobId)
-            || LoadoutKitPrototype.ForJob(_proto, args.JobId) is not { } kit)
+            || !_proto.TryIndex<JobPrototype>(args.JobId, out var job)
+            || job.Rank is { Pins.Count: > 0 })
             return;
 
-        var mob = args.Mob;
-        var picks = await LoadPicks(args.Player, args.Profile.Name, args.JobId, kit);
+        SpawnPicks(args.Mob, args.Player, args.Profile.Name, args.JobId, null);
+    }
+
+    private void OnPinApplied(FactionPinAppliedEvent args)
+    {
+        SpawnPicks(args.Mob, args.Player, args.CharacterName, args.Job, args.Pin);
+    }
+
+    private async void SpawnPicks(EntityUid mob, ICommonSession player, string characterName, string jobId, string? pin)
+    {
+        if (LoadoutKitPrototype.ForJob(_proto, jobId) is not { } kit)
+            return;
+
+        var picks = await LoadPicks(player, characterName, jobId, kit, pin);
         if (picks.Count == 0 || TerminatingOrDeleted(mob))
             return;
 
@@ -157,7 +177,7 @@ public sealed class LoadoutKitSystem : EntitySystem
             foreach (var (item, primary) in weapons)
                 PlaceWeapon(mob, item, primary);
 
-            foreach (var supply in WeaponSupplies(weapons.Select(w => w.Item).ToList(), args.JobId, kit))
+            foreach (var supply in WeaponSupplies(weapons.Select(w => w.Item).ToList(), jobId, kit))
                 Stash(mob, Spawn(supply, _transform.GetMapCoordinates(mob)));
         }
 
@@ -368,6 +388,16 @@ public sealed class LoadoutKitSystem : EntitySystem
             if (kitItems == null)
             {
                 own = false;
+
+                // #Cythisiax Added - no rank kit of the faction carries it, two spares of what it comes loaded with
+                if (SpareMagazine(weapon) is { } spare)
+                {
+                    result.Add(spare);
+                    result.Add(spare);
+                    first = false;
+                    continue;
+                }
+
                 kitItems = FindSetKit(weapon, allSets);
                 if (kitItems == null)
                     continue;
@@ -409,6 +439,23 @@ public sealed class LoadoutKitSystem : EntitySystem
         }
 
         return result;
+    }
+
+    // #Cythisiax Added - the magazine or cell the weapon comes loaded with, when it takes one
+    private EntProtoId? SpareMagazine(string weapon)
+    {
+        if (!_proto.TryIndex<EntityPrototype>(weapon, out var proto)
+            || !proto.TryComp<ItemSlotsComponent>(out var slotsComp, _factory))
+            return null;
+
+        // read the slot list once, the prototype copy is only looked at, never changed
+        var slots = slotsComp.Slots;
+        if (!slots.TryGetValue("gun_magazine", out var magazine)
+            || magazine.StartingItem is not { } item
+            || !_proto.HasIndex<EntityPrototype>(item))
+            return null;
+
+        return item;
     }
 
     private List<EntitySpawnEntry>? FindSetKit(string weapon, List<string> sets)
@@ -455,7 +502,7 @@ public sealed class LoadoutKitSystem : EntitySystem
 
     #region Saved picks
 
-    private async Task<List<LoadoutKitPick>> LoadPicks(ICommonSession session, string characterName, string job, LoadoutKitPrototype kit)
+    private async Task<List<LoadoutKitPick>> LoadPicks(ICommonSession session, string characterName, string job, LoadoutKitPrototype kit, string? pin)
     {
         FactionCharacterKit? row;
         try
@@ -478,7 +525,7 @@ public sealed class LoadoutKitSystem : EntitySystem
         {
             if (!kit.TryGetSlot(pick.Slot, out var slot)
                 || counts.GetValueOrDefault(pick.Slot) >= slot.Count
-                || !kit.Allows(job, pick.Slot, pick.Item))
+                || !kit.Allows(job, pick.Slot, pick.Item, pin))
                 continue;
 
             counts[pick.Slot] = counts.GetValueOrDefault(pick.Slot) + 1;

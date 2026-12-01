@@ -4,7 +4,8 @@
 // inventory, head and face down the left, body down the right, primary and secondary under their feet
 // like hands, and the misc pockets under that.
 // Every slot can take one thing from either of two places. Faction gear is the role's own gear list
-// (NCRA and so on), gear above their rank shows red. Loadout gear is the normal
+// (NCRA and so on), gear above their rank shows red. When the faction ranks gear by pin, it goes by the
+// rank pin the character wears in that role. Loadout gear is the normal
 // loadout list, it costs points from the character's budget and checks the same requirements it always
 // has. Click a slot to see both lists for it, right click a slot to go back to the default. Picking a loadout item
 // shows its name, description, tint and heirloom options above the list when the item allows them.
@@ -107,6 +108,24 @@ public sealed class LoadoutSheet : BoxContainer
 
     private EntityUid _dummy;
     private string _selectedSlot = string.Empty;
+
+    // the rank pin the character wears in this role, the faction gear list goes by it when the kit ranks
+    // gear by pin, set it before the lists are drawn
+    public string? Pin
+    {
+        get => _pin;
+        set
+        {
+            if (_pin == value)
+                return;
+
+            _pin = value;
+            if (_selectedSlot.Length > 0)
+                RebuildLists();
+        }
+    }
+
+    private string? _pin;
     private int _selectedIndex;
 
     public LoadoutSheet(
@@ -517,7 +536,7 @@ public sealed class LoadoutSheet : BoxContainer
         if (_kit != null)
         {
             var grid = NewGrid();
-            foreach (var (id, tier, allowed) in _kit.EntriesFor(Job.ID, _selectedSlot))
+            foreach (var (id, tier, allowed) in _kit.EntriesFor(Job.ID, _selectedSlot, Pin))
             {
                 var name = ItemName(id);
                 if (filter.Length > 0 && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))

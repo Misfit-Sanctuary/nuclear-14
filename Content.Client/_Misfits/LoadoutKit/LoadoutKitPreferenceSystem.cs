@@ -37,7 +37,7 @@ public sealed class LoadoutKitPreferenceSystem : EntitySystem
         if (_window is { Disposed: false } window
             && window.CharacterName == ev.CharacterName
             && window.Job.ID == ev.Job)
-            window.SetPicks(ev.Picks, ev.Saved);
+            window.SetPicks(ev.Picks, ev.Saved, ev.Pin);
     }
 
     public bool HasKit(JobPrototype job)

@@ -15,6 +15,10 @@
 // armor or uniform instead, and only ends up in their hand when none of those take it.
 // In chat and radio the prefix goes in front of their name, like 1SG John Doe, but only when
 // they're talking as themselves. Masked, disguised or no-ID speakers keep whatever name they show as.
+// Some pins only allow so many living wearers at once, one Major and so on. Whoever spawns when that rank
+// is full wears the highest one under it that's open, and gets told why. Their own pick stays saved, so
+// next round they get it back if it's open. Leadership can't promote someone into a full rank either.
+// Once the pin is on, the faction loadout gets told so it hands out gear for the rank they really wear.
 
 using System.Linq;
 using System.Threading.Tasks;
@@ -35,6 +39,7 @@ using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Inventory;
+using Content.Shared.Mobs.Systems;
 using Content.Shared.Roles;
 using Robust.Shared.Containers;
 using Robust.Shared.Player;
@@ -55,6 +60,7 @@ public sealed class FactionRankSystem : EntitySystem
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly IChatManager _chat = default!;
     [Dependency] private readonly ClothingPinSystem _pins = default!; // #Cythisiax Added
+    [Dependency] private readonly MobStateSystem _mobState = default!; // #Cythisiax Added - rank caps skip the dead
 
     private const string InsigniaSlot = "neck";
 
@@ -120,7 +126,10 @@ public sealed class FactionRankSystem : EntitySystem
         var pins = job.Rank!.Pins;
         var max = MaxIndex(pins, EarnedIndex(player, job), holder.GrantedRank, holder.GrantCapped);
         if (max < 0)
+        {
+            RaiseLocalEvent(new FactionPinAppliedEvent(mob, player, characterName, job.ID, null)); // #Cythisiax Added
             return;
+        }
 
         var held = PinIndex(pins, row?.HeldRank);
         var save = false;
@@ -134,13 +143,104 @@ public sealed class FactionRankSystem : EntitySystem
         if (save)
             SaveHolder(holder);
 
+        // #Cythisiax Added - a full rank drops them to the highest open one under it, their saved pick stays
+        var picked = held;
+        while (held > 0 && IsPinFull(pins[held].Pin, mob))
+            held--;
+
+        holder.HeldRank = pins[held].Pin.Id;
         ApplyPin(mob, pins, held);
 
-        if (held < max)
+        if (held < picked)
+        {
+            _chat.DispatchServerMessage(player, Loc.GetString("faction-rank-full",
+                ("rank", PinName(pins[picked].Pin)), ("worn", PinName(pins[held].Pin))));
+        }
+        else if (held < max)
         {
             _chat.DispatchServerMessage(player,
                 Loc.GetString("faction-rank-available", ("rank", PinName(pins[max].Pin))));
         }
+
+        RaiseLocalEvent(new FactionPinAppliedEvent(mob, player, characterName, job.ID, pins[held].Pin.Id)); // #Cythisiax Added
+    }
+
+    // #Cythisiax Added - How many living people may wear this pin at once, 0 when there's no limit
+    public int PinMax(string pin)
+    {
+        return _proto.TryIndex<EntityPrototype>(pin, out var proto)
+            && proto.TryComp<FactionRankComponent>(out var rank, _factory)
+                ? rank.Max
+                : 0;
+    }
+
+    // #Cythisiax Added - Whether the pin already has as many living wearers as it allows, not counting
+    // the one asking
+    public bool IsPinFull(string pin, EntityUid? except = null)
+    {
+        var max = PinMax(pin);
+        if (max <= 0)
+            return false;
+
+        var count = 0;
+        var query = EntityQueryEnumerator<FactionRankHolderComponent>();
+        while (query.MoveNext(out var uid, out var holder))
+        {
+            if (uid == except || holder.HeldRank != pin || _mobState.IsDead(uid))
+                continue;
+
+            if (++count >= max)
+                return true;
+        }
+
+        return false;
+    }
+
+    // #Cythisiax Added - The rank a promotion would step someone into, when that rank is already full
+    public bool PromotionFull(EntityUid body, out string rankName)
+    {
+        rankName = string.Empty;
+        if (!TryComp<FactionRankHolderComponent>(body, out var holder)
+            || !_proto.TryIndex(holder.Job, out var job)
+            || job.Rank is not { } rank)
+            return false;
+
+        var next = PinIndex(rank.Pins, holder.HeldRank) + 1;
+        if (next <= 0 || next >= rank.Pins.Count || !IsPinFull(rank.Pins[next].Pin, body))
+            return false;
+
+        rankName = PinName(rank.Pins[next].Pin);
+        return true;
+    }
+
+    // #Cythisiax Added - The pin a character wears in a role, the one they picked when they can still
+    // wear it, the highest they can wear when they haven't picked or can't anymore. Same answer the spawn
+    // gives, the faction loadout sheet uses it to know which gear their rank gets.
+    public async Task<string?> GetWornPinAsync(ICommonSession player, string characterName, string jobId)
+    {
+        if (!_proto.TryIndex<JobPrototype>(jobId, out var job) || job.Rank is not { Pins.Count: > 0 } rank)
+            return null;
+
+        FactionCharacterRank? row = null;
+        try
+        {
+            var rows = await _db.GetFactionCharacterRanksAsync(player.UserId.UserId, characterName);
+            row = rows.FirstOrDefault(r => r.Ladder == job.ID);
+        }
+        catch (Exception e)
+        {
+            Log.Error($"Failed to load faction rank for {player.Name} ({characterName}): {e}");
+        }
+
+        var max = MaxIndex(rank.Pins, EarnedIndex(player, job), row?.GrantedRank, row?.GrantCapped ?? false);
+        if (max < 0)
+            return null;
+
+        var held = PinIndex(rank.Pins, row?.HeldRank);
+        if (held < 0 || held > max)
+            held = max;
+
+        return rank.Pins[held].Pin.Id;
     }
 
     #endregion
@@ -494,4 +594,15 @@ public sealed class FactionRankSystem : EntitySystem
     }
 
     #endregion
+}
+
+// #Cythisiax Added - Raised once a pin character's rank pin is on after they spawn, with the pin they really
+// wear, null when they can't wear any yet. The faction loadout waits for this before it hands out gear.
+public sealed class FactionPinAppliedEvent(EntityUid mob, ICommonSession player, string characterName, string job, string? pin) : EntityEventArgs
+{
+    public readonly EntityUid Mob = mob;
+    public readonly ICommonSession Player = player;
+    public readonly string CharacterName = characterName;
+    public readonly string Job = job;
+    public readonly string? Pin = pin;
 }

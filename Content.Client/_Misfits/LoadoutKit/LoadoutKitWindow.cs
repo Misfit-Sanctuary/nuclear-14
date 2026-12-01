@@ -64,8 +64,9 @@ public sealed class LoadoutKitWindow : DefaultWindow
         });
     }
 
-    public void SetPicks(IReadOnlyList<LoadoutKitPick> picks, bool saved)
+    public void SetPicks(IReadOnlyList<LoadoutKitPick> picks, bool saved, string? pin)
     {
+        _sheet.Pin = pin;
         _sheet.SetKitPicks(picks);
         _save.Disabled = string.IsNullOrWhiteSpace(CharacterName);
         _status.Text = saved ? Loc.GetString("loadout-kit-saved") : string.Empty;
