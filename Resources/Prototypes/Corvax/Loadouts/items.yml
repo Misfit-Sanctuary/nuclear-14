@@ -3,7 +3,7 @@
    category: Items
    cost: 4
    requirements:
-   - !type:OverallTimeRequirement
+   - !type:CharacterOverallTimeRequirement # #Cythisiax Fixed - engine 297 needs the exact name
       min: 3600 # 60 min
    - !type:CharacterDepartmentRequirement
     inverted: true

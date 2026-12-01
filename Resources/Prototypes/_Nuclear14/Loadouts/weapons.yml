@@ -187,7 +187,7 @@
   category: Weapons
   cost: 4
   requirements:
-    - !type:OverallTimeRequirement
+    - !type:CharacterOverallTimeRequirement # #Cythisiax Fixed - engine 297 needs the exact name
       min: 6800
     - !type:CharacterItemGroupRequirement
       group: N14LoadoutGuns
