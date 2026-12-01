@@ -575,9 +575,21 @@ public sealed class LoadoutSheet : BoxContainer
             var view = _profile.WithRoleLoadout(Job.ID, others, _prototypes).ForRoleLoadout(Job.ID, _prototypes);
             var remaining = _budget - others.Sum(p => LoadoutCost(p.LoadoutName));
 
+            // #Cythisiax Added - gear the faction list already has isn't shown again down here
+            var factionItems = new HashSet<string>();
+            if (_kit != null)
+            {
+                foreach (var entry in _kit.EntriesFor(Job.ID, _selectedSlot, Pin, _jobRequirements.GetRawPlayTimeTrackers()))
+                    factionItems.Add(entry.Item1.Id);
+            }
+
             foreach (var (proto, slot) in _loadouts)
             {
                 if (slot != _selectedSlot)
+                    continue;
+
+                // #Cythisiax Added - unless it's the one already picked from here
+                if (factionItems.Contains(proto.Items[0]) && current?.Loadout?.LoadoutName != proto.ID)
                     continue;
 
                 var name = LoadoutName(proto);
@@ -960,7 +972,8 @@ public sealed class LoadoutSheet : BoxContainer
                 _entities.DeleteEntity(spawned);
         }
 
-        if (_picks.TryGetValue("Primary", out var primary) && primary[0] is { } weapon
+        if (_layout.WeaponSlot(LoadoutKitWeapon.Primary) is { } primarySlot // #Cythisiax Edited - the slot says it's the primary
+            && _picks.TryGetValue(primarySlot, out var primary) && primary[0] is { } weapon
             && _prototypes.HasIndex<EntityPrototype>(weapon.Entity))
         {
             var spawned = _entities.SpawnEntity(weapon.Entity, MapCoordinates.Nullspace);
@@ -1024,7 +1037,7 @@ public sealed class LoadoutSheet : BoxContainer
                 var big = item.TryComp<ItemComponent>(out var itemComp, _factory)
                     && _prototypes.TryIndex(itemComp.Size, out var size)
                     && size.Weight >= large;
-                slot = _layout.Slots.FirstOrDefault(s => s.Column == LoadoutKitColumn.Weapons && s.Id == (big ? "Primary" : "Secondary"))?.Id;
+                slot = _layout.WeaponSlot(big ? LoadoutKitWeapon.Primary : LoadoutKitWeapon.Secondary); // #Cythisiax Edited - the slot says which weapon it holds
             }
             else if (item.TryComp<ClothingComponent>(out var clothing, _factory))
             {

@@ -167,8 +167,8 @@ public sealed class LoadoutKitSystem : EntitySystem
             if (!kit.TryGetSlot(pick.Slot, out var slot) || slot.EquipSlot != null || pick.Item == LoadoutKitPick.Empty)
                 continue;
 
-            if (slot.Column == LoadoutKitColumn.Weapons)
-                weapons.Add((pick.Item, slot.Id == "Primary"));
+            if (slot.Column == LoadoutKitColumn.Weapons || slot.Weapon != LoadoutKitWeapon.None) // #Cythisiax Edited - the slot says which weapon it holds
+                weapons.Add((pick.Item, slot.Weapon == LoadoutKitWeapon.Primary));
             else
                 misc.Add(pick.Item);
         }

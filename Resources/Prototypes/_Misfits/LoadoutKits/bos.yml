@@ -21,21 +21,7 @@
     BoSArchivist: 3
     BoSOffDuty: 1
     BoSWestElderCommander: 3
-  slots:
-  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
-  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
-  - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
-  - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
-  - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
-  - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
-  - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
-  - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
-  - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
-  - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
-  - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }
-  - { id: Belt, name: loadout-kit-slot-belt, equipSlot: belt, column: Right, icon: belt }
-  - { id: Boots, name: loadout-kit-slot-boots, equipSlot: shoes, column: Right, icon: shoes }
-  - { id: Misc, name: loadout-kit-slot-misc, count: 5, column: Misc, icon: pocket }
+  parent: Default # #Cythisiax Edited - slots come from the Default kit
   sections:
   - name: Aspirants
     jobs: [BoSInitiate, BoSMidSquire, BoSWestElderCommander]
@@ -125,7 +111,7 @@
     - { id: MisfitsT45ClothingOuterPowerArmorBoS, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterPowerArmorT60BOS, slot: Armor, tier: 2 }
     - { id: N14ClothingOuterPowerArmorWashT51Elite, slot: Armor, tier: 3 }
-    - { id: MisfitsClothingOuterPowerArmorBoS509HonorGuard, slot: Armor, tier: 3 }
+    - { id: MisfitsClothingOuterPowerArmorBoS509HonorGuard, slot: Armor, tier: 3, jobs: [BoSHonorGuard, BoSWestElderCommander] } # #Cythisiax Edited - Honor Guard suit, not the Head Paladin's
     - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
     - { id: MisfitsClothingBeltPaladinWebbing, slot: Belt, tier: 1 }
     # #Cythisiax Added - Midwest and Washington recolors and extra caste drip, same armor as the caste gear they sit with
@@ -137,7 +123,7 @@
     - { id: N14ClothingOuterPowerArmorWashT51, slot: Armor, tier: 1 }
     - { id: N14ClothingOuterPowerArmorMidwestSilver, slot: Armor, tier: 2 }
     - { id: N14ClothingOuterPowerArmorMidwestCommander, slot: Armor, tier: 3 }
-    - { id: N14ClothingOuterPowerArmorT51BC, slot: Armor, tier: 3 }
+    - { id: N14ClothingOuterPowerArmorT51BC, slot: Armor, tier: 3, jobs: [BoSHonorGuard, BoSWestElderCommander] } # #Cythisiax Edited - kept off the Head Paladin
     - { id: MisfitsClothingOuterPowerArmorBoS509HeadPaladin, slot: Armor, tier: 3 }
     - { id: N14ClothingPAGauntletsMBoS, slot: Gloves, tier: 1 }
     - { id: N14ClothingPABootsMBoS, slot: Boots, tier: 1 }

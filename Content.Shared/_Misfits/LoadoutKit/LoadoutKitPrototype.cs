@@ -7,18 +7,29 @@
 // they can pick instead of the job, so a Private and a Specialist in the same job get different gear.
 // An item can also ask for hours played in a role, like the Legion power armor needing 20 hours as a
 // Prime Decanus. Without the hours it shows locked, and the server won't save it or hand it out.
+// A kit can name a parent and take its slot list from it, so every faction kit just says parent Default
+// and the slots live in one place. Slots say which one is the primary and secondary weapon, so the slot
+// names themselves can be anything.
 
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
 namespace Content.Shared._Misfits.LoadoutKit;
 
 [Prototype("loadoutKit")]
-public sealed partial class LoadoutKitPrototype : IPrototype
+public sealed partial class LoadoutKitPrototype : IPrototype, IInheritingPrototype
 {
     [IdDataField]
     public string ID { get; private set; } = default!;
+
+    [ParentDataField(typeof(AbstractPrototypeIdArraySerializer<LoadoutKitPrototype>))]
+    public string[]? Parents { get; private set; }
+
+    [AbstractDataField]
+    [NeverPushInheritance]
+    public bool Abstract { get; private set; }
 
     // the jobs that get this kit and their authority level, same numbers as the req vendors
     [DataField]
@@ -28,14 +39,17 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     [DataField]
     public Dictionary<EntProtoId, int> PinTiers = new();
 
-    [DataField(required: true)]
+    // taken from the parent when the kit doesn't list its own
+    [DataField]
     public List<LoadoutKitSlot> Slots = new();
 
     [DataField]
     public List<LoadoutKitSection> Sections = new();
 
     // the slot layout every role without a faction kit uses on the Loadout sheet, it hands out nothing itself
+    // the layout for roles with no faction kit, never passed down to kits that use it as a parent
     [DataField]
+    [NeverPushInheritance]
     public bool Default;
 
     public bool TryGetSlot(string id, out LoadoutKitSlot slot)
@@ -155,6 +169,18 @@ public sealed partial class LoadoutKitPrototype : IPrototype
         return ItemsFor(job, slot, pin, playtime).Contains(item);
     }
 
+    // the id of the slot that holds this kind of weapon, null when the kit has none
+    public string? WeaponSlot(LoadoutKitWeapon weapon)
+    {
+        foreach (var slot in Slots)
+        {
+            if (slot.Weapon == weapon)
+                return slot.Id;
+        }
+
+        return null;
+    }
+
     public static LoadoutKitPrototype? ForJob(IPrototypeManager prototypes, string job)
     {
         foreach (var kit in prototypes.EnumeratePrototypes<LoadoutKitPrototype>())
@@ -205,6 +231,17 @@ public sealed partial class LoadoutKitSlot
 
     [DataField]
     public string Icon = "pocket";
+
+    // #Cythisiax Added - which weapon this slot holds, the primary goes on the back or suit storage at spawn
+    [DataField]
+    public LoadoutKitWeapon Weapon = LoadoutKitWeapon.None;
+}
+
+public enum LoadoutKitWeapon : byte
+{
+    None,
+    Primary,
+    Secondary,
 }
 
 public enum LoadoutKitColumn : byte

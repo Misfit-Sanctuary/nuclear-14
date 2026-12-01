@@ -1,10 +1,11 @@
-# #Cythisiax Added - Slot layout for the Loadout sheet on roles that have no faction kit, no free gear in it
+# #Cythisiax Added - Slot layout for the Loadout sheet on roles that have no faction kit, no free gear in it.
+# Faction kits use this as their parent so they all share one slot list, change slots here.
 - type: loadoutKit
   id: Default
   default: true
   slots:
-  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
-  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
+  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r, weapon: Primary }
+  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l, weapon: Secondary }
   - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
   - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
   - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
