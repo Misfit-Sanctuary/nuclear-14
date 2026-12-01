@@ -328,6 +328,7 @@ namespace Content.Server.Database
                 {
                     CustomName = l.CustomName, CustomDescription = l.CustomDescription,
                     CustomColorTint = l.CustomColorTint, CustomHeirloom = l.CustomHeirloom, Selected = true,
+                    Job = l.Job, // #Cythisiax Added - the role this pick belongs to
                 }).ToHashSet(),
                 barkVoice, // Corvax-Fallout-Barks
                 speechVerbPreference // #Misfits Add - vocal style
@@ -431,7 +432,7 @@ namespace Content.Server.Database
 
             profile.Loadouts.Clear();
             profile.Loadouts.AddRange(humanoid.LoadoutPreferences
-                .Select(l => new Loadout(l.LoadoutName, l.CustomName, l.CustomDescription, l.CustomColorTint, l.CustomHeirloom)));
+                .Select(l => new Loadout(l.LoadoutName, l.CustomName, l.CustomDescription, l.CustomColorTint, l.CustomHeirloom, l.Job))); // #Cythisiax Edited - keep the role
 
             profile.BarkVoice = humanoid.BarkVoice; // Corvax-Fallout-Barks
             profile.SpeechVerbPreference = humanoid.SpeechVerbPreference; // #Misfits Add - vocal style
@@ -2043,6 +2044,42 @@ INSERT INTO player_round (players_id, rounds_id) VALUES ({players[player]}, {id}
                     HeldRank = data.HeldRank,
                     GrantedRank = data.GrantedRank,
                     GrantCapped = data.GrantCapped,
+                });
+            }
+
+            await db.DbContext.SaveChangesAsync();
+        }
+
+        // #Cythisiax Added - custom loadout kit, one per character per job
+        public async Task<FactionCharacterKit?> GetFactionCharacterKitAsync(
+            Guid playerId, string characterName, string job, CancellationToken cancel = default)
+        {
+            await using var db = await GetDb(cancel);
+
+            return await db.DbContext.FactionCharacterKit
+                .SingleOrDefaultAsync(k => k.PlayerId == playerId && k.CharacterName == characterName && k.Job == job, cancel);
+        }
+
+        // #Cythisiax Added - custom loadout kit
+        public async Task UpsertFactionCharacterKitAsync(FactionCharacterKit data)
+        {
+            await using var db = await GetDb();
+
+            var existing = await db.DbContext.FactionCharacterKit
+                .SingleOrDefaultAsync(k => k.PlayerId == data.PlayerId && k.CharacterName == data.CharacterName && k.Job == data.Job);
+
+            if (existing != null)
+            {
+                existing.Items = data.Items;
+            }
+            else
+            {
+                db.DbContext.FactionCharacterKit.Add(new FactionCharacterKit
+                {
+                    PlayerId = data.PlayerId,
+                    CharacterName = data.CharacterName,
+                    Job = data.Job,
+                    Items = data.Items,
                 });
             }
 

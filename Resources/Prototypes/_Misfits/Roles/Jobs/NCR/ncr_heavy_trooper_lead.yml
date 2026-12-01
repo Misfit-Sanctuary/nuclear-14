@@ -2,6 +2,7 @@
 
 - type: job
   id: NCRHeavyTrooperLead
+  tier: NCRANCO # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true

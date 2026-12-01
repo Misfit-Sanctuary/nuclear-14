@@ -1,0 +1,13 @@
+# #Cythisiax Added - NCRA job tiers, bundles the jobs into three rows in the job lists
+
+- type: jobTier
+  id: NCRAOfficer
+  name: job-tier-ncra-officer
+
+- type: jobTier
+  id: NCRANCO
+  name: job-tier-ncra-nco
+
+- type: jobTier
+  id: NCRAEnlisted
+  name: job-tier-ncra-enlisted

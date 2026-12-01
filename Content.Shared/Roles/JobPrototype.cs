@@ -197,6 +197,9 @@ namespace Content.Shared.Roles
 
         [DataField]
         public Content.Shared._Misfits.FactionRank.JobRank? Rank { get; private set; } // #Cythisiax Added - the rank this job wears, set right in the job yaml
+
+        [DataField]
+        public ProtoId<Content.Shared._Misfits.JobTier.JobTierPrototype>? Tier { get; private set; } // #Cythisiax Added - groups this job under a tier row in the job lists, looks only
     }
 
     /// <summary>

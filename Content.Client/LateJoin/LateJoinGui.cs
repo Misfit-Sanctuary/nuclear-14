@@ -22,6 +22,8 @@ using Robust.Shared.Utility;
 using static Robust.Client.UserInterface.Controls.BoxContainer;
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Client._Misfits.FactionRank; // #Cythisiax Added - latejoin rank picker
+using Content.Client._Misfits.JobTier; // #Cythisiax Added - job tier rows
+using Content.Client._Misfits.LoadoutKit; // #Cythisiax Added - loadout kit builder
 
 namespace Content.Client.LateJoin
 {
@@ -56,6 +58,9 @@ namespace Content.Client.LateJoin
         // #Cythisiax Added - rank dropdown for pin jobs
         private readonly FactionRankPreferenceSystem _rankPreferences;
         private bool _rankPickersPending;
+
+        // #Cythisiax Added - tier rows per station, their open counts get redrawn when slots change
+        private readonly List<(NetEntity Station, JobTierGroup Group)> _tierGroups = new();
 
         public LateJoinGui()
         {
@@ -104,6 +109,8 @@ namespace Content.Client.LateJoin
         private void RebuildUI()
         {
             _rankPickersPending = false; // #Cythisiax Added
+            _tierGroups.Clear(); // #Cythisiax Added
+            _rankBlockBase.Clear(); // #Cythisiax Added
             _base.RemoveAllChildren();
             _jobLists.Clear();
             _jobButtons.Clear();
@@ -331,9 +338,14 @@ namespace Content.Client.LateJoin
                     _jobCategories[id][department.ID] = category;
                     jobList.AddChild(category);
 
+                    var departmentTiers = new Dictionary<string, JobTierGroup>(); // #Cythisiax Added
+
                     foreach (var prototype in jobsAvailable)
                     {
                         var value = stationAvailable[prototype.ID];
+
+                        // #Cythisiax Added - tiered jobs go inside their tier row instead of straight in the department
+                        var tierGroup = JobTierGroup.GroupFor(prototype, departmentContents, departmentTiers, _prototypeManager);
 
                         var jobLabel = new Label
                         {
@@ -367,7 +379,7 @@ namespace Content.Client.LateJoin
                         jobButton.AddChild(jobSelector);
 
                         // #Misfits Tweak - stronger gap makes role tier breaks readable in ranked departments.
-                        if (prototype.ShowBorder)
+                        if (prototype.ShowBorder && prototype.Tier == null) // #Cythisiax Edited - tier rows already split them up
                         {
                             departmentContents.AddChild(new PanelContainer
                             {
@@ -378,22 +390,36 @@ namespace Content.Client.LateJoin
                         }
 
                         // #Cythisiax Edited - pin jobs (NCR / Enclave) get their rank dropdown beside the job button
-                        var rankPicker = _rankPreferences.BuildPicker(
-                            (_prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile)?.Name,
-                            prototype, 160, out var rankPending);
-                        _rankPickersPending |= rankPending;
-                        if (rankPicker != null)
+                        // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                        OptionButton? rankPicker = null;
+                        if (tierGroup == null)
+                        {
+                            rankPicker = _rankPreferences.BuildPicker(
+                                (_prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile)?.Name,
+                                prototype, 185, out var rankPending); // #Cythisiax Edited - wide enough for Second Lieutenant
+                            _rankPickersPending |= rankPending;
+                        }
+                        Control jobRowControl = jobButton; // #Cythisiax Added
+                        // #Cythisiax Added - loadout kit builder button for roles with a kit list
+                        var kitButton = _entitySystem.GetEntitySystem<LoadoutKitPreferenceSystem>().BuildButton(
+                            () => _prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile, prototype);
+                        if (rankPicker != null || kitButton != null)
                         {
                             jobButton.HorizontalExpand = true;
                             var jobRow = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
                             jobRow.AddChild(jobButton);
-                            jobRow.AddChild(rankPicker);
-                            departmentContents.AddChild(jobRow);
+                            if (rankPicker != null)
+                                jobRow.AddChild(rankPicker);
+                            if (kitButton != null)
+                                jobRow.AddChild(kitButton);
+                            jobRowControl = jobRow; // #Cythisiax Edited
                         }
+
+                        // #Cythisiax Edited - tier row or department. A role that can't wear the tier's rank can't be joined
+                        if (tierGroup != null)
+                            tierGroup.AddRole(prototype, jobRowControl, blocked => SetRankBlocked(jobButton, blocked != null));
                         else
-                        {
-                            departmentContents.AddChild(jobButton);
-                        }
+                            departmentContents.AddChild(jobRowControl);
 
                         jobButton.OnPressed += _ => SelectedId.Invoke((id, jobButton.JobId));
 
@@ -452,6 +478,11 @@ namespace Content.Client.LateJoin
                             jobButton.Disabled = true;
                         }
 
+                        // #Cythisiax Added - locked jobs don't count toward the tier's open slots
+                        if (jobButton.Disabled && value != 0 && prototype.Tier is { } lockedTier
+                            && departmentTiers.TryGetValue(lockedTier, out var lockedGroup))
+                            lockedGroup.LockedJobs.Add(prototype.ID);
+
                         if (!_jobButtons[id].ContainsKey(prototype.ID))
                         {
                             _jobButtons[id][prototype.ID] = new List<JobButton>();
@@ -459,12 +490,82 @@ namespace Content.Client.LateJoin
 
                         _jobButtons[id][prototype.ID].Add(jobButton);
                     }
+
+                    // #Cythisiax Added
+                    foreach (var group in departmentTiers.Values)
+                    {
+                        _tierGroups.Add((id, group));
+                        RefreshTier(group, stationAvailable);
+                        group.SetupRank(_rankPreferences,
+                            (_prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile)?.Name,
+                            out var tierPending);
+                        _rankPickersPending |= tierPending;
+                    }
                 }
             }
         }
 
+        // #Cythisiax Added - roles that can't wear the tier's picked rank can't be joined, and come back when
+        // they can, unless something else already shut them, like no slots or a missing whitelist
+        private readonly Dictionary<JobButton, bool> _rankBlockBase = new();
+
+        private void SetRankBlocked(JobButton button, bool blocked)
+        {
+            if (!_rankBlockBase.TryGetValue(button, out var wasDisabled))
+            {
+                wasDisabled = button.Disabled;
+                _rankBlockBase[button] = wasDisabled;
+            }
+
+            button.Disabled = blocked || wasDisabled || button.Amount == 0;
+        }
+
+        // #Cythisiax Added - tier row shows the open slots it holds, plus each job's own count under it
+        private void RefreshTier(JobTierGroup group, IReadOnlyDictionary<string, uint?> slots)
+        {
+            var open = 0u;
+            var unlimited = false;
+            var parts = new List<string>();
+
+            foreach (var job in group.TierJobs)
+            {
+                var name = group.ShortName(job); // #Cythisiax Edited - drops the faction word, the tier already says it
+                if (group.LockedJobs.Contains(job.ID))
+                {
+                    parts.Add(JobTierGroup.Grey(Loc.GetString("job-tier-job-locked", ("job", name))));
+                    continue;
+                }
+
+                if (!slots.TryGetValue(job.ID, out var count))
+                    count = 0;
+
+                if (count == null)
+                {
+                    unlimited = true;
+                    parts.Add(JobTierGroup.Plain(Loc.GetString("job-tier-job-unlimited", ("job", name))));
+                    continue;
+                }
+
+                open += count.Value;
+                var line = Loc.GetString("job-tier-job-open", ("job", name), ("count", count.Value));
+                parts.Add(count.Value == 0 ? JobTierGroup.Grey(line) : JobTierGroup.Plain(line));
+            }
+
+            group.SetHeader(unlimited
+                ? Loc.GetString("job-tier-open-unlimited")
+                : Loc.GetString("job-tier-open", ("count", open)));
+            group.SetSummary(parts);
+        }
+
         private void JobsAvailableUpdated(IReadOnlyDictionary<NetEntity, Dictionary<string, uint?>> updatedJobs)
         {
+            // #Cythisiax Added - keep the tier counts in step with the job buttons
+            foreach (var (station, group) in _tierGroups)
+            {
+                if (updatedJobs.TryGetValue(station, out var slots))
+                    RefreshTier(group, slots);
+            }
+
             foreach (var stationEntries in updatedJobs)
             {
                 if (_jobButtons.ContainsKey(stationEntries.Key))

@@ -95,6 +95,9 @@ public sealed class SharedLoadoutSystem : EntitySystem
         if (!job.SpawnLoadout)
             return (failedLoadouts, allLoadouts);
 
+        // #Cythisiax Added - only this role's loadout picks count, points and item limits included
+        profile = profile.ForRoleLoadout(job.ID, _prototype);
+
         var remainingPoints = Math.Max(0, _configuration.GetCVar(CCVars.GameLoadoutsPoints)
             + SharedSpecialSystem.GetCharismaLoadoutPointModifier(SpecialProfile.EnsureValid(profile.Special).Charisma));
 
@@ -210,13 +213,15 @@ public abstract partial class Loadout
     [DataField] public string? CustomDescription { get; set; }
     [DataField] public string? CustomColorTint { get; set; }
     [DataField] public bool? CustomHeirloom { get; set; }
+    [DataField] public string? Job { get; set; } // #Cythisiax Added - the role this pick belongs to, empty for the old shared picks
 
     protected Loadout(
         string loadoutName,
         string? customName = null,
         string? customDescription = null,
         string? customColorTint = null,
-        bool? customHeirloom = null
+        bool? customHeirloom = null,
+        string? job = null // #Cythisiax Added
     )
     {
         LoadoutName = loadoutName;
@@ -224,6 +229,7 @@ public abstract partial class Loadout
         CustomDescription = customDescription;
         CustomColorTint = customColorTint;
         CustomHeirloom = customHeirloom;
+        Job = job; // #Cythisiax Added
     }
 }
 
@@ -237,6 +243,7 @@ public sealed partial class LoadoutPreference : Loadout
         string? customName = null,
         string? customDescription = null,
         string? customColorTint = null,
-        bool? customHeirloom = null
-    ) : base(loadoutName, customName, customDescription, customColorTint, customHeirloom) { }
+        bool? customHeirloom = null,
+        string? job = null // #Cythisiax Added
+    ) : base(loadoutName, customName, customDescription, customColorTint, customHeirloom, job) { }
 }

@@ -793,6 +793,43 @@ namespace Content.Server.Database.Migrations.Postgres
                         });
                 });
 
+            modelBuilder.Entity("Content.Server.Database.FactionCharacterKit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasColumnName("faction_character_kit_id");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("CharacterName")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("character_name");
+
+                    b.Property<string>("Items")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("items");
+
+                    b.Property<string>("Job")
+                        .IsRequired()
+                        .HasColumnType("text")
+                        .HasColumnName("job");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("uuid")
+                        .HasColumnName("player_id");
+
+                    b.HasKey("Id")
+                        .HasName("PK_faction_character_kit");
+
+                    b.HasIndex("PlayerId", "CharacterName", "Job")
+                        .IsUnique();
+
+                    b.ToTable("faction_character_kit", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.FactionCharacterRank", b =>
                 {
                     b.Property<int>("Id")
@@ -1000,6 +1037,10 @@ namespace Content.Server.Database.Migrations.Postgres
                         .HasColumnType("text")
                         .HasColumnName("custom_name");
 
+                    b.Property<string>("Job")
+                        .HasColumnType("text")
+                        .HasColumnName("job");
+
                     b.Property<string>("LoadoutName")
                         .IsRequired()
                         .HasColumnType("text")
@@ -1012,7 +1053,7 @@ namespace Content.Server.Database.Migrations.Postgres
                     b.HasKey("Id")
                         .HasName("PK_loadout");
 
-                    b.HasIndex("ProfileId", "LoadoutName")
+                    b.HasIndex("ProfileId", "LoadoutName", "Job")
                         .IsUnique();
 
                     b.ToTable("loadout", (string)null);

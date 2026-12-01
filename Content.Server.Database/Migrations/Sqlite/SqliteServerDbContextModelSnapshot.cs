@@ -751,6 +751,41 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.ToTable("connection_log", (string)null);
                 });
 
+            modelBuilder.Entity("Content.Server.Database.FactionCharacterKit", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER")
+                        .HasColumnName("faction_character_kit_id");
+
+                    b.Property<string>("CharacterName")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("character_name");
+
+                    b.Property<string>("Items")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("items");
+
+                    b.Property<string>("Job")
+                        .IsRequired()
+                        .HasColumnType("TEXT")
+                        .HasColumnName("job");
+
+                    b.Property<Guid>("PlayerId")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("player_id");
+
+                    b.HasKey("Id")
+                        .HasName("PK_faction_character_kit");
+
+                    b.HasIndex("PlayerId", "CharacterName", "Job")
+                        .IsUnique();
+
+                    b.ToTable("faction_character_kit", (string)null);
+                });
+
             modelBuilder.Entity("Content.Server.Database.FactionCharacterRank", b =>
                 {
                     b.Property<int>("Id")
@@ -948,6 +983,10 @@ namespace Content.Server.Database.Migrations.Sqlite
                         .HasColumnType("TEXT")
                         .HasColumnName("custom_name");
 
+                    b.Property<string>("Job")
+                        .HasColumnType("TEXT")
+                        .HasColumnName("job");
+
                     b.Property<string>("LoadoutName")
                         .IsRequired()
                         .HasColumnType("TEXT")
@@ -960,7 +999,7 @@ namespace Content.Server.Database.Migrations.Sqlite
                     b.HasKey("Id")
                         .HasName("PK_loadout");
 
-                    b.HasIndex("ProfileId", "LoadoutName")
+                    b.HasIndex("ProfileId", "LoadoutName", "Job")
                         .IsUnique();
 
                     b.ToTable("loadout", (string)null);

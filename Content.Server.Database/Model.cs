@@ -61,6 +61,7 @@ namespace Content.Server.Database
         public DbSet<MarketSale> MarketSale { get; set; } = default!; // #Cythisiax Add - Market completed-sale ledger
         public DbSet<MarketSoldItem> MarketSoldItem { get; set; } = default!; // #Cythisiax Add - Sold-item anti-relist tags
         public DbSet<FactionCharacterRank> FactionCharacterRank { get; set; } = default!; // #Cythisiax Added - per-character faction rank (held pick + leadership grant)
+        public DbSet<FactionCharacterKit> FactionCharacterKit { get; set; } = default!; // #Cythisiax Added - per-character custom loadout kit per job
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -81,7 +82,7 @@ namespace Content.Server.Database
                 .IsUnique();
 
             modelBuilder.Entity<Loadout>()
-                .HasIndex(p => new { HumanoidProfileId = p.ProfileId, p.LoadoutName })
+                .HasIndex(p => new { HumanoidProfileId = p.ProfileId, p.LoadoutName, p.Job }) // #Cythisiax Edited - one pick per item per role
                 .IsUnique();
 
             modelBuilder.Entity<Job>()
@@ -144,6 +145,11 @@ namespace Content.Server.Database
             // #Cythisiax Added - one rank row per character per rank ladder
             modelBuilder.Entity<FactionCharacterRank>()
                 .HasIndex(r => new { r.PlayerId, r.CharacterName, r.Ladder })
+                .IsUnique();
+
+            // #Cythisiax Added - one custom kit per character per job
+            modelBuilder.Entity<FactionCharacterKit>()
+                .HasIndex(k => new { k.PlayerId, k.CharacterName, k.Job })
                 .IsUnique();
 
             // #Misfits Change - Unique persistence IDs for world objects
@@ -572,8 +578,9 @@ namespace Content.Server.Database
             string? customName = null,
             string? customDescription = null,
             string? customColorTint = null,
-            bool? customHeirloom = null
-        ) : base(loadoutName, customName, customDescription, customColorTint, customHeirloom) { }
+            bool? customHeirloom = null,
+            string? job = null // #Cythisiax Added - the role this pick belongs to
+        ) : base(loadoutName, customName, customDescription, customColorTint, customHeirloom, job) { }
     }
 
     public enum DbPreferenceUnavailableMode
@@ -1695,6 +1702,27 @@ namespace Content.Server.Database
         public string? GrantedRank { get; set; }
 
         public bool GrantCapped { get; set; }
+    }
+
+    // #Cythisiax Added - Custom loadout kit. One row per character per job holding the items the player
+    // picked in the lobby kit builder, written as slot=item pairs split by semicolons.
+    [Table("faction_character_kit")]
+    public sealed class FactionCharacterKit
+    {
+        [Required, Key, DatabaseGenerated(DatabaseGeneratedOption.Identity)]
+        public int Id { get; set; }
+
+        [Required]
+        public Guid PlayerId { get; set; }
+
+        [Required]
+        public string CharacterName { get; set; } = null!;
+
+        [Required]
+        public string Job { get; set; } = null!;
+
+        [Required]
+        public string Items { get; set; } = string.Empty;
     }
 
     /// A hardware ID value together with its <see cref="HwidType"/>.

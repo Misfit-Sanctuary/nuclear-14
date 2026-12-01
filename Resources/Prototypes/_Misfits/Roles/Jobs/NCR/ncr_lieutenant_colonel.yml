@@ -2,6 +2,7 @@
 
 - type: job
   id: NCRLTCol
+  tier: NCRAOfficer # #Cythisiax Added - tier row in the job lists
   setPreference: true
   whitelisted: true
   hideWithoutJobWhitelist: true

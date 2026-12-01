@@ -1,5 +1,6 @@
 - type: job
   id: NCRMedic
+  tier: NCRAEnlisted # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true

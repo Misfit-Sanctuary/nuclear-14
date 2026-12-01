@@ -1,0 +1,192 @@
+# #Cythisiax Added - NCRA custom loadout kit list, free extras built in the lobby kit builder. The whole
+# NCR armory from both req vendors in one pool that every NCRA role can pick from. Each item keeps the
+# lowest tier any vendor sells it at, 1 Enlisted, 2 NCO, 3 Officer, so officer gear stays with officers.
+- type: loadoutKit
+  id: NCRA
+  jobTiers:
+    NCRCadet: 1
+    SuperMutantNCRTrooper: 1
+    NCRMedic: 1
+    NCREngineer: 1
+    NCRWS: 1
+    NCRNCO: 2
+    NCRHeavyTrooper: 2
+    NCRHeavyTrooperLead: 2
+    NCRPlatoonLeader: 2
+    NCRCommander: 3
+    NCRLTCol: 3
+    NCRExecutiveOfficer: 3
+    NCRRO: 3
+    NCRDoctor: 3
+    NCRVertibirdPilot: 3
+  slots:
+  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
+  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
+  - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
+  - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
+  - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
+  - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
+  - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
+  - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
+  - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
+  - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
+  - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }
+  - { id: Belt, name: loadout-kit-slot-belt, equipSlot: belt, column: Right, icon: belt }
+  - { id: Boots, name: loadout-kit-slot-boots, equipSlot: shoes, column: Right, icon: shoes }
+  - { id: Misc, name: loadout-kit-slot-misc, count: 5, column: Misc, icon: pocket }
+  sections:
+  - name: NCR armory
+    entries:
+    - { id: N14WeaponRifle556Service, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifle556Butchered, slot: Primary, tier: 1 }
+    - { id: N14WeaponSniper44LeverCarbine, slot: Primary, tier: 1 }
+    - { id: N14WeaponShotgun, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
+    - { id: N14WeaponShotgunShort, slot: Primary, tier: 1 }
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG9mminfiltrator, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG12mm, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleOperative, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 2 }
+    - { id: N14WeaponLMG, slot: Primary, tier: 2 }
+    - { id: N14WeaponRifle308Battle, slot: Primary, tier: 2 }
+    - { id: N14WeaponShotgunTrench, slot: Primary, tier: 2 }
+    - { id: N14WeaponRifle762Marksman, slot: Primary, tier: 3 }
+    - { id: N14WeaponRifleM1GarandRepublicsPride, slot: Primary, tier: 3 }
+    - { id: N14WeaponPistol9mm, slot: Secondary, tier: 1 }
+    - { id: N14WeaponPistol45Colt, slot: Secondary, tier: 1 }
+    - { id: N14TrenchClub, slot: Secondary, tier: 1 }
+    - { id: N14WastelandFlagSpear, slot: Secondary, tier: 1 }
+    - { id: N14Hatchet, slot: Secondary, tier: 1 }
+    - { id: N14ripper, slot: Secondary, tier: 1 }
+    - { id: N14WeaponRevolverWebley, slot: Secondary, tier: 1 }
+    - { id: N14PoliceBaton, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserdotDesertEagle44, slot: Secondary, tier: 2 }
+    - { id: NCRCommissarSabre, slot: Secondary, tier: 2 }
+    - { id: N14ClothingHeadHatNCRBeretRecon, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRHelmetMetalDesert, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRHelmetNoCover, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRSidecap, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatWinterBoonie, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatWoodBoonie, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatDesertBoonie, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRStetson, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRHelmetMetalMedic, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRBeretMedic, slot: Helmet, tier: 1 }
+    - { id: MisfitsNCRMSLHelmet, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadHatNCRCommissarHat, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadHatNCRBeretOfficer, slot: Helmet, tier: 2 }
+    - { id: N14ClothingOuterNCRVestDesert, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRPouchedVestDesert, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRPlateDesert, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRTrenchRaider, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCREngineerVest, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterNCRMedicCombatArmor, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterNCRMedicLabCoat, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRVestCoatBlack, slot: Armor, tier: 1 }
+    - { id: MisfitsNCRPouchedCombatArmor, slot: Armor, tier: 1 }
+    - { id: MisfitsNCRMSLArmor, slot: Armor, tier: 2 }
+    - { id: MisfitsNCRHeavyCombatArmor, slot: Armor, tier: 2 }
+    - { id: MisfitsNCREliteCombatArmor, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterRangerVest, slot: Armor, tier: 2 }
+    - { id: MisfitsNCROfficerArmor, slot: Armor, tier: 2 }
+    - { id: MisfitsClothingOuterNCRTrenchCoat, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterRangerFieldArmor, slot: Armor, tier: 2 }
+    - { id: MisfitsClothingOuterNCRCommissarPlate, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterNCRDressJacket, slot: Armor, tier: 2 }
+    - { id: MisfitsNCRCommandArmor, slot: Armor, tier: 3 }
+    - { id: N14ClothingOuterNCRDressJacketCO, slot: Armor, tier: 3 }
+    - { id: N14ClothingUniformNCRRecon, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformNCRDesert, slot: Uniform, tier: 1 }
+    - { id: N14ClothingUniformNCRMedicVariant, slot: Uniform, tier: 1 }
+    - { id: MisfitsNCRMSLUniform, slot: Uniform, tier: 2 }
+    - { id: N14ClothingOfficerUniformNCRDesert, slot: Uniform, tier: 2 }
+    - { id: N14ClothingMaskSkirmisher, slot: Mask, tier: 1 }
+    - { id: N14ClothingMaskPlate, slot: Mask, tier: 1 }
+    - { id: N14ClothingMaskBrownBalaclava, slot: Mask, tier: 1 }
+    - { id: ClothingMaskSterile, slot: Mask, tier: 1 }
+    - { id: N14ClothingMaskBlackBalaclava, slot: Mask, tier: 1 }
+    - { id: MisfitsNCRMSLMask, slot: Mask, tier: 2 }
+    - { id: ClothingMaskCommissar, slot: Mask, tier: 2 }
+    - { id: N14ClothingHandsGlovesNitrile, slot: Gloves, tier: 1 }
+    - { id: MisfitsNCRMSLGloves, slot: Gloves, tier: 2 }
+    - { id: ClothingBeltNCRBandolier, slot: Belt, tier: 1 }
+    - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
+    - { id: ClothingBeltNCRPouches, slot: Belt, tier: 1 }
+    - { id: ClothingBeltRevolver, slot: Belt, tier: 1 }
+    - { id: ClothingBeltNCR, slot: Belt, tier: 1 }
+    - { id: ClothingBeltNCRShotgunner, slot: Belt, tier: 1 }
+    - { id: ClothingBeltNCRHarness, slot: Belt, tier: 1 }
+    - { id: N14ClothingBeltUtilityFilled, slot: Belt, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 2 }
+    - { id: MisfitsNCRMSLBoots, slot: Boots, tier: 2 }
+    - { id: N14ClothingBackpackNCR, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBackpackDuffelMilitaryMedical, slot: Backpack, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 2 }
+    - { id: N14ClothingNeckTownGuardMantle, slot: Neck, tier: 1 }
+    - { id: N14ClothingNeckCloakNCRWoods, slot: Neck, tier: 1 }
+    - { id: N14ClothingNeckCloakNCRSnow, slot: Neck, tier: 1 }
+    - { id: N14ClothingNeckCloakNCR, slot: Neck, tier: 1 }
+    - { id: N14ClothingNeckMantleNCR, slot: Neck, tier: 2 }
+    - { id: MisfitsClothingNeckNCRCommissarJacket, slot: Neck, tier: 2 }
+    - { id: N14ClothingNeckROmantleNCR, slot: Neck, tier: 3 }
+    - { id: N14ClothingEyesGlassesGoggles, slot: Eyes, tier: 1 }
+    - { id: N14ClothingEyesNCRGoggles, slot: Eyes, tier: 1 }
+    - { id: N14ClothingEyesGlassesWelding, slot: Eyes, tier: 1 }
+    - { id: N14ClothingEyesNCRNVGs, slot: Eyes, tier: 1 }
+    - { id: N14ClothingEyesGlassesPilot, slot: Eyes, tier: 2 }
+    - { id: ClothingEyesGlassesSunglasses, slot: Eyes, tier: 2 }
+    - { id: N14ClothingHeadsetNCR, slot: Radio, tier: 1 }
+    - { id: RadioHandheld, slot: Radio, tier: 1 }
+    - { id: MisfitsClothingHeadsetNCRMaster, slot: Radio, tier: 3 }
+    - { id: SmokeGrenade, slot: Misc, tier: 1 }
+    - { id: C4, slot: Misc, tier: 1 }
+    - { id: N14Stimpak, slot: Misc, tier: 1 }
+    - { id: N14RadXPill, slot: Misc, tier: 1 }
+    - { id: N14CleanGauze10, slot: Misc, tier: 1 }
+    - { id: N14Flare, slot: Misc, tier: 1 }
+    - { id: N14BoxCardboardMREBoxCFilled, slot: Misc, tier: 1 }
+    - { id: N14Psycho, slot: Misc, tier: 1 }
+    - { id: WarhornNCRBugle, slot: Misc, tier: 1 }
+    - { id: N14ShieldMetalHeavy, slot: Misc, tier: 1 }
+    - { id: N14ToolboxMechanical, slot: Misc, tier: 1 }
+    - { id: N14RadAwayBloodbag, slot: Misc, tier: 1 }
+    - { id: ClothingNeckStethoscope, slot: Misc, tier: 1 }
+    - { id: N14MedkitCombatFilled, slot: Misc, tier: 1 }
+    - { id: DefibrillatorCompact, slot: Misc, tier: 1 }
+    - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    - { id: N14Traumapack, slot: Misc, tier: 1 }
+    - { id: N14Ointment10, slot: Misc, tier: 1 }
+    - { id: N14Antidote, slot: Misc, tier: 1 }
+    - { id: N14SmellingSalts, slot: Misc, tier: 1 }
+    - { id: Bloodpack, slot: Misc, tier: 1 }
+    - { id: N14SuperStimpak, slot: Misc, tier: 1 }
+    - { id: SurgicalSterilanSpray, slot: Misc, tier: 1 }
+    - { id: MisfitsHealingSalve5, slot: Misc, tier: 1 }
+    - { id: MisfitsHerbalAnodyne5, slot: Misc, tier: 1 }
+    - { id: MisfitsDaturaHide5, slot: Misc, tier: 1 }
+    - { id: MisfitsSnakebiteTourniquet5, slot: Misc, tier: 1 }
+    - { id: Torch, slot: Misc, tier: 1 }
+    - { id: LuxuryPen, slot: Misc, tier: 2 }
+    - { id: BoxFolderClipboard, slot: Misc, tier: 3 }
+    - { id: N14Binoculars, slot: Misc, tier: 3 }
+    - { id: SyndicateWhistle, slot: Misc, tier: 3 }
+    - { id: SprayPaintDesertTan, slot: Misc, tier: 3 }
+
+# #Cythisiax Added - the pocket kit a player spawns with, use it in hand to unpack what they built in the lobby
+- type: entity
+  id: MisfitsCustomLoadoutKit
+  name: custom loadout kit
+  description: The gear you packed before deploying. Use it in hand to unpack it.
+  parent: BaseItem
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  - type: Item
+    size: Small
+  - type: CustomLoadoutKit

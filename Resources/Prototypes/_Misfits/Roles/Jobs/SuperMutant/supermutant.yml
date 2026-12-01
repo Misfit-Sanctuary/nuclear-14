@@ -279,6 +279,7 @@
 # Uses trooper_armor.rsi sprites. NCR dogtag marks allegiance.
 - type: job
   id: SuperMutantNCRTrooper
+  tier: NCRAEnlisted # #Cythisiax Added - tier row in the job lists
   jobWhitelistBypassesRoleTimers: true
   name: job-name-supermutant-ncr-trooper
   description: job-description-supermutant-ncr-trooper

@@ -272,7 +272,11 @@ namespace Content.Client.Lobby.UI
             // Forge-Change-End
             ImportButton.OnPressed += args => { ImportProfile(); };
             ExportButton.OnPressed += args => { ExportProfile(); };
-            SaveButton.OnPressed += args => { Save?.Invoke(); };
+            SaveButton.OnPressed += args =>
+            {
+                SaveLoadoutSheetKits(); // #Cythisiax Added - faction gear picks go to the server with the character, before the save resets the editor
+                Save?.Invoke();
+            };
             ResetButton.OnPressed += args =>
             {
                 SetProfile(
@@ -722,6 +726,7 @@ namespace Content.Client.Lobby.UI
             LoadoutsRemoveUnusableButton.OnPressed += _ => TryRemoveUnusableLoadouts();
 
             UpdateLoadouts(false);
+            SetupLoadoutSheet(); // #Cythisiax Added - the Loadout tab shows the loadout sheet
 
             #endregion
 
@@ -1125,6 +1130,7 @@ namespace Content.Client.Lobby.UI
             RefreshFlavorText();
             UpdateTraitPreferences();
             ReloadPreview();
+            ResetLoadoutSheet(); // #Cythisiax Added - fresh loadout sheet for the new or reset character
 
             if (Profile != null)
             {
@@ -1180,6 +1186,7 @@ namespace Content.Client.Lobby.UI
             JobList.DisposeAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
+            _jobTierGroups.Clear(); // #Cythisiax Added - job tier rows
             var firstCategory = true;
 
             // Get all displayed departments — filter by active tab and skip EditorHidden
@@ -1283,10 +1290,15 @@ namespace Content.Client.Lobby.UI
                     JobList.AddChild(category);
                 }
 
+                var departmentTiers = new Dictionary<string, Content.Client._Misfits.JobTier.JobTierGroup>(); // #Cythisiax Added
+
                 foreach (var job in jobs)
                 {
+                    // #Cythisiax Added - tiered jobs go inside their tier row instead of straight in the department
+                    var tierGroup = Content.Client._Misfits.JobTier.JobTierGroup.GroupFor(job, departmentContents, departmentTiers, _prototypeManager);
+
                     // #Misfits Tweak - stronger gap makes role tier breaks readable in ranked departments.
-                    if (job.ShowBorder)
+                    if (job.ShowBorder && job.Tier == null) // #Cythisiax Edited - tier rows already split them up
                     {
                         departmentContents.AddChild(new PanelContainer
                         {
@@ -1357,9 +1369,18 @@ namespace Content.Client.Lobby.UI
 
                     _jobPriorities.Add((job.ID, selector));
                     jobContainer.AddChild(selector);
-                    AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
-                    departmentContents.AddChild(jobContainer);
+                    if (tierGroup == null) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                        AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
+
+                    // #Cythisiax Edited - tier row or department
+                    if (tierGroup != null)
+                        tierGroup.AddRole(job, jobContainer);
+                    else
+                        departmentContents.AddChild(jobContainer);
                 }
+
+                _jobTierGroups.AddRange(departmentTiers.Values); // #Cythisiax Added
+                SetupTierRanks(departmentTiers.Values); // #Cythisiax Added - tier rank dropdowns
             }
 
             UpdateJobPriorities();
@@ -1370,6 +1391,7 @@ namespace Content.Client.Lobby.UI
             JobList.DisposeAllChildren();
             _jobCategories.Clear();
             _jobPriorities.Clear();
+            _jobTierGroups.Clear(); // #Cythisiax Added - job tier rows
             var firstCategory = true;
 
             var departments = _prototypeManager.EnumeratePrototypes<DepartmentPrototype>().ToArray();
@@ -1467,10 +1489,15 @@ namespace Content.Client.Lobby.UI
                     JobList.AddChild(category);
                 }
 
+                var departmentTiers = new Dictionary<string, Content.Client._Misfits.JobTier.JobTierGroup>(); // #Cythisiax Added
+
                 foreach (var job in jobs)
                 {
+                    // #Cythisiax Added - tiered jobs go inside their tier row instead of straight in the department
+                    var tierGroup = Content.Client._Misfits.JobTier.JobTierGroup.GroupFor(job, departmentContents, departmentTiers, _prototypeManager);
+
                     // #Misfits Tweak - stronger gap makes role tier breaks readable in ranked departments.
-                    if (job.ShowBorder)
+                    if (job.ShowBorder && job.Tier == null) // #Cythisiax Edited - tier rows already split them up
                     {
                         departmentContents.AddChild(new PanelContainer
                         {
@@ -1545,9 +1572,18 @@ namespace Content.Client.Lobby.UI
 
                     _jobPriorities.Add((job.ID, selector));
                     jobContainer.AddChild(selector);
-                    AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
-                    departmentContents.AddChild(jobContainer);
+                    if (tierGroup == null) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                        AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
+
+                    // #Cythisiax Edited - tier row or department
+                    if (tierGroup != null)
+                        tierGroup.AddRole(job, jobContainer);
+                    else
+                        departmentContents.AddChild(jobContainer);
                 }
+
+                _jobTierGroups.AddRange(departmentTiers.Values); // #Cythisiax Added
+                SetupTierRanks(departmentTiers.Values); // #Cythisiax Added - tier rank dropdowns
             }
 
             EnsureJobRequirementsValid(); // DeltaV
@@ -1734,6 +1770,7 @@ namespace Content.Client.Lobby.UI
             PreviewDummy = EntityUid.Invalid;
 
             _cfgManager.UnsubValueChanged(CCVars.GameLoadoutsEnabled, LoadoutsChanged);
+            ShutdownLoadoutSheet(); // #Cythisiax Added
         }
 
         private void SetAge(int newAge)
@@ -2203,6 +2240,8 @@ namespace Content.Client.Lobby.UI
                 var priority = Profile?.JobPriorities.GetValueOrDefault(jobId, JobPriority.Never) ?? JobPriority.Never;
                 prioritySelector.Select((int) priority);
             }
+
+            UpdateJobTierSummaries(); // #Cythisiax Added - tier rows show which of their jobs are picked
         }
 
         private void UpdateSexControls()
@@ -4352,19 +4391,24 @@ namespace Content.Client.Lobby.UI
             if (Profile?.LoadoutPreferences == null)
                 return;
 
-            var points = LoadoutPointBudget;
-            foreach (var pref in Profile.LoadoutPreferences
-                .Where(l => l.Selected)
-                .OrderByDescending(l => _prototypeManager.Index<LoadoutPrototype>(l.LoadoutName)?.Cost))
+            // #Cythisiax Edited - each role has its own points now, so the trim counts each role on its own
+            foreach (var role in Profile.LoadoutPreferences.GroupBy(l => l.Job).ToList())
             {
-                var cost = _prototypeManager.Index<LoadoutPrototype>(pref.LoadoutName)!.Cost;
-                if (points - cost < 0)
+                var points = LoadoutPointBudget;
+                foreach (var pref in role
+                    .Where(l => l.Selected)
+                    .OrderByDescending(l => _prototypeManager.Index<LoadoutPrototype>(l.LoadoutName)?.Cost)
+                    .ToList())
                 {
-                    Profile.LoadoutPreferences.Remove(pref);
-                }
-                else
-                {
-                    points -= cost;
+                    var cost = _prototypeManager.Index<LoadoutPrototype>(pref.LoadoutName)!.Cost;
+                    if (points - cost < 0)
+                    {
+                        Profile.LoadoutPreferences.Remove(pref);
+                    }
+                    else
+                    {
+                        points -= cost;
+                    }
                 }
             }
         }

@@ -32,7 +32,7 @@ namespace Content.Client.Lobby.UI
 
         private void AddRankPicker(BoxContainer jobContainer, JobPrototype job)
         {
-            if (RankPreferences.BuildPicker(Profile?.Name, job, 190, out _) is { } picker)
+            if (RankPreferences.BuildPicker(Profile?.Name, job, 205, out _) is { } picker)
                 jobContainer.AddChild(picker);
         }
     }

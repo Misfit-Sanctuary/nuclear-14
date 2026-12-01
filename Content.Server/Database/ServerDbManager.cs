@@ -388,6 +388,8 @@ namespace Content.Server.Database
         Task UpsertCharacterPlayerDataAsync(CharacterPlayerData data);
         Task<List<FactionCharacterRank>> GetFactionCharacterRanksAsync(Guid playerId, string characterName, CancellationToken cancel = default); // #Cythisiax Added - faction rank
         Task UpsertFactionCharacterRankAsync(FactionCharacterRank data); // #Cythisiax Added - faction rank
+        Task<FactionCharacterKit?> GetFactionCharacterKitAsync(Guid playerId, string characterName, string job, CancellationToken cancel = default); // #Cythisiax Added - custom loadout kit
+        Task UpsertFactionCharacterKitAsync(FactionCharacterKit data); // #Cythisiax Added - custom loadout kit
 
         #endregion
 
@@ -1247,6 +1249,20 @@ namespace Content.Server.Database
         {
             DbWriteOpsMetric.Inc();
             return RunDbCommand(() => _db.UpsertFactionCharacterRankAsync(data));
+        }
+
+        // #Cythisiax Added - custom loadout kit
+        public Task<FactionCharacterKit?> GetFactionCharacterKitAsync(Guid playerId, string characterName, string job, CancellationToken cancel)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetFactionCharacterKitAsync(playerId, characterName, job, cancel));
+        }
+
+        // #Cythisiax Added - custom loadout kit
+        public Task UpsertFactionCharacterKitAsync(FactionCharacterKit data)
+        {
+            DbWriteOpsMetric.Inc();
+            return RunDbCommand(() => _db.UpsertFactionCharacterKitAsync(data));
         }
 
         #endregion
