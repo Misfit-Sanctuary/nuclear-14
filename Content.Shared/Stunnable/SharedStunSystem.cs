@@ -51,7 +51,7 @@ public abstract class SharedStunSystem : EntitySystem
         SubscribeLocalEvent<SlowedDownComponent, ComponentShutdown>(OnSlowRemove);
 
         SubscribeLocalEvent<StunnedComponent, ComponentStartup>(UpdateCanMove);
-        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<StunnedComponent, ComponentShutdown>(OnStunShutdown); // #Cythisiax Fixed - engine 297 made shutdown its own event type
 
         SubscribeLocalEvent<StunOnContactComponent, ComponentStartup>(OnStunOnContactStartup);
         SubscribeLocalEvent<StunOnContactComponent, StartCollideEvent>(OnStunOnContactCollide);
@@ -114,6 +114,12 @@ public abstract class SharedStunSystem : EntitySystem
     }
 
     private void UpdateCanMove(EntityUid uid, StunnedComponent component, EntityEventArgs args)
+    {
+        _blocker.UpdateCanMove(uid);
+    }
+
+    // #Cythisiax Added - lets them move again once the stun ends on the new engine
+    private void OnStunShutdown(EntityUid uid, StunnedComponent component, ComponentShutdown args)
     {
         _blocker.UpdateCanMove(uid);
     }

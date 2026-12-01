@@ -1,12 +1,15 @@
 # Misfits - medicine pills
-#
-#
 - type: entity
   name: antibiotics
   parent: Pill
   id: MisfitsPillAntibiotics
   description: A broad-spectrum antimicrobial treatment intended for serious or uncertain infections.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill1
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
   - type: Label
     currentLabel: antibiotics 20u
   - type: SolutionContainerManager
@@ -14,7 +17,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsAntibiotics
+        - ReagentId: Antibiotics
           Quantity: 20
 - type: entity
   name: rad shield
@@ -22,6 +25,11 @@
   id: MisfitsPillRadShield
   description: A potent radioprotective compound that shields the body from incoming radiation without removing contamination already absorbed.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill5
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
   - type: Label
     currentLabel: rad shield 15u
   - type: SolutionContainerManager
@@ -29,7 +37,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsRadShield
+        - ReagentId: RadShield
           Quantity: 15
 - type: entity
   name: x-111 compound
@@ -37,6 +45,11 @@
   id: MisfitsPillX111Compound
   description: An advanced radiological treatment that strips large amounts of radiation from the body at alarming speed.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill3
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
   - type: Label
     currentLabel: x-111 compound 5u
   - type: SolutionContainerManager
@@ -44,7 +57,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsX111Compound
+        - ReagentId: X111Compound
           Quantity: 5
 - type: entity
   name: rushing water
@@ -52,6 +65,11 @@
   id: MisfitsPillRushingWater
   description: A diluted stimulant mixture that accelerates the body and provides a brief burst of recovery.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill2
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
   - type: Label
     currentLabel: rushing water 10u
   - type: SolutionContainerManager
@@ -59,7 +77,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsRushingWater
+        - ReagentId: RushingWater
           Quantity: 10
 - type: entity
   name: blood shield
@@ -67,6 +85,11 @@
   id: MisfitsPillBloodShield
   description: A thick wasteland tonic that promotes recovery while helping the body clear circulating toxins.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill4
+  - type: Item
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
   - type: Label
     currentLabel: blood shield 15u
   - type: SolutionContainerManager
@@ -74,7 +97,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsBloodShield
+        - ReagentId: BloodShield
           Quantity: 15
 - type: entity
   name: fiery purgative
@@ -82,6 +105,9 @@
   id: MisfitsPillFieryPurgative
   description: A foul, burning mixture that purges poison and radiation at the cost of weakness and nausea.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill5
   - type: Label
     currentLabel: fiery purgative 10u
   - type: SolutionContainerManager
@@ -89,7 +115,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsFieryPurgative
+        - ReagentId: FieryPurgative
           Quantity: 10
 - type: entity
   name: refreshing beverage
@@ -97,6 +123,9 @@
   id: MisfitsPillRefreshingBeverage
   description: An extraordinarily rich restorative drink that treats wounds, toxins, radiation and withdrawal all at once.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill13
   - type: Label
     currentLabel: refreshing beverage 5u
   - type: SolutionContainerManager
@@ -104,7 +133,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsRefreshingBeverage
+        - ReagentId: RefreshingBeverage
           Quantity: 5
 - type: entity
   name: herbal stimulant
@@ -112,6 +141,9 @@
   id: MisfitsPillHerbalStimulant
   description: A sharp herbal tonic that drives away drowsiness and keeps an exhausted patient moving.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill11
   - type: Label
     currentLabel: herbal stimulant 20u
   - type: SolutionContainerManager
@@ -119,7 +151,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsHerbalStimulant
+        - ReagentId: HerbalStimulant
           Quantity: 20
 - type: entity
   name: skeeto spit
@@ -127,6 +159,9 @@
   id: MisfitsPillSkeetoSpit
   description: A crude blood-based tonic that temporarily bolsters physical endurance.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill_syndie
   - type: Label
     currentLabel: skeeto spit 15u
   - type: SolutionContainerManager
@@ -134,7 +169,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsSkeetoSpit
+        - ReagentId: SkeetoSpit
           Quantity: 15
 - type: entity
   name: penicillin
@@ -142,6 +177,9 @@
   id: MisfitsPillPenicillin
   description: A classic antibacterial drug useful against susceptible bacterial infections.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill19
   - type: Label
     currentLabel: penicillin 20u
   - type: SolutionContainerManager
@@ -149,7 +187,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsPenicillin
+        - ReagentId: Penicillin
           Quantity: 20
 - type: entity
   name: prussian blue
@@ -157,6 +195,9 @@
   id: MisfitsPillPrussianBlue
   description: An insoluble binding agent used to slowly draw certain radioactive contaminants and toxins out of the body.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill16
   - type: Label
     currentLabel: prussian blue 20u
   - type: SolutionContainerManager
@@ -164,7 +205,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsPrussianBlue
+        - ReagentId: PrussianBlue
           Quantity: 20
 - type: entity
   name: pilgrim's remedy
@@ -172,6 +213,9 @@
   id: MisfitsPillPilgrimsRemedy
   description: A mild wasteland cure-all made from common medicinal plants, useful for wounds, toxins and light radiation exposure.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill21
   - type: Label
     currentLabel: pilgrim's remedy 20u
   - type: SolutionContainerManager
@@ -179,7 +223,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsPilgrimsRemedy
+        - ReagentId: PilgrimsRemedy
           Quantity: 20
 - type: entity
   name: fury
@@ -187,6 +231,9 @@
   id: MisfitsPillFury
   description: A violent combat chem that greatly increases close-quarters aggression, strength and tolerance for injury.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill20
   - type: Label
     currentLabel: fury 5u
   - type: SolutionContainerManager
@@ -194,7 +241,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsFury
+        - ReagentId: Fury
           Quantity: 5
 - type: entity
   name: calmex
@@ -202,6 +249,9 @@
   id: MisfitsPillCalmex
   description: A refined performance drug that sharpens perception and coordination while producing an unnatural sense of calm.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_drugs.rsi
+    state: calmex
   - type: Label
     currentLabel: calmex 5u
   - type: SolutionContainerManager
@@ -209,7 +259,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsCalmex
+        - ReagentId: Calmex
           Quantity: 5
 - type: entity
   name: overdrive
@@ -217,6 +267,9 @@
   id: MisfitsPillOverdrive
   description: A psycho-derived combat stimulant intended to push damage output and combat performance beyond safe limits.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill15
   - type: Label
     currentLabel: overdrive 5u
   - type: SolutionContainerManager
@@ -224,7 +277,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsOverdrive
+        - ReagentId: Overdrive
           Quantity: 5
 - type: entity
   name: x-cell
@@ -232,6 +285,9 @@
   id: MisfitsPillXCell
   description: A rare pre-war prototype chem that enhances nearly every aspect of physical and mental performance.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill14
   - type: Label
     currentLabel: x-cell 5u
   - type: SolutionContainerManager
@@ -239,7 +295,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsXCell
+        - ReagentId: XCell
           Quantity: 5
 - type: entity
   name: crank
@@ -247,6 +303,9 @@
   id: MisfitsPillCrank
   description: A harsh improvised stimulant that increases speed and wakefulness while placing heavy strain on the body.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill6
   - type: Label
     currentLabel: crank 10u
   - type: SolutionContainerManager
@@ -254,7 +313,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsCrank
+        - ReagentId: Crank
           Quantity: 10
 - type: entity
   name: lazarus compound
@@ -262,6 +321,9 @@
   id: MisfitsPillLazarusCompound
   description: An experimental emergency serum capable of dragging a critically injured patient back from the edge, while inflicting severe cellular stress.
   components:
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/pills.rsi
+    state: pill1
   - type: Label
     currentLabel: lazarus compound 5u
   - type: SolutionContainerManager
@@ -269,7 +331,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsLazarusCompound
+        - ReagentId: LazarusCompound
           Quantity: 5
 - type: entity
   name: clearwake
@@ -277,6 +339,9 @@
   id: MisfitsPillClearwake
   description: An emergency wakefulness drug that breaks through sedation and collapse long enough to keep a patient conscious.
   components:
+  - type: Sprite
+    sprite: Objects/Specific/Chemistry/pills.rsi
+    state: pill3
   - type: Label
     currentLabel: clearwake 10u
   - type: SolutionContainerManager
@@ -284,7 +349,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsClearwake
+        - ReagentId: Clearwake
           Quantity: 10
 - type: entity
   name: widowbane
@@ -292,6 +357,9 @@
   id: MisfitsPillWidowbane
   description: A specialized antidote formulated to neutralize widow's mercy and relieve its respiratory effects.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill22
   - type: Label
     currentLabel: widowbane 10u
   - type: SolutionContainerManager
@@ -299,7 +367,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsWidowbane
+        - ReagentId: Widowbane
           Quantity: 10
 - type: entity
   name: cinder serum
@@ -307,6 +375,9 @@
   id: MisfitsPillCinderSerum
   description: A specialized antidote designed to neutralize red bell poison and stabilize its victim.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill14
   - type: Label
     currentLabel: cinder serum 10u
   - type: SolutionContainerManager
@@ -314,7 +385,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsCinderSerum
+        - ReagentId: CinderSerum
           Quantity: 10
 - type: entity
   name: gravesalt
@@ -322,6 +393,9 @@
   id: MisfitsPillGravesalt
   description: A brutal emergency purgative that clears several dangerous venoms at the cost of violent sickness and bodily strain.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill21
   - type: Label
     currentLabel: gravesalt 5u
   - type: SolutionContainerManager
@@ -329,7 +403,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsGravesalt
+        - ReagentId: Gravesalt
           Quantity: 5
 - type: entity
   name: clearhead
@@ -337,6 +411,9 @@
   id: MisfitsPillClearhead
   description: A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill9
   - type: Label
     currentLabel: clearhead 15u
   - type: SolutionContainerManager
@@ -344,7 +421,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsClearhead
+        - ReagentId: Clearhead
           Quantity: 15
 - type: entity
   name: chlorpromazine
@@ -352,6 +429,9 @@
   id: MisfitsPillChlorpromazine
   description: A sedating antipsychotic intended to control agitation, delirium and hallucinations.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_drugs.rsi
+    state: generic2
   - type: Label
     currentLabel: chlorpromazine 10u
   - type: SolutionContainerManager
@@ -359,7 +439,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsChlorpromazine
+        - ReagentId: Chlorpromazine
           Quantity: 10
 - type: entity
   name: lucidine
@@ -367,6 +447,9 @@
   id: MisfitsPillLucidine
   description: A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_drugs.rsi
+    state: generic1
   - type: Label
     currentLabel: lucidine 10u
   - type: SolutionContainerManager
@@ -374,7 +457,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsLucidine
+        - ReagentId: Lucidine
           Quantity: 10
 - type: entity
   name: psychocline
@@ -382,6 +465,9 @@
   id: MisfitsPillPsychocline
   description: A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_drugs.rsi
+    state: generic3
   - type: Label
     currentLabel: psychocline 5u
   - type: SolutionContainerManager
@@ -389,7 +475,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsPsychocline
+        - ReagentId: Psychocline
           Quantity: 5
 - type: entity
   name: neurostatic
@@ -397,6 +483,9 @@
   id: MisfitsPillNeurostatic
   description: An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ms13_drugs.rsi
+    state: generic4
   - type: Label
     currentLabel: neurostatic 5u
   - type: SolutionContainerManager
@@ -404,7 +493,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsNeurostatic
+        - ReagentId: Neurostatic
           Quantity: 5
 - type: entity
   name: willowbark analgesic
@@ -412,6 +501,9 @@
   id: MisfitsPillWillowbark
   description: A bitter medicinal preparation that dulls persistent pain for a short time.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill7
   - type: Label
     currentLabel: willowbark analgesic 20u
   - type: SolutionContainerManager
@@ -419,7 +511,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsWillowbark
+        - ReagentId: Willowbark
           Quantity: 20
 - type: entity
   name: anodyne
@@ -427,6 +519,9 @@
   id: MisfitsPillAnodyne
   description: A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill18
   - type: Label
     currentLabel: anodyne 15u
   - type: SolutionContainerManager
@@ -434,7 +529,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsAnodyne
+        - ReagentId: Anodyne
           Quantity: 15
 - type: entity
   name: analgesine
@@ -442,6 +537,9 @@
   id: MisfitsPillAnalgesine
   description: A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill2
   - type: Label
     currentLabel: analgesine 10u
   - type: SolutionContainerManager
@@ -449,7 +547,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsAnalgesine
+        - ReagentId: Analgesine
           Quantity: 10
 - type: entity
   name: nerveblock
@@ -457,6 +555,9 @@
   id: MisfitsPillNerveblock
   description: A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill14
   - type: Label
     currentLabel: nerveblock 5u
   - type: SolutionContainerManager
@@ -464,7 +565,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsNerveblock
+        - ReagentId: Nerveblock
           Quantity: 5
 - type: entity
   name: traumadol
@@ -472,6 +573,9 @@
   id: MisfitsPillTraumadol
   description: A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill6
   - type: Label
     currentLabel: traumadol 10u
   - type: SolutionContainerManager
@@ -479,7 +583,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsTraumadol
+        - ReagentId: Traumadol
           Quantity: 10
 - type: entity
   name: anesthezine
@@ -487,6 +591,9 @@
   id: MisfitsPillAnesthezine
   description: A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill5
   - type: Label
     currentLabel: anesthezine 5u
   - type: SolutionContainerManager
@@ -494,7 +601,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsAnesthezine
+        - ReagentId: Anesthezine
           Quantity: 5
 - type: entity
   name: neuroblock
@@ -502,6 +609,9 @@
   id: MisfitsPillNeuroblock
   description: A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill4
   - type: Label
     currentLabel: neuroblock 5u
   - type: SolutionContainerManager
@@ -509,7 +619,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsNeuroblock
+        - ReagentId: Neuroblock
           Quantity: 5
 - type: entity
   name: neuroreguline
@@ -517,6 +627,9 @@
   id: MisfitsPillNeuroreguline
   description: An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill
   - type: Label
     currentLabel: neuroreguline 5u
   - type: SolutionContainerManager
@@ -524,7 +637,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsNeuroreguline
+        - ReagentId: Neuroreguline
           Quantity: 5
 - type: entity
   name: vigilazine
@@ -532,6 +645,9 @@
   id: MisfitsPillVigilazine
   description: An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill1
   - type: Label
     currentLabel: vigilazine 15u
   - type: SolutionContainerManager
@@ -539,7 +655,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsVigilazine
+        - ReagentId: Vigilazine
           Quantity: 15
 - type: entity
   name: wakeguard
@@ -547,6 +663,9 @@
   id: MisfitsPillWakeguard
   description: A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill2
   - type: Label
     currentLabel: wakeguard 10u
   - type: SolutionContainerManager
@@ -554,7 +673,7 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsWakeguard
+        - ReagentId: Wakeguard
           Quantity: 10
 - type: entity
   name: somnoreguline
@@ -562,6 +681,9 @@
   id: MisfitsPillSomnoreguline
   description: An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
   components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Specific/Medical/ss13_chemical.rsi
+    state: pill3
   - type: Label
     currentLabel: somnoreguline 5u
   - type: SolutionContainerManager
@@ -569,5 +691,5 @@
       food:
         maxVol: 20
         reagents:
-        - ReagentId: MisfitsSomnoreguline
+        - ReagentId: Somnoreguline
           Quantity: 5

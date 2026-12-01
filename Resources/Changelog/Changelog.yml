@@ -11874,7 +11874,7 @@ Entries:
     - type: Fix
       message: >-
         issues related to delfected projectiles and hitscans. Their visuals
-        should match up now. 
+        should match up now.
     - type: Fix
       message: >-
         Armor with reflect probability values for lasers should now actually use
@@ -12137,7 +12137,7 @@ Entries:
     - type: Tweak
       message: >-
         Changed legion armor sprites (decanus and legionnary) for pictures see
-        the dump thread on discord. 
+        the dump thread on discord.
   id: 6490
   time: '2026-10-01T21:45:29.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2027
@@ -12261,7 +12261,7 @@ Entries:
       message: >-
         Fixed brahdos being limited trader stock. I misinterpreted the prototype
         and thought it meant they were sold in pairs. Prices also adjusted
-        because of this.  
+        because of this.
   id: 6505
   time: '2026-10-07T21:39:05.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2059
@@ -12320,7 +12320,7 @@ Entries:
     - type: Fix
       message: >-
         Sweet n' Spicy Kebab recipe changed to accept glowpepper instead of
-        pickled jalepenos 
+        pickled jalepenos
     - type: Add
       message: Added Perfect Lasagna
   id: 6509
@@ -12430,7 +12430,7 @@ Entries:
     - type: Tweak
       message: >-
         Lots of changes to wield delays. Wield delay removed on 5.56 LMGs. Wield
-        delay and movespeed slow lowered for M240b following it's ROF nerf. 
+        delay and movespeed slow lowered for M240b following it's ROF nerf.
     - type: Tweak
       message: >-
         Increased price of Enclave materials crate to prevent infinite money
@@ -12475,7 +12475,7 @@ Entries:
       message: >-
         Recipes for Buffout, Wonderglue, Turpentine, Bloatfly Acid, Scorpion
         Tail, Fire Ant Nectar. Sprites for growing cave fungus, and irradiated
-        fungus. Mutable Cave Fungus. 
+        fungus. Mutable Cave Fungus.
   id: 6523
   time: '2026-10-15T02:11:48.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2081
@@ -12515,9 +12515,7 @@ Entries:
         C-27 Variant; The Assault, a reinforced frontline unit, slow but nigh
         unstoppable.
     - type: Add
-      message: >-
-        C-27 Variant; The recon, quick, with better sensors and lighter
-        plating. 
+      message: C-27 Variant; The recon, quick, with better sensors and lighter plating.
   id: 6527
   time: '2026-10-17T12:42:57.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2086
@@ -12845,10 +12843,10 @@ Entries:
     - type: Fix
       message: >-
         new canaan loadout items, shemagh and police vest, should actually
-        appear now in the loadout menu  
+        appear now in the loadout menu
     - type: Tweak
       message: >-
-        Heavy Scavenger armor pierce and heat buffed to 0.7 . Given a slowdown 
+        Heavy Scavenger armor pierce and heat buffed to 0.7 . Given a slowdown
         of .8. .75 explosive resist
     - type: Tweak
       message: 'metal armor loadout cost now 5. Tribal armor loadout cost now 2. '
@@ -13356,3 +13354,104 @@ Entries:
   id: 6605
   time: '2026-11-27T23:14:51.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2220
+- author: Cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        Wells, sinks and toilets in the wastes now give dirty water that tastes
+        bad RP-only (DOES NOT apply to Vault or Enclave) Placebo and non
+        mechanic. `MisfitsWaterDirtyPlacebo` new prototype to not replace
+        existing prototype.
+    - type: Tweak
+      message: >-
+        Changed default N14 water treatment machines to only make clean water
+        while they have power, additionally broken water treatment machines can
+        be repaired with a welder, steel, cable and a screwdriver after steel
+        sheets & cable is added.
+    - type: Tweak
+      message: >-
+        Boil dirty water to make it clean water. CHARCOAL WILL no longer work to
+        'purify' dirty water.
+    - type: Tweak
+      message: >-
+        Dirty water itself makes your OCs 'sick', but it is a flavor RP
+        introduction, so no mechanical +/-
+    - type: Add
+      message: >-
+        WELLS now freeze when it SNOWS, you're like 'huh thats not how it
+        works', well we'll use cryosuction phenomena to assist it. Logic and
+        rationale in Fallout??
+    - type: Add
+      message: >-
+        Admins can mark a water plant on the map with waterplantmarker in
+        console.
+  id: 6606
+  time: '2026-11-29T01:09:06.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2226
+- author: hobolyra
+  changes:
+    - type: Add
+      message: Working vertibirds now mapped fully
+  id: 6607
+  time: '2026-11-29T01:26:45.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2221
+- author: Lucky
+  changes:
+    - type: Add
+      message: Ranger QOL (Brig, Meeting Room, Starting Materials)
+    - type: Fix
+      message: Intercoms should now work.
+    - type: Add
+      message: Gallows can be found infront of the NCR.
+    - type: Fix
+      message: Fixed the brahdo suffix now showing the correct thing in the spawn menu.
+    - type: Add
+      message: Added and mapped a spawn for the Chief Ranger.
+  id: 6608
+  time: '2026-11-30T00:40:59.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2227
+- author: hobolyra
+  changes:
+    - type: Tweak
+      message: Spoon has defected from NCR
+  id: 6609
+  time: '2026-11-30T00:46:38.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2222
+- author: ToasterEnjoyer
+  changes:
+    - type: Add
+      message: >-
+        Loadout option for rangers who want their sequoia to come in a revolver
+        holster
+  id: 6610
+  time: '2026-11-30T01:16:45.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2219
+- author: Lucky
+  changes:
+    - type: Add
+      message: >-
+        Added a seed restore chemical (Seed Reclaimer) and expanded chemical
+        interactions with botany.
+    - type: Add
+      message: Added different sprites for 38 medicine pills.
+    - type: Add
+      message: Expanded medical kits and wasteland (lucky) loot pools.
+    - type: Add
+      message: >-
+        Added more chemical flavor messages, addiction effects, and withdrawal
+        symptoms.
+    - type: Tweak
+      message: >-
+        Rebalanced psychiatric medicines, combat chems, SPECIAL modifiers, and
+        overdoses.
+    - type: Tweak
+      message: Reworked several chemical recipes and medical treatments.
+    - type: Tweak
+      message: Rebalanced Trauma Powder.
+    - type: Tweak
+      message: Increased bleeding severity and blood loss lethality.
+    - type: Tweak
+      message: Adjusted loot rarity, spawn probabilities, and medical storage contents.
+  id: 6611
+  time: '2026-11-30T10:47:59.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2230

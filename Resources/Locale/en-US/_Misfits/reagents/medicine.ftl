@@ -20,6 +20,9 @@ reagent-desc-blood-shield = A thick wasteland tonic that promotes recovery while
 reagent-name-barkskin-powder = barkskin powder
 reagent-desc-barkskin-powder = A damp herbal powder preparation that toughens the skin and provides temporary protection against physical damage.
 
+reagent-name-datura-hide = datura hide
+reagent-desc-datura-hide = A thick, numbing datura preparation for burn and electrical injuries. Better for damaged skin than for other wounds.
+
 reagent-name-snakebite-tourniquet = snakebite tourniquet
 reagent-desc-snakebite-tourniquet = A concentrated field treatment for animal venoms, designed to rapidly purge common wasteland toxins.
 
@@ -101,63 +104,66 @@ reagent-desc-cinder-serum = A specialized antidote designed to neutralize red be
 reagent-name-gravesalt = gravesalt
 reagent-desc-gravesalt = A brutal emergency purgative that clears several dangerous venoms at the cost of violent sickness and bodily strain.
 
+reagent-name-helix9 = helix-9
+reagent-desc-helix9 = An experimental Med-Tek cellular repair serum. Restores genetic damage by stabilizing compromised tissue, but does not cure mutations or remove radiation. Too much causes catastrophic cellular rejection.
+
 # ============================================================================
 # PSYCHIATRIC AND HALLUCINATION TREATMENT
 # ============================================================================
 
-reagent-name-misfits-clearhead = clearhead
-reagent-desc-misfits-clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
+reagent-name-clearhead = clearhead
+reagent-desc-clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
 
 # Compatibility keys for the later psychiatric definition of MisfitsChlorpromazine.
-reagent-name-misfits-chlorpromazine = chlorpromazine
-reagent-desc-misfits-chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
+reagent-name-chlorpromazine = chlorpromazine
+reagent-desc-chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
 
-reagent-name-misfits-lucidine = lucidine
-reagent-desc-misfits-lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
+reagent-name-lucidine = lucidine
+reagent-desc-lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
 
-reagent-name-misfits-psychocline = psychocline
-reagent-desc-misfits-psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
+reagent-name-psychocline = psychocline
+reagent-desc-psychocline = A powerful emergency psychiatric drug used to suppress severe delirium and psychotic episodes, often leaving the patient heavily sedated.
 
-reagent-name-misfits-neurostatic = neurostatic
-reagent-desc-misfits-neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
+reagent-name-neurostatic = neurostatic
+reagent-desc-neurostatic = An advanced neurological stabilizer intended for severe hallucinations, toxic delirium and other forms of neural instability.
 
 # ============================================================================
 # PAIN MANAGEMENT
 # ============================================================================
 
-reagent-name-misfits-willowbark = willowbark analgesic
-reagent-desc-misfits-willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
+reagent-name-willowbark = willowbark analgesic
+reagent-desc-willowbark = A bitter pouch of medicinal herbs that dulls persistent pain for a short time.
 
-reagent-name-misfits-anodyne = anodyne
-reagent-desc-misfits-anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
+reagent-name-anodyne = anodyne
+reagent-desc-anodyne = A basic clinical painkiller that suppresses chronic pain while producing mild drowsiness.
 
-reagent-name-misfits-analgesine = analgesine
-reagent-desc-misfits-analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
+reagent-name-analgesine = analgesine
+reagent-desc-analgesine = A refined long-lasting analgesic used when ordinary herbal pain relief is no longer sufficient.
 
-reagent-name-misfits-nerveblock = nerveblock
-reagent-desc-misfits-nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
+reagent-name-nerveblock = nerveblock
+reagent-desc-nerveblock = A heavy analgesic that strongly suppresses pain by numbing nerve activity, at the cost of sluggish movement and respiratory risk.
 
-reagent-name-misfits-traumadol = traumadol
-reagent-desc-misfits-traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
+reagent-name-traumadol = traumadol
+reagent-desc-traumadol = A battlefield analgesic that dulls pain while providing limited wound treatment and bleeding control.
 
-reagent-name-misfits-anesthezine = anesthezine
-reagent-desc-misfits-anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
+reagent-name-anesthezine = anesthezine
+reagent-desc-anesthezine = A surgical anesthetic that suppresses pain and induces profound sedation, with dangerous consequences at excessive doses.
 
-reagent-name-misfits-neuroblock = neuroblock
-reagent-desc-misfits-neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
+reagent-name-neuroblock = neuroblock
+reagent-desc-neuroblock = A high-grade neural analgesic that provides prolonged pain suppression with far less routine sedation than conventional nerve blockers.
 
-reagent-name-misfits-neuroreguline = neuroreguline
-reagent-desc-misfits-neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
+reagent-name-neuroreguline = neuroreguline
+reagent-desc-neuroreguline = An experimental neural regulator intended to suppress severe pain and stabilize disturbed perception at the same time.
 
 # ============================================================================
 # NARCOLEPSY AND SLEEP MEDICINE
 # ============================================================================
 
-reagent-name-misfits-vigilazine = vigilazine
-reagent-desc-misfits-vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
+reagent-name-vigilazine = vigilazine
+reagent-desc-vigilazine = An inexpensive stimulant-derived medicine that postpones narcoleptic attacks without the extreme effects of combat stimulants.
 
-reagent-name-misfits-wakeguard = wakeguard
-reagent-desc-misfits-wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
+reagent-name-wakeguard = wakeguard
+reagent-desc-wakeguard = A maintenance drug for narcolepsy that keeps sudden sleep attacks at bay without significantly increasing physical performance.
 
-reagent-name-misfits-somnoreguline = somnoreguline
-reagent-desc-misfits-somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.
+reagent-name-somnoreguline = somnoreguline
+reagent-desc-somnoreguline = An advanced sleep-regulation medicine that delays narcoleptic episodes for an extended period and can break through forced sleep.

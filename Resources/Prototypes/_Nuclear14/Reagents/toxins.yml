@@ -1,4 +1,4 @@
-﻿#MARK: Firetoxin
+#MARK: Firetoxin
 #Liquid found inside of fire ant stingers, it burns quite a lot.
 - type: reagent
   id: FireToxin
@@ -16,6 +16,17 @@
   metabolisms:
     Poison:
       effects:
+      - !type:AmbientDrugFlavorText #  seven ambient roleplay messages
+        cooldownId: FireToxinAmbient
+        cooldown: 55
+        messageKeys:
+        - fire-toxin-1
+        - fire-toxin-2
+        - fire-toxin-3
+        - fire-toxin-4
+        - fire-toxin-5
+        - fire-toxin-6
+        - fire-toxin-7
       - !type:HealthChange
         damage:
           types:
@@ -41,6 +52,17 @@
     Poison:
       metabolismRate: 0.1 #Very Slow acting, default 0.5
       effects:
+      - !type:AmbientDrugFlavorText #  seven ambient roleplay messages
+        cooldownId: NightstalkerVenomAmbient
+        cooldown: 55
+        messageKeys:
+        - nightstalker-venom-1
+        - nightstalker-venom-2
+        - nightstalker-venom-3
+        - nightstalker-venom-4
+        - nightstalker-venom-5
+        - nightstalker-venom-6
+        - nightstalker-venom-7
       - !type:HealthChange
         damage:
           types:
@@ -67,9 +89,20 @@
     Poison:
       metabolismRate: 0.2 #Slow acting, default 0.5
       effects:
+      - !type:AmbientDrugFlavorText #  seven ambient roleplay messages
+        cooldownId: CazadorVenomAmbient
+        cooldown: 55
+        messageKeys:
+        - cazador-venom-1
+        - cazador-venom-2
+        - cazador-venom-3
+        - cazador-venom-4
+        - cazador-venom-5
+        - cazador-venom-6
+        - cazador-venom-7
       - !type:HealthChange
         damage:
           types:
-            Poison: 1 #Misfits Tweak - reduced from 3, cazador venom was too lethal
+            Poison: 1 # Tweak - reduced from 3, cazador venom was too lethal
           groups:
-            Airloss: 1.5 #Misfits Tweak - reduced from 3.5, cazador venom was too lethal
+            Airloss: 1.5 # Tweak - reduced from 3.5, cazador venom was too lethal

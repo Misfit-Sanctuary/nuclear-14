@@ -17590,7 +17590,7 @@ entities:
           Quantity: 0.1
         - ReagentId: JuiceOrange
           Quantity: 0.79
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: Uranium
           Quantity: 0.16
@@ -17638,7 +17638,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.17
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -17702,7 +17702,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -17766,7 +17766,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -17830,7 +17830,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.78
@@ -17894,7 +17894,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.78
@@ -17958,7 +17958,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18022,7 +18022,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18086,7 +18086,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18150,7 +18150,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18214,7 +18214,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18278,7 +18278,7 @@ entities:
           Quantity: 0.89
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18410,7 +18410,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.78
@@ -18474,7 +18474,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.17
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18538,7 +18538,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.79
@@ -18602,7 +18602,7 @@ entities:
           Quantity: 0.88
         - ReagentId: Uranium
           Quantity: 0.16
-        - ReagentId: MovespeedMixture
+        - ReagentId: Jet
           Quantity: 1.18
         - ReagentId: JuiceOrange
           Quantity: 0.78
@@ -139922,7 +139922,7 @@ entities:
       pos: -81.5,70.5
     - type: Fixtures
       fixtures: {}
-- proto: N14SinkFilledWater
+- proto: N14SinkFilledWaterClean
   entities:
   - uid: 17263
     components:
@@ -143929,7 +143929,7 @@ entities:
       parent: 2
       rot: 1.5707963267948966 rad
       pos: -90.5,4.5
-- proto: N14ToiletWater
+- proto: N14ToiletWaterClean
   entities:
   - uid: 17829
     components:
