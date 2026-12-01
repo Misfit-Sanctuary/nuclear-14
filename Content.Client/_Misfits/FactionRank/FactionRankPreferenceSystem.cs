@@ -118,6 +118,8 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
     // tier that has it unlocked, so whichever role you end up in you wear what you picked. Roles that
     // can't wear it get greyed out with the reason. Nobody moves up on their own, it's still the
     // player's pick, the same rank list and the same server checks as the per job dropdown.
+    // A role whose lowest rank sits above the pick, like the Commander starting at Captain, isn't shut,
+    // it just wears its own lowest rank, so nobody ends up under where the role starts.
 
     // the tier pick this session, so it sticks while the server answers each job one by one
     private readonly Dictionary<(string Character, string Tier), string> _tierPicks = new();
@@ -243,6 +245,8 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
             {
                 if (jobOption.Ranks.Any(r => r.Pin == choice.Pin && r.Unlocked))
                     SetRank(name, jobOption.Job, choice.Pin);
+                else if (FloorRank(jobOption, choice.Pin) is { } floor) // #Cythisiax Added - below the role's lowest rank, wear its lowest
+                    SetRank(name, jobOption.Job, floor.Pin);
             }
 
             onPicked(choice.Pin, choice.Name);
@@ -262,6 +266,8 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
             return null;
 
         var option = jobOption.Ranks.FirstOrDefault(r => r.Pin == pin);
+        if (option == null && FloorRank(jobOption, pin) != null) // #Cythisiax Added - wears its lowest rank instead
+            return null;
         if (option == null)
             return Loc.GetString("job-tier-role-no-rank", ("rank", rankName));
         if (option.Unlocked)
@@ -269,6 +275,30 @@ public sealed class FactionRankPreferenceSystem : EntitySystem
         if (option.Capped)
             return Loc.GetString("job-tier-role-rank-capped", ("rank", rankName));
         return Loc.GetString("job-tier-role-rank-hours", ("rank", rankName), ("hours", option.Hours));
+    }
+
+    // #Cythisiax Added - The rank a role wears when the tier's pick is under its lowest one, so the note
+    // under it can say so. Null when the role has the picked rank or it's above the role.
+    public string? RoleFloorRankName(string? characterName, JobPrototype job, string pin)
+    {
+        if (string.IsNullOrWhiteSpace(characterName)
+            || job.Rank is not { Pins.Count: > 0 }
+            || !_options.TryGetValue(characterName, out var cached)
+            || cached.Options.Jobs.FirstOrDefault(j => j.Job == job.ID) is not { } jobOption
+            || jobOption.Ranks.Any(r => r.Pin == pin))
+            return null;
+
+        return FloorRank(jobOption, pin)?.Name;
+    }
+
+    // the role's lowest rank when the pin sits under it
+    private FactionRankOption? FloorRank(FactionRankJobOptions jobOption, string pin)
+    {
+        if (jobOption.Ranks.Count == 0)
+            return null;
+
+        var lowest = jobOption.Ranks[0];
+        return RankOrder(pin) < RankOrder(lowest.Pin) ? lowest : null;
     }
 
     // Enlisted, then warrant officers, then officers, going by the paygrade on the pin. Pins without

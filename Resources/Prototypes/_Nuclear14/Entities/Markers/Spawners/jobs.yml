@@ -402,7 +402,7 @@
 - type: entity
   id: N14SpawnPointNCRPlatoonLeader
   parent: N14SpawnPointNCRCadet
-  name: platoon leader
+  name: platoon sergeant # #Cythisiax Edited - job renamed
   components:
   - type: SpawnPoint
     job_id: NCRPlatoonLeader

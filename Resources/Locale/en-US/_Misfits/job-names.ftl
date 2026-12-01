@@ -12,8 +12,9 @@ job-description-ncr-executive-officer = You are the Commander's second, managing
 job-name-lieutenant-colonel = NCR Lieutenant Colonel
 job-description-ltcol = You command the NCR detachment at the highest field level, coordinating officers, squads, and strategy while answering only to senior command. Legends tell you jumped all the way from staff sergeant.
 
-job-name-ncr-platoon-leader = NCR Platoon Leader
-job-description-ncr-platoon-leader = You lead a platoon in the field, directing NCOs and executing the Commander's orders. Your commision begins at 2LT — earn your 1LT through service.
+# #Cythisiax Edited - Platoon Leader is now Platoon Sergeant, a senior NCO
+job-name-ncr-platoon-leader = NCR Platoon Sergeant
+job-description-ncr-platoon-leader = You run a platoon in the field, keeping the NCOs in line and carrying out the officers' orders. You start as Staff Sergeant and earn your way up to First Sergeant.
 
 job-name-ncr-nco = NCR Squad Leader
 job-description-ncr-nco = You lead a squad of NCR troopers, responsible for a fire team and the enlisted under your watch. You start as a Corporal — your chevrons grow from SGT to SSG to SFC with time served.

@@ -133,6 +133,20 @@
     - { id: N14ClothingNeckMantleNCR, slot: Neck, tier: 2 }
     - { id: MisfitsClothingNeckNCRCommissarJacket, slot: Neck, tier: 2 }
     - { id: N14ClothingNeckROmantleNCR, slot: Neck, tier: 3 }
+    # #Cythisiax Added - extra NCR drip nobody could pick before, tiered by the armor it gives
+    - { id: N14ClothingHeadHatNCRM1Helmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRM1HelmetNoCover, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRM1HelmetMedic, slot: Helmet, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: N14ClothingHeadHatNCRCombatHelmetBrodie, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatNCRBeretQM, slot: Helmet, tier: 2, jobs: [NCRRO] }
+    - { id: N14ClothingOuterNCRLightPouchedVest, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRArmoredFieldJacket, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRArmoredFieldJacketLogo, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRAssaultVest, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterNCRFlakVest, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterNCRFieldMedicVest, slot: Armor, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: N14ClothingOuterNCRTrenchCoat, slot: Armor, tier: 2 }
+    - { id: N14ClothingBackpackRucksackNCR, slot: Backpack, tier: 1 }
     - { id: N14ClothingEyesGlassesGoggles, slot: Eyes, tier: 1 }
     - { id: N14ClothingEyesNCRGoggles, slot: Eyes, tier: 1 }
     - { id: N14ClothingEyesGlassesWelding, slot: Eyes, tier: 1 }
@@ -184,5 +198,6 @@
     - { id: ClothingBackpackDuffelSurgeryFilled, slot: Backpack, tier: 1, jobs: [NCRMedic, NCRDoctor] }
     - { id: SheetSteel, slot: Misc, tier: 1, jobs: [NCREngineer] }
     - { id: MaterialWoodPlank, slot: Misc, tier: 1, jobs: [NCREngineer] }
-    - { id: ClothingBeltRevolverfilled, slot: Belt, tier: 2, jobs: [NCRPlatoonLeader, NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
-    - { id: ClothingBeltRevolverCaptainfilled, slot: Belt, tier: 2, jobs: [NCRPlatoonLeader, NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
+    # #Cythisiax Edited - Platoon Sergeant dropped from the officer revolver belts
+    - { id: ClothingBeltRevolverfilled, slot: Belt, tier: 2, jobs: [NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
+    - { id: ClothingBeltRevolverCaptainfilled, slot: Belt, tier: 2, jobs: [NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }

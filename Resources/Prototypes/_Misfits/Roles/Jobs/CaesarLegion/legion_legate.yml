@@ -1,5 +1,6 @@
 - type: job
   id: CaesarLegionLegate
+  tier: LegionOfficiales # #Cythisiax Added - tier row in the job lists
   setPreference: true # #Misfits Tweak - visible in job selection
   hideWithoutJobWhitelist: true # #Misfits Change - Legate is whitelist-only; hidden from job picker without it
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection

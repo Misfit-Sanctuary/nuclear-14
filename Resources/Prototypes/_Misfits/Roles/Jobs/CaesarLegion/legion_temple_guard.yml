@@ -1,6 +1,8 @@
 # #Misfits Change /Add/: Legion Auxilia job.
 - type: job
   id: CaesarLegionTempleGuard
+  tier: LegionCult # #Cythisiax Added - tier row in the job lists
+  displayWeight: 20 # #Cythisiax Added - the Cult of Mars row sits under the army rows
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change

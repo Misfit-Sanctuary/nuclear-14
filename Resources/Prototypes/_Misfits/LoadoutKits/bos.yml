@@ -56,6 +56,11 @@
     - { id: MisfitsClothingBeltSquireWebbingBlack, slot: Belt, tier: 2 }
     - { id: N14ClothingBootsLeatherFilled, slot: Boots, tier: 1 }
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 2 }
+    # #Cythisiax Added - Midwest and Washington recolors and extra caste drip, same armor as the caste gear they sit with
+    - { id: N14ClothingHeadHatBanganeBoS, slot: Helmet, tier: 1 }
+    - { id: N14ClothingOuterMBoSInitiateArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterWBoSInitiateArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterMBoSSquireArmor, slot: Armor, tier: 2 }
   - name: Knights
     jobs: [BoSKnight, BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander]
     entries:
@@ -92,6 +97,16 @@
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
     - { id: N14Binoculars, slot: Misc, tier: 1 }
     - { id: Welder, slot: Misc, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    # #Cythisiax Added - Midwest and Washington recolors and extra caste drip, same armor as the caste gear they sit with
+    - { id: N14ClothingHeadHatBrotherhoodMidwestHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatBrotherhoodHelmetOutcast, slot: Helmet, tier: 1 }
+    - { id: NCClothingHeadHatBoSReaconHood, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatBanganeBoS, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatBeretknighBoS, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadHatBrotherhoodHelmetCaptain, slot: Helmet, tier: 3 }
+    - { id: N14ClothingOuterMBoSKnightArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterWBoSKnightArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodWashingtonCoat, slot: Armor, tier: 2 }
   - name: Paladins
     jobs: [BoSPaladin, BoSMidPaladin, BoSMidPaladinCommander, BoSHonorGuard, BoSWestElderCommander]
     entries:
@@ -113,6 +128,10 @@
     - { id: MisfitsClothingOuterPowerArmorBoS509HonorGuard, slot: Armor, tier: 3 }
     - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
     - { id: MisfitsClothingBeltPaladinWebbing, slot: Belt, tier: 1 }
+    # #Cythisiax Added - Midwest and Washington recolors and extra caste drip, same armor as the caste gear they sit with
+    - { id: N14ClothingOuterMBoSPaladinArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterWBoSPaladinArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodWashingtonCoat, slot: Armor, tier: 1 }
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
   - name: Scribes
     jobs: [BoSScribe, BoSMidScribe, BoSWestScribe, BoSArchivist, BoSWestElderCommander]
@@ -145,6 +164,13 @@
     - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
     - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
     - { id: MisfitsMilitaryDetonator, slot: Misc, tier: 1 }
+    # #Cythisiax Added - Midwest and Washington recolors and extra caste drip, same armor as the caste gear they sit with
+    - { id: ClothingHeadBrotherhoodScribeHeadset, slot: Helmet, tier: 1 }
+    - { id: N14ClothingOuterMidwestBoSCoat, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodMidwestMedicalScribeRobes, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodFieldScribeCoat, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodMedicalScribeRobes, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterBrotherhoodWashingtonScribe, slot: Armor, tier: 1 }
   - name: Off duty
     jobs: [BoSOffDuty, BoSWestElderCommander]
     entries:
@@ -172,3 +198,6 @@
     - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 3 }
     - { id: N14ClothingBeltBoSWebbing, slot: Belt, tier: 3 }
     - { id: N14ClothingBootsCombatMK2Filled, slot: Boots, tier: 3 }
+    # #Cythisiax Added - Elder coats
+    - { id: N14ClothingOuterBrotherhoodElderCoat, slot: Armor, tier: 3 }
+    - { id: N14ClothingOuterBrotherhoodWashingtonCommander, slot: Armor, tier: 3 }

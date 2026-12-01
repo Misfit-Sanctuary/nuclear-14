@@ -46,12 +46,10 @@
       - type: PowerArmorProficiency # #Misfits Add - Heavy Trooper Leads can operate their T-51 immediately.
   # #Cythisiax Added - rank pins this job works up through, by hours played
   rank:
-    pins:
+    pins: # #Cythisiax Edited - NCO ranks only, warrant ranks belong to the officer jobs
     - { pin: ClothingNeckPinNCRStaffSergeant }
     - { pin: ClothingNeckPinNCRSergeant1st, hours: 20 }
     - { pin: ClothingNeckPinNCRMasterSergeant, hours: 40 }
-    - { pin: ClothingNeckPinNCRWarrantOfficer, hours: 60 }
-    - { pin: ClothingNeckPinNCRChiefWarrantOfficer2, hours: 80 }
 
 - type: playTimeTracker
   id: NCRHeavyTrooperLead

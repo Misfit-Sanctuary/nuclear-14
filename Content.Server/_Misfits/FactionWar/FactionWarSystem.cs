@@ -120,6 +120,7 @@ public sealed class FactionWarSystem : EntitySystem
         "NCR",
         "CaesarLegion",
         "BrotherhoodOfSteel",
+        "Enclave", // #Cythisiax Added - Enclave is a major faction now
     };
 
 

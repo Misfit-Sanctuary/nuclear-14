@@ -91,9 +91,14 @@ namespace Content.Client.LateJoin
             SelectedId += x =>
             {
                 var (station, jobId) = x;
-                Logger.InfoS("latejoin", $"Late joining as ID: {jobId}");
-                _consoleHost.ExecuteCommand($"joingame {CommandParsing.Escape(jobId)} {station}");
-                Close();
+
+                // #Cythisiax Edited - asks first when the role's faction gear was never set up
+                _entitySystem.GetEntitySystem<Content.Client._Misfits.LoadoutKit.LoadoutReminderSystem>().Check(new[] { jobId }, () =>
+                {
+                    Logger.InfoS("latejoin", $"Late joining as ID: {jobId}");
+                    _consoleHost.ExecuteCommand($"joingame {CommandParsing.Escape(jobId)} {station}");
+                    Close();
+                });
             };
 
             _gameTicker.LobbyJobsAvailableUpdated += JobsAvailableUpdated;
@@ -332,6 +337,7 @@ namespace Content.Client.LateJoin
                             _collapsedDepartments.Add(department.ID);
                     };
 
+                    JobTierGroup.AddHeaderIcon(departmentButton, _prototypeManager, jobsAvailable.FirstOrDefault()); // #Cythisiax Added - faction icon on the header
                     category.AddChild(departmentButton);
                     category.AddChild(departmentContents);
 
@@ -390,9 +396,9 @@ namespace Content.Client.LateJoin
                         }
 
                         // #Cythisiax Edited - pin jobs (NCR / Enclave) get their rank dropdown beside the job button
-                        // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                        // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead, folder tiers keep their own
                         OptionButton? rankPicker = null;
-                        if (tierGroup == null)
+                        if (tierGroup is not { Tier.RankPick: true })
                         {
                             rankPicker = _rankPreferences.BuildPicker(
                                 (_prefs.Preferences?.SelectedCharacter as HumanoidCharacterProfile)?.Name,

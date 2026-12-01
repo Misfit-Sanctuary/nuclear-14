@@ -1,0 +1,32 @@
+# #Cythisiax Added - Legion job tiers. Officiales, Decani and Milites are the army rows, the Immunes
+# hold the specialists. Every Legion rank is its own role, so these are all folders with no rank pick.
+
+- type: jobTier
+  id: LegionOfficiales
+  name: job-tier-legion-officiales
+  rankPick: false
+
+- type: jobTier
+  id: LegionDecani
+  name: job-tier-legion-decani
+  rankPick: false
+
+- type: jobTier
+  id: LegionImmunes
+  name: job-tier-legion-immunes
+  rankPick: false
+
+- type: jobTier
+  id: LegionMilites
+  name: job-tier-legion-milites
+  rankPick: false
+
+- type: jobTier
+  id: LegionCult
+  name: job-tier-legion-cult
+  rankPick: false
+
+- type: jobTier
+  id: LegionCamp
+  name: job-tier-legion-camp
+  rankPick: false

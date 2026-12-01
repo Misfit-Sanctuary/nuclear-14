@@ -1283,6 +1283,7 @@ namespace Content.Client.Lobby.UI
                             _collapsedJobDepartments.Add(department.ID);
                     };
 
+                    Content.Client._Misfits.JobTier.JobTierGroup.AddHeaderIcon(departmentButton, _prototypeManager, jobs.FirstOrDefault()); // #Cythisiax Added - faction icon on the header
                     category.AddChild(departmentButton);
                     category.AddChild(departmentContents);
 
@@ -1372,7 +1373,7 @@ namespace Content.Client.Lobby.UI
 
                     _jobPriorities.Add((job.ID, selector));
                     jobContainer.AddChild(selector);
-                    if (tierGroup == null) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                    if (tierGroup is not { Tier.RankPick: true }) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead, folder tiers keep their own
                         AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
 
                     // #Cythisiax Edited - tier row or department
@@ -1485,6 +1486,7 @@ namespace Content.Client.Lobby.UI
                             _collapsedJobDepartments.Add(department.ID);
                     };
 
+                    Content.Client._Misfits.JobTier.JobTierGroup.AddHeaderIcon(departmentButton, _prototypeManager, jobs.FirstOrDefault()); // #Cythisiax Added - faction icon on the header
                     category.AddChild(departmentButton);
                     category.AddChild(departmentContents);
 
@@ -1578,7 +1580,7 @@ namespace Content.Client.Lobby.UI
 
                     _jobPriorities.Add((job.ID, selector));
                     jobContainer.AddChild(selector);
-                    if (tierGroup == null) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead
+                    if (tierGroup is not { Tier.RankPick: true }) // #Cythisiax Edited - tiered jobs use the tier's rank dropdown instead, folder tiers keep their own
                         AddRankPicker(jobContainer, job); // #Cythisiax Added - rank pin picker for NCR / Enclave jobs
 
                     // #Cythisiax Edited - tier row or department

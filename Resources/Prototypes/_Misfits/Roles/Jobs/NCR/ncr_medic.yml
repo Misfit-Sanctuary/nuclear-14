@@ -40,10 +40,9 @@
       - type: CPRTraining
   # #Cythisiax Added - rank pins this job works up through, by hours played
   rank:
-    pins:
+    pins: # #Cythisiax Edited - enlisted ranks only, Sergeant belongs to the NCO jobs
     - { pin: ClothingNeckPinNCRPrivate1st }
     - { pin: ClothingNeckPinNCRSpecialist, hours: 20 }
-    - { pin: ClothingNeckPinNCRSergeant, hours: 40 }
 
 - type: startingGear
   id: NCRMedicGear

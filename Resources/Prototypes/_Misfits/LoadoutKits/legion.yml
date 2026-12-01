@@ -1,0 +1,261 @@
+# #Cythisiax Added - Legion loadout kit. Every role keeps its own round start gear as the Default pick, and
+# the lists here are built from what each role spawns with and the weapon sets in its rank kit. Higher
+# ranks can pick everything the ranks under them get, so a Veteran Legionnaire can take Prime and plain
+# Legionnaire gear, a Decanus also gets the legionary gear, and each officer gets the officer gear under
+# them. Specialists keep their own gear, the Legate can pick from every army list. The Cult of Mars has
+# its own lists, the camp roles have no kit.
+- type: loadoutKit
+  id: CaesarLegion
+  jobTiers:
+    CaesarLegionLegionnaireRecruit: 1
+    CaesarLegionLegionnaireWarrior: 2
+    CaesarLegionLegionnaireVeteran: 3
+    CaesarLegionVexillarius: 3
+    CaesarLegionForgemaster: 3
+    CaesarLegionDean: 4
+    CaesarLegionPrimeDecanus: 5
+    CaesarLegionVeteranDecanus: 6
+    CaesarLegionOptio: 7
+    CaesarLegionCenturion: 8
+    CaesarLegionLegate: 9
+    CaesarLegionExplorer: 1
+    CaesarLegionHoundmaster: 1
+    CaesarLegionSpeculatore: 1
+    CaesarLegionFrumentarii: 1
+    CaesarLegionAuxilia: 1
+    CaesarLegionTempleGuard: 2
+    CaesarLegionAcolyteOfMars: 1
+    CaesarLegionPriestessOfMars: 2
+  slots:
+  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
+  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
+  - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
+  - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
+  - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
+  - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
+  - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
+  - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
+  - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
+  - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
+  - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }
+  - { id: Belt, name: loadout-kit-slot-belt, equipSlot: belt, column: Right, icon: belt }
+  - { id: Boots, name: loadout-kit-slot-boots, equipSlot: shoes, column: Right, icon: shoes }
+  - { id: Misc, name: loadout-kit-slot-misc, count: 5, column: Misc, icon: pocket }
+  sections:
+  # everything every Legion role spawns with
+  - name: Legion issue
+    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnaireWarrior, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate, CaesarLegionExplorer, CaesarLegionHoundmaster, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionAuxilia, CaesarLegionTempleGuard, CaesarLegionAcolyteOfMars, CaesarLegionPriestessOfMars]
+    entries:
+    - { id: N14ClothingUniformJumpsuitLegionnaire, slot: Uniform, tier: 1 }
+    - { id: N14ClothingHeadsetLegion, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: N14ClothingHandsGlovesTribal, slot: Gloves, tier: 1 }
+    - { id: N14ClothingMaskBrownMask, slot: Mask, tier: 1 }
+    - { id: N14ClothingEyesGlassesWelding, slot: Eyes, tier: 1 }
+    - { id: N14ClothingShoesKaligi, slot: Boots, tier: 1 }
+    - { id: N14ClothingBootsLeather, slot: Boots, tier: 1 }
+    - { id: ClothingBeltRope, slot: Belt, tier: 1 }
+    - { id: N14WeaponPistol45Colt, slot: Secondary, tier: 1 }
+    - { id: N14HealingPowder, slot: Misc, tier: 1 }
+    - { id: N14HealingPoultice, slot: Misc, tier: 1 }
+    - { id: N14Bandage, slot: Misc, tier: 1 }
+    - { id: Bola, slot: Misc, tier: 1 }
+  # the legionary ladder, each rank gets the ranks under it
+  - name: Legionaries
+    jobs: [CaesarLegionLegionnaireRecruit, CaesarLegionLegionnaireWarrior, CaesarLegionLegionnaireVeteran, CaesarLegionVexillarius, CaesarLegionForgemaster, CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
+    - { id: N14PilumSpear, slot: Primary, tier: 1 }
+    - { id: N14TribalMachete, slot: Secondary, tier: 1 }
+    - { id: N14ClothingHeadHatTribalOutcastHood, slot: Helmet, tier: 1 }
+    - { id: N14ClothingOuterLegionnaireRecruitArmor, slot: Armor, tier: 1 }
+    - { id: ClothingBeltQuiverSpear, slot: Belt, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: N14LegionnaireBuckler, slot: Misc, tier: 1 }
+    - { id: N14WeaponSMGGreaseGun, slot: Primary, tier: 2 }
+    - { id: N14WeaponSniperHunting, slot: Primary, tier: 2 }
+    - { id: N14TribalBigClub, slot: Primary, tier: 2 }
+    - { id: N14ClothingHeadHatLightBaseballHelmet, slot: Helmet, tier: 2 }
+    - { id: MisfitsLegionWarriorArmor, slot: Armor, tier: 2 }
+    - { id: ClothingNeckRedScarf, slot: Neck, tier: 2 }
+    # #Cythisiax Added - extra Legion gear nobody could pick before, tiered by the armor it gives
+    - { id: N14ClothingOuterLegionnaireBaseArmor, slot: Armor, tier: 2 }
+    - { id: N14WeaponRifle762M14, slot: Primary, tier: 3 }
+    - { id: N14WeaponSMG45, slot: Primary, tier: 3 }
+    - { id: N14TribalBigClubDecorated, slot: Primary, tier: 3 }
+    - { id: N14WeaponRevolver45-70Hunter, slot: Secondary, tier: 3 }
+    - { id: N14Gladius, slot: Secondary, tier: 3 }
+    - { id: N14ClothingHandsPowerFistGoliath, slot: Gloves, tier: 3 }
+    - { id: N14ClothingHeadHatBaseballHelmet, slot: Helmet, tier: 3 }
+    - { id: N14ClothingOuterLegionnaireVeteranArmor, slot: Armor, tier: 3 }
+    - { id: N14ClothingBootsBlack, slot: Boots, tier: 3 }
+    - { id: ThrowingKnife, slot: Misc, tier: 3 }
+    - { id: SmokeGrenade, slot: Misc, tier: 3 }
+  # the Decanus ladder and the officers above it
+  - name: Decani
+    jobs: [CaesarLegionDean, CaesarLegionPrimeDecanus, CaesarLegionVeteranDecanus, CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponShotgunBlowback, slot: Primary, tier: 4 }
+    - { id: N14WeaponSniper50Pipe, slot: Primary, tier: 4 }
+    - { id: N14WeaponRifleGrenade, slot: Primary, tier: 4 }
+    - { id: N14ClothingHeadHatDeanRecruitHelmet, slot: Helmet, tier: 4 }
+    - { id: N14ClothingOuterDeanLegionnairePrimeArmor, slot: Armor, tier: 4 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 4 }
+    - { id: N14LegionnaireShield, slot: Misc, tier: 4 }
+    - { id: BoxHandcuff, slot: Misc, tier: 4 }
+    - { id: N14WeaponM60GPMG, slot: Primary, tier: 5 }
+    - { id: N14WeaponShotgunNeostead, slot: Primary, tier: 5 }
+    - { id: N14WeaponSMGPPSh41, slot: Primary, tier: 5 }
+    - { id: N14WeaponUSHMG, slot: Primary, tier: 5 }
+    - { id: N14CeremonialSword, slot: Secondary, tier: 5 }
+    - { id: N14ClothingHeadHatDeanPrimeHelmet, slot: Helmet, tier: 5 }
+    - { id: MisfitsLegionPrimeDecanusArmor, slot: Armor, tier: 5 }
+    - { id: ExGrenade, slot: Misc, tier: 5 }
+    - { id: Handcuffs, slot: Misc, tier: 5 }
+    - { id: N14ClothingHeadHatDeanVeteranHelmet, slot: Helmet, tier: 6 }
+    - { id: MisfitsLegionVeteranDecanusArmor, slot: Armor, tier: 6 }
+    # #Cythisiax Added - extra Legion gear nobody could pick before, tiered by the armor it gives
+    - { id: N14ClothingOuterDeanLegionnaireRecruitArmor, slot: Armor, tier: 4 }
+    - { id: N14ClothingOuterDeanLegionnaireVeteranArmor, slot: Armor, tier: 6 }
+  # officer gear, each officer gets the ones under them
+  - name: Officers
+    jobs: [CaesarLegionOptio, CaesarLegionCenturion, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponRifleSKS, slot: Primary, tier: 7 }
+    - { id: MisfitsOptioHelmet, slot: Helmet, tier: 7 }
+    - { id: MisfitsOptioArmor, slot: Armor, tier: 7 }
+    - { id: MisfitsOptioTunic, slot: Uniform, tier: 7 }
+    - { id: MisfitsOptioScarf, slot: Neck, tier: 7 }
+    # #Cythisiax Added - extra Legion gear nobody could pick before, tiered by the armor it gives
+    - { id: M14ClothingNeckLegionMantle, slot: Neck, tier: 7 }
+    - { id: N14ClothingOuterLegionnairePraetorianArmor, slot: Armor, tier: 7 }
+    - { id: MisfitsOptioGauntlets, slot: Gloves, tier: 7 }
+    - { id: MisfitsOptioShoes, slot: Boots, tier: 7 }
+    - { id: N14WeaponRifle762Marksman, slot: Primary, tier: 8 }
+    - { id: N14WeaponRifleM1GarandRepublicsDemise, slot: Primary, tier: 8 }
+    - { id: N14WeaponThermospear, slot: Primary, tier: 8 }
+    - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 8 }
+    - { id: ClothingNeckBlackScarf, slot: Neck, tier: 8 }
+    - { id: N14ClothingHandsGlovesCenturion, slot: Gloves, tier: 8 }
+    - { id: N14ClothingBootsCenturion, slot: Boots, tier: 8 }
+    - { id: N14ClothingHeadHatCenturionHelmet, slot: Helmet, tier: 8 }
+    - { id: N14ClothingOuterHeavyCenturionArmor, slot: Armor, tier: 8 }
+    - { id: N14ClothingHeadHatPaladinSlayerCenturionHelmet, slot: Helmet, tier: 8 }
+    - { id: N14ClothingOuterPaladinSlayerCenturionArmor, slot: Armor, tier: 8 }
+    - { id: N14ClothingHeadHatRangerHunterCenturionHelmet, slot: Helmet, tier: 8 }
+    - { id: N14ClothingOuterRangerHunterCenturionArmor, slot: Armor, tier: 8 }
+    - { id: MisfitsCenturionWarforgedHelmet, slot: Helmet, tier: 8 }
+    - { id: MisfitsCenturionWarforged, slot: Armor, tier: 8 }
+    - { id: MisfitsCenturionWarlordHelmet, slot: Helmet, tier: 8 }
+    - { id: MisfitsCenturionWarlord, slot: Armor, tier: 8 }
+    - { id: MisfitsCenturionCinderCohortHelmet, slot: Helmet, tier: 8 }
+    - { id: MisfitsCenturionCinderCohort, slot: Armor, tier: 8 }
+    - { id: MisfitsCenturionSaltColumnHelmet, slot: Helmet, tier: 8 }
+    - { id: MisfitsCenturionSaltColumn, slot: Armor, tier: 8 }
+    - { id: MisfitsCenturionUnbrokenHelmet, slot: Helmet, tier: 8 }
+    - { id: MisfitsCenturionUnbroken, slot: Armor, tier: 8 }
+    - { id: N14WeaponRifle762Chinese, slot: Primary, tier: 9 }
+    - { id: N14ClothingHeadHatLegateHelmet, slot: Helmet, tier: 9 }
+    - { id: N14ClothingOuterLegateArmor, slot: Armor, tier: 9 }
+    - { id: N14ClothingHandsGlovesLegate, slot: Gloves, tier: 9 }
+    - { id: N14ClothingBootsLegate, slot: Boots, tier: 9 }
+  - name: Vexillarius
+    jobs: [CaesarLegionVexillarius, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponSMG10mm, slot: Primary, tier: 1 }
+    - { id: N14ClothingHeadHatLegionHood, slot: Helmet, tier: 1 }
+    - { id: N14ClothingOuterLegionnaireVexillariusArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingNeckCloakLegionWhite, slot: Neck, tier: 1 }
+  # the scouts, Speculatores and Frumentarii can take Explorer gear
+  - name: Explorers
+    jobs: [CaesarLegionExplorer, CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponSniper308Canadian, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG10mmChinese, slot: Primary, tier: 1 }
+    - { id: N14WeaponSniperPaciencia, slot: Primary, tier: 1 }
+    - { id: N14ClothingOuterLegionnaireExplorerArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingNeckCloakLegionBlack, slot: Neck, tier: 1 }
+    - { id: ClothingEyesNightVisionGoggles, slot: Eyes, tier: 1 }
+  # Speculatore and Frumentarii share one rank kit
+  - name: Venatores
+    jobs: [CaesarLegionSpeculatore, CaesarLegionFrumentarii, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponRifle308SniperRifle, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG12mmAdvanced, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleOperative, slot: Primary, tier: 1 }
+    - { id: N14ClothingLegionReconArmor, slot: Armor, tier: 1 }
+    - { id: N14Whip, slot: Secondary, tier: 1 }
+    - { id: GrenadeShrapnel, slot: Misc, tier: 1 }
+    # #Cythisiax Added - reconnaissance armor nobody could pick before
+    - { id: N14ClothingOuterLegionnaireReconnaissanceArmor, slot: Armor, tier: 1 }
+  # the executioner outfit
+  - name: Speculatores
+    jobs: [CaesarLegionSpeculatore, CaesarLegionLegate]
+    entries:
+    - { id: MisfitsSpecExecTunic, slot: Uniform, tier: 1 }
+    - { id: MisfitsSpecExecArmor, slot: Armor, tier: 1 }
+    - { id: MisfitsSpecExecMask, slot: Mask, tier: 1 }
+    - { id: MisfitsSpecExecNeck, slot: Neck, tier: 1 }
+    - { id: MisfitsSpecExecHand, slot: Gloves, tier: 1 }
+    - { id: MisfitsSpecExecBoots, slot: Boots, tier: 1 }
+  - name: Houndmasters
+    jobs: [CaesarLegionHoundmaster, CaesarLegionLegate]
+    entries:
+    - { id: N14WeaponSniper45-70BrushGun, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleSKS, slot: Primary, tier: 1 }
+    - { id: N14WeaponSniperHunting, slot: Primary, tier: 1 }
+    - { id: N14ClothingLegionReconArmor, slot: Armor, tier: 1 }
+    - { id: N14ClothingNeckCoyoteCloak, slot: Neck, tier: 1 }
+    - { id: N14Whip, slot: Secondary, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: Zipties, slot: Misc, tier: 1 }
+  # the Temple Guard gets the Auxilia gear too
+  - name: Auxilia and Temple Guard
+    jobs: [CaesarLegionAuxilia, CaesarLegionTempleGuard]
+    entries:
+    - { id: N14WeaponSniperHunting, slot: Primary, tier: 1 }
+    - { id: N14WeaponSMG9mm, slot: Primary, tier: 1 }
+    - { id: N14PilumSpear, slot: Primary, tier: 1 }
+    - { id: N14TribalMachete, slot: Secondary, tier: 1 }
+    - { id: N14ClothingHeadHatTribalOutcastHood, slot: Helmet, tier: 1 }
+    - { id: N14ClothingOuterLegionnaireRecruitArmor, slot: Armor, tier: 1 }
+    - { id: ClothingBeltQuiverSpear, slot: Belt, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: N14LegionnaireBuckler, slot: Misc, tier: 1 }
+    - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    - { id: N14WastelandPolearm, slot: Primary, tier: 2 }
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 2 }
+    - { id: N14WeaponKebab, slot: Secondary, tier: 2 }
+    - { id: N14Gladius, slot: Secondary, tier: 2 }
+    - { id: N14ClothingOuterMarsCultRobes, slot: Armor, tier: 2 }
+    - { id: N14LegionnaireShield, slot: Misc, tier: 2 }
+  # the Priestess gets the Acolyte gear too
+  - name: Cult of Mars
+    jobs: [CaesarLegionAcolyteOfMars, CaesarLegionPriestessOfMars]
+    entries:
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifleSKS, slot: Primary, tier: 1 }
+    - { id: N14PilumSpear, slot: Primary, tier: 1 }
+    - { id: N14WeaponMarsblade, slot: Secondary, tier: 1 }
+    - { id: N14PoliceBaton, slot: Secondary, tier: 1 }
+    - { id: N14Gladius, slot: Secondary, tier: 1 }
+    - { id: N14ClothingNeckAcolyteCloak, slot: Neck, tier: 1 }
+    - { id: N14ClothingOuterMarsCultRobes, slot: Armor, tier: 1 }
+    - { id: ClothingBeltMedical, slot: Belt, tier: 1 }
+    - { id: ClothingBeltQuiverSpear, slot: Belt, tier: 1 }
+    - { id: N14LegionnaireBuckler, slot: Misc, tier: 1 }
+    - { id: N14SmellingSalts, slot: Misc, tier: 1 }
+    - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    - { id: BoxHandcuff, slot: Misc, tier: 1 }
+    - { id: N14WeaponShotgunNeostead, slot: Primary, tier: 2 }
+    - { id: N14CeremonialSword, slot: Secondary, tier: 2 }
+    - { id: N14Whip, slot: Secondary, tier: 2 }
+    - { id: N14PriestessOfMarsRobes, slot: Uniform, tier: 2 }
+    - { id: N14ClothingOuterPriestessMarsArmor, slot: Armor, tier: 2 }
+    - { id: N14PriestessOfMarsCloak, slot: Neck, tier: 2 }
+    - { id: N14PriestessOfMarsVeil, slot: Mask, tier: 2 }
+    - { id: N14PriestessOfMarsGloves, slot: Gloves, tier: 2 }
+    - { id: N14PriestessOfMarsBoots, slot: Boots, tier: 2 }
+    - { id: N14PriestessOfMarsSatchel, slot: Belt, tier: 2 }
+    - { id: N14LegionnaireShield, slot: Misc, tier: 2 }
+    - { id: GrenadeIncendiary, slot: Misc, tier: 2 }

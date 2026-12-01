@@ -11,3 +11,9 @@
 - type: jobTier
   id: EnclaveEnlisted
   name: job-tier-enclave-enlisted
+
+# #Cythisiax Added - folder for the scientists, no rank pick, they keep their own
+- type: jobTier
+  id: EnclaveScientists
+  name: job-tier-enclave-scientists
+  rankPick: false

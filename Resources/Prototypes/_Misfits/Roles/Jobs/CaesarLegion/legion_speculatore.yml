@@ -1,5 +1,6 @@
 - type: job
   id: CaesarLegionSpeculatore
+  tier: LegionImmunes # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideWithoutJobWhitelist: true # #Misfits Change - Speculatore is whitelist-only; hidden from job picker without it
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection

@@ -164,7 +164,7 @@
       - { id: N14WeaponShotgunAuto, category: Ballistic, tier: 2, amount: 2, maxAmount: 2 }
       - { id: N14WeaponShotgunTrench, category: Ballistic, tier: 2, amount: 5, maxAmount: 5 }
       - { id: SmokeGrenade, category: Explosives, tier: 2 }
-    - name: Tier 2 - Platoon Leader allocation
+    - name: Tier 2 - Platoon Sergeant allocation # #Cythisiax Edited - job renamed
       jobs: [ NCRPlatoonLeader, NCRHeavyTrooperLead ]
       entries:
       - { id: N14WeaponLaserdotDesertEagle44, category: Ballistic, tier: 2, amount: 2, maxAmount: 2 }

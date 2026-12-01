@@ -11,3 +11,9 @@
 - type: jobTier
   id: NCRAEnlisted
   name: job-tier-ncra-enlisted
+
+# #Cythisiax Added - folder for the civilians, no rank pick
+- type: jobTier
+  id: NCRCivilians
+  name: job-tier-ncr-civilians
+  rankPick: false

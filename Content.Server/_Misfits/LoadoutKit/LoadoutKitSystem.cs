@@ -11,6 +11,7 @@
 //  - Picking a primary or secondary takes away the rank weapon kit. They get the ammo from whichever of the
 //    faction's rank kit sets each weapon comes in, their own rank's sets first, in their bag. The first
 //    weapon also brings that set's gauze, stimpak and food, never its armor, clothing or grenades.
+//    Pocket kits that only hold clothing, like the Centurion's armor pick, stay where they are.
 // Factions that hand out gear by rank pin check it against the pin they wear in that role. At spawn a role
 // with rank pins waits until its pin is on, so a rank that was full and got dropped a step gets that
 // step's gear. Weapons no rank kit carries come with two spare magazines or cells of their own.
@@ -359,9 +360,37 @@ public sealed class LoadoutKitSystem : EntitySystem
     {
         foreach (var slot in PocketSlots)
         {
-            if (_inventory.TryGetSlotEntity(mob, slot, out var item) && HasComp<UndecidedLoadoutBackpackComponent>(item))
+            // #Cythisiax Edited - only kits that hand out weapons go, clothing only kits stay
+            if (_inventory.TryGetSlotEntity(mob, slot, out var item)
+                && TryComp<UndecidedLoadoutBackpackComponent>(item, out var rankKit)
+                && KitHasWeapon(rankKit))
                 Del(item.Value);
         }
+    }
+
+    // #Cythisiax Added - whether any set in a pocket kit hands out a gun or melee weapon
+    private bool KitHasWeapon(UndecidedLoadoutBackpackComponent rankKit)
+    {
+        foreach (var setId in rankKit.PossibleSets)
+        {
+            if (!_proto.TryIndex<UndecidedLoadoutBackpackSetPrototype>(setId, out var set))
+                continue;
+
+            foreach (var content in set.Content)
+            {
+                if (!_proto.TryIndex<EntityPrototype>(content, out var crate)
+                    || !crate.TryComp<SpawnItemsOnUseComponent>(out var spawns, _factory))
+                    continue;
+
+                foreach (var entry in spawns.Items)
+                {
+                    if (entry.PrototypeId is { } id && _proto.TryIndex<EntityPrototype>(id, out var proto) && IsWeapon(proto))
+                        return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     // The ammo and supplies that come with each picked weapon in its usual rank kit set. Looks in the

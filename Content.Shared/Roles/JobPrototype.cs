@@ -200,6 +200,9 @@ namespace Content.Shared.Roles
 
         [DataField]
         public ProtoId<Content.Shared._Misfits.JobTier.JobTierPrototype>? Tier { get; private set; } // #Cythisiax Added - groups this job under a tier row in the job lists, looks only
+
+        [DataField]
+        public string? RankLine { get; private set; } // #Cythisiax Added - jobs in one tier row sharing this are one rank ladder with its own dropdown
     }
 
     /// <summary>

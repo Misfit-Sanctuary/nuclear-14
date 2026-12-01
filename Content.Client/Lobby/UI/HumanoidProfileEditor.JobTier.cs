@@ -2,8 +2,8 @@
 // rows, and the right side of each row says which of its jobs you've set a priority on, so you can tell
 // at a glance without opening it. Opening a row shows a rank dropdown on top, roles that can't wear the
 // picked rank go grey with the reason, but their priority can still be set since that's saved per job.
-// In tiers where each job is a rank, like the Brotherhood castes, picking a rank moves your priority
-// over to that job. Otherwise looks only, the priorities still go on each job like always.
+// In tiers where each job is a rank, like the Brotherhood castes or a Legion ladder, picking a rank
+// moves your priority over to that job. Otherwise looks only, the priorities still go on each job like always.
 
 using Content.Client._Misfits.JobTier;
 using Content.Shared.Roles;
@@ -25,14 +25,14 @@ namespace Content.Client.Lobby.UI
             }
         }
 
-        // in a tier where each job is a rank, picking a rank moves the tier's priority onto that job
-        private void OnTierRankJobPicked(JobTierGroup group, JobPrototype picked)
+        // in a tier where each job is a rank, picking a rank moves the ladder's priority onto that job
+        private void OnTierRankJobPicked(IReadOnlyList<JobPrototype> ladder, JobPrototype picked)
         {
             if (Profile == null)
                 return;
 
             var best = JobPriority.Never;
-            foreach (var job in group.TierJobs)
+            foreach (var job in ladder)
             {
                 if (Profile.JobPriorities.TryGetValue(job.ID, out var priority) && priority > best)
                     best = priority;
@@ -42,7 +42,7 @@ namespace Content.Client.Lobby.UI
                 return;
 
             var profile = Profile;
-            foreach (var job in group.TierJobs)
+            foreach (var job in ladder)
                 profile = profile.WithJobPriority(job.ID, job.ID == picked.ID ? best : JobPriority.Never);
 
             Profile = NormalizeSingleHighPriority(profile, best == JobPriority.High ? picked.ID : null);

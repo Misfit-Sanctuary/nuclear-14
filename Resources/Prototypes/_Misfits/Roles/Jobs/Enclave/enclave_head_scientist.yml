@@ -2,6 +2,7 @@
 
 - type: job
   id: EnclaveHeadScientist
+  tier: EnclaveScientists # #Cythisiax Added - folder row in the job lists
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 112

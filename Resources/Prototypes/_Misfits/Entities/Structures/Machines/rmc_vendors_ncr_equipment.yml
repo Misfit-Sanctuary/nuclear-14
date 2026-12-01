@@ -206,7 +206,7 @@
       - { id: ClothingNeckPinNCRWarrantOfficer, category: Neck, tier: 2 }
       - { id: ClothingNeckPinNCRChiefWarrantOfficer2, category: Neck, tier: 2 }
       - { id: ClothingNeckPinNCRChiefWarrantOfficer3, category: Neck, tier: 2 }
-    - name: Tier 2 - Platoon Leader allocation
+    - name: Tier 2 - Platoon Sergeant allocation # #Cythisiax Edited - job renamed
       jobs: [ NCRPlatoonLeader ]
       entries:
       - { id: MisfitsNCROfficerArmor, category: Armor, tier: 2, amount: 2, maxAmount: 2 }

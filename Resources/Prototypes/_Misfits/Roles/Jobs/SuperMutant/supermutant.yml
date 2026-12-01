@@ -88,6 +88,7 @@
 # Spawns with an arena-themed outfit while retaining normal whitelist and species restrictions.
 - type: job
   id: SuperMutantGladiator
+  tier: LegionCamp # #Cythisiax Added - tier row in the job lists
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   name: job-name-supermutant-gladiator
   description: job-description-supermutant-gladiator

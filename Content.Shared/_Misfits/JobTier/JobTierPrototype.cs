@@ -5,9 +5,13 @@
 // A tier can also name the department its row sits in. Then jobs from other departments that join it,
 // like the Knight-Lancer from the Lancers, show in that row instead of under their own department.
 // Their department stays the same for hours and loadouts, only the list moves them.
+// A tier can also turn the rank pick off. Then it's just a folder that tidies a few jobs away, like the
+// Enclave scientists or the NCR civilians, and each job keeps its own rank dropdown like before.
+// The row shows its top job's icon next to its name, a tier can name its own icon instead.
 
 using System.Linq;
 using Content.Shared.Roles;
+using Content.Shared.StatusIcon;
 using Robust.Shared.Prototypes;
 
 namespace Content.Shared._Misfits.JobTier;
@@ -25,6 +29,12 @@ public sealed partial class JobTierPrototype : IPrototype
 
     [DataField]
     public ProtoId<DepartmentPrototype>? Department;
+
+    [DataField]
+    public bool RankPick = true;
+
+    [DataField]
+    public ProtoId<JobIconPrototype>? Icon;
 
     // The jobs a department shows in the job lists. Jobs whose tier row lives in another department go
     // there, and jobs from elsewhere whose tier row lives here come in.

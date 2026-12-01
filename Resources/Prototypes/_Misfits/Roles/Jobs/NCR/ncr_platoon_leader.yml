@@ -8,7 +8,7 @@
   overrideConsoleVisibility: false
   canBeAntag: true
   name: job-name-ncr-platoon-leader
-  overwatchCategory: OverwatchNcrOfficers
+  overwatchCategory: OverwatchNcrNcos # #Cythisiax Edited - Platoon Sergeant is an NCO now
   description: job-description-ncr-platoon-leader
   playTimeTracker: NCRPlatoonLeader
   requirements:
@@ -25,7 +25,7 @@
   weight: 103 # #Misfits Tweak - platoon leader starts below aviation
   showBorder: true # #Misfits Tweak - starts the platoon/NCO tier
   startingGear: NCRPlatoonLeaderGear
-  icon: "JobIconNcrLeader"
+  icon: "JobIconNcrSerg" # #Cythisiax Edited - Platoon Sergeant is an NCO now
   supervisors: job-supervisors-ncr-commander
   requireAdminNotify: true
   alwaysUseSpawner: true
@@ -33,7 +33,7 @@
   - NCR
   - NCRSGT
   - NCRMedic
-  - NCRLT
+  # #Cythisiax Removed - NCRLT access, Platoon Sergeant is an NCO now
   special:
   - !type:AddComponentSpecial
     components:
@@ -43,30 +43,34 @@
           - NCR
   # #Cythisiax Added - rank pins this job works up through, by hours played
   rank:
-    pins:
-    - { pin: ClothingNeckPinNCRSecondLieutenant }
-    - { pin: ClothingNeckPinNCRFirstLieutenant, hours: 20 }
+    pins: # #Cythisiax Edited - now Platoon Sergeant, senior NCO ranks instead of lieutenant
+    - { pin: ClothingNeckPinNCRStaffSergeant }
+    - { pin: ClothingNeckPinNCRSergeant1st, hours: 20 }
+    - { pin: ClothingNeckPinNCRMasterSergeant, hours: 40 }
+    - { pin: ClothingNeckPinNCR1stSergeant, hours: 60 }
 
 - type: startingGear
   id: NCRPlatoonLeaderGear
   equipment:
     wallet: N14Wallet
-    head: N14ClothingHeadHatNCRBeretOfficer
+    # #Cythisiax Removed - officer beret, Platoon Sergeant is an NCO now
     ears: MisfitsClothingHeadsetNCRCommand
     back: N14ClothingBackpackNCR
     jumpsuit: N14ClothingOfficerUniformNCRDesert
-    outerClothing: N14ClothingOuterNCRDressJacket
+    hands: N14ClothingHandsGlovesCombat # #Cythisiax Added - NCO kit
+    outerClothing: MisfitsNCRHeavyCombatArmor # #Cythisiax Edited - NCO armor instead of the officer dress jacket
     shoes: N14ClothingBootsCombatFilled
     belt: ClothingBeltNCR
     eyes: ClothingEyesGlassesSunglasses
     # #Cythisiax Removed - Main NCR job slots now obtain selectable equipment from the requisitions vendors.
     pocket2: RadioHandheld
-    id: N14IDNCRDogtagOfficer
+    id: N14IDNCRDogtagNCO # #Cythisiax Edited - NCO dogtag
   innerClothingSkirt: N14ClothingOfficerUniformNCRDesert
   satchel: N14ClothingBackpackSatchelNCRFilled
   storage:
     back:
     - N14BoxPlasticFilledMilitaryNCR
+    - SyndicateWhistle # #Cythisiax Added - NCO whistle
 
 - type: playTimeTracker
   id: NCRPlatoonLeader

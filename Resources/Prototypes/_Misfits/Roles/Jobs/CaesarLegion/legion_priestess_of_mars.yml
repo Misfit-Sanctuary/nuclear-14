@@ -5,6 +5,8 @@
 
 - type: job
   id: CaesarLegionPriestessOfMars
+  tier: LegionCult # #Cythisiax Added - tier row in the job lists
+  displayWeight: 22 # #Cythisiax Added - the Cult of Mars row sits under the army rows
   setPreference: true
   hideWithoutJobWhitelist: false  # visible in all menus regardless of whitelist
   overrideConsoleVisibility: true # force display in crew manifest + job picker

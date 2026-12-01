@@ -76,6 +76,7 @@ public sealed class RaidRequestSystem : EntitySystem
         "NCR",
         "CaesarLegion",
         "BrotherhoodOfSteel",
+        "Enclave", // #Cythisiax Added - Enclave is a major faction now
     };
 
     // #Misfits Add - Reused scratch buffer for auto-expiry sweep, mirrors FactionWarSystem pattern.
