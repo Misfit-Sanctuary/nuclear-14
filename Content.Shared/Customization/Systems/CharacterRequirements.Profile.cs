@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._Misfits.Special; // #Cythisiax Added - SPECIAL stat requirement
 using Content.Shared._NC.Sponsor; // Forge-Change
 using Content.Shared.Clothing.Loadouts.Prototypes;
 using Content.Shared.Humanoid;
@@ -412,5 +413,39 @@ public sealed partial class CharacterItemGroupRequirement : CharacterRequirement
             ("max", group.MaxItems));
 
         return count < group.MaxItems;
+    }
+}
+
+// #Cythisiax Added - Lets a perk, loadout or job ask for a SPECIAL stat, like Pack Mule needing 8 Strength.
+// It reads the stats picked on the character, so it shows and checks right in the lobby.
+[UsedImplicitly, Serializable, NetSerializable]
+public sealed partial class CharacterSpecialRequirement : CharacterRequirement
+{
+    [DataField(required: true)]
+    public SpecialStat Stat;
+
+    [DataField(required: true)]
+    public int Min;
+
+    public override bool IsValid(
+        JobPrototype job,
+        HumanoidCharacterProfile profile,
+        Dictionary<string, TimeSpan> playTimes,
+        bool whitelisted,
+        IPrototype prototype,
+        IEntityManager entityManager,
+        IPrototypeManager prototypeManager,
+        IConfigurationManager configManager,
+        ISharedSponsorManager sponsorManager, // Forge-Change
+        out string? reason,
+        int depth = 0
+    )
+    {
+        reason = Loc.GetString(
+            "character-special-requirement",
+            ("inverted", Inverted),
+            ("stat", Loc.GetString($"special-stat-name-{Stat.ToString().ToLowerInvariant()}")),
+            ("min", Min));
+        return SpecialProfile.EnsureValid(profile.Special).Get(Stat) >= Min;
     }
 }

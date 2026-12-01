@@ -68,7 +68,8 @@ public sealed class LoadoutSheet : BoxContainer
 
     private static readonly Color RankLockColor = Color.FromHex("#ff5555");
     private static readonly Color RankLockTint = new(1f, 0.45f, 0.45f, 0.85f);
-    private static readonly Color RankLockFill = Color.FromHex("#5a1c1c"); // #Cythisiax Edited - locked tiles fill red instead of a tint
+    private static readonly Color RankLockFill = Color.FromHex("#5a1c1c");
+    private static readonly Color PerkSlotTint = Color.FromHex("#9be89b"); // #Cythisiax Added - a perk slot the character has unlocked // #Cythisiax Edited - locked tiles fill red instead of a tint
 
     public event Action? KitChanged;
     public event Action? LoadoutChanged;
@@ -468,6 +469,13 @@ public sealed class LoadoutSheet : BoxContainer
 
         button.Pressed += (args, _) =>
         {
+            // #Cythisiax Added - a perk slot without the perk can't be picked, the red and the mouse over say why
+            if (SlotPerkMissing(slot))
+            {
+                args.Handle();
+                return;
+            }
+
             if (args.Function == EngineKeyFunctions.UIClick)
             {
                 SelectSlot(slot.Id, index);
@@ -483,6 +491,12 @@ public sealed class LoadoutSheet : BoxContainer
 
         _slotButtons.Add((slot.Id, index, button));
         return button;
+    }
+
+    // #Cythisiax Added - whether the character is missing the perk this slot needs
+    private bool SlotPerkMissing(LoadoutKitSlot slot)
+    {
+        return slot.Trait is { } trait && (_profile == null || !_profile.TraitPreferences.Contains(trait));
     }
 
     private void SelectSlot(string slot, int index)
@@ -938,6 +952,17 @@ public sealed class LoadoutSheet : BoxContainer
             var empty = _picks[slot][index]?.KitItem == LoadoutKitPick.Empty;
             button.Modulate = empty ? RankLockTint : Color.White;
             button.ToolTip = empty ? Loc.GetString("loadout-sheet-nothing-tooltip") : null;
+
+            // #Cythisiax Added - a perk slot goes red without the perk and green with it
+            if (_layout.TryGetSlot(slot, out var slotDef) && slotDef.Trait is { } trait)
+            {
+                var perk = Loc.GetString($"trait-name-{trait}");
+                var missing = SlotPerkMissing(slotDef);
+                button.Modulate = missing || empty ? RankLockTint : PerkSlotTint;
+                button.ToolTip = missing
+                    ? Loc.GetString("loadout-sheet-perk-needed", ("perk", perk))
+                    : empty ? button.ToolTip : Loc.GetString("loadout-sheet-perk-owned", ("perk", perk));
+            }
         }
     }
 

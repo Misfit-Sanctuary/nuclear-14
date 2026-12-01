@@ -150,3 +150,9 @@ character-cvar-requirement =
     [true]{" "}not
     *[other]{""}
 } have [color={$color}]{$cvar}[/color] set to [color={$color}]{$value}[/color].
+
+# #Cythisiax Added - SPECIAL stat requirement
+character-special-requirement = You must{$inverted ->
+    [true]{" "}not
+    *[other]{""}
+} have at least [color=yellow]{$min}[/color] {$stat}

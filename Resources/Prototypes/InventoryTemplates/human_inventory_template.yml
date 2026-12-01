@@ -144,8 +144,26 @@
       stripTime: 6
       uiWindowPos: 4,0
       strippingWindowPos: 2,6
+      # #Cythisiax Edited - the extra back slot comes from the Pack Mule perk now, not power armor
+      hideOnDepsMissing: true
+      wearerComponents:
+      - type: N14BosBackpackSlot
+      displayName: Extra Back
+    # #Cythisiax Added - hidden slot the power armor's power systems ride in, so turning them on from the
+    # suit's wheel never takes the back slot
+    - name: powersystems
+      slotTexture: back
+      slotFlags: BACK
+      showInWindow: false
+      stripHidden: true
+      stripTime: 6
+      uiWindowPos: 5,0
+      strippingWindowPos: 3,6
       dependsOn: outerClothing
       hideOnDepsMissing: true
       dependsOnComponents:
-      - type: N14BosBackpackSlot
-      displayName: Extra Back
+      - type: N14PowerArmor
+      whitelist:
+        tags:
+        - PowerArmorPowerSystems
+      displayName: Power Systems

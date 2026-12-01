@@ -5,7 +5,7 @@
   description: An old suit of T-45 power armor. It's amazing these still exist, given how many have been mangled and destroyed in combat both before and after the bombs dropped.
   components:
   - type: N14PowerArmor # #Misfits Change Add: Marks this and all child power armor variants. Used by CarryingSystem to block non-PA users from picking up PA wearers.
-  - type: N14BosBackpackSlot # #Misfits Add: All power armor gets an extra backpack slot — fusion core occupies the normal back slot
+  # #Cythisiax Removed - N14BosBackpackSlot, the extra back slot comes from the Pack Mule perk now
   # #Misfits Add: Power armor integrity — separate HP pool. While intact, 98.5% of incoming
   # damage is absorbed by the armor and only 1.5% bleeds through to the wearer.
   # At 0 integrity the ArmorComponent is stripped and the wearer takes full damage.
@@ -57,7 +57,7 @@
       head: N14ClothingHeadHelmetPowerArmorT45 # #Misfits Change - BOS has its own PA so not everyone gets the tacmap.
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: TemperatureProtection
     coefficient: 0.25
   - type: FireProtection
@@ -125,7 +125,7 @@
       head: N14ClothingHeadHelmetPowerArmorT51
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: ExplosionResistance
     damageCoefficient: 0.12 # #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
 
@@ -167,7 +167,7 @@
       head: MisfitsEnclavePowerArmorHelmet
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: ExplosionResistance
     damageCoefficient: 0.12 # #Misfits Tweak: T-51 blast resistance — ~14 HP at ground zero
 
@@ -202,7 +202,7 @@
       head: N14ClothingHeadHelmetPowerArmorT45BOS
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT51
@@ -235,7 +235,7 @@
       head: N14ClothingHeadHelmetPowerArmorT60
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 # #Misfits Add - BOS-variant T60 that equips the Brotherhood tactical-HUD helmet.
 # Senior Paladins wear this so they can access the shared BOS map feed.
@@ -251,7 +251,7 @@
       head: N14ClothingHeadHelmetPowerArmorT60BOS # #Misfits Change - BOS T60 uses BOS tactical-HUD helmet
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT60
@@ -279,7 +279,7 @@
       head: N14ClothingHeadHelmetPowerArmorT60
       gloves: N14ClothingPAGauntletsTesla
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT45
@@ -315,7 +315,7 @@
       head: N14ClothingHeadHelmetPowerArmorX01
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: Small-caliber rounds (sub-5.56mm) ricochet off power armor at 35% chance. Innate - always active regardless of movement.
     reflects:
     - SmallCaliber
@@ -376,7 +376,7 @@
       head: N14ClothingHeadHelmetPowerArmorX02
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBackX02 # Misfits Change add: This is for X-02, gives it the increased movespeed. Regular PA is 90% the wearer's speed, X-02 is 95%.
+      powersystems: N14ClothingPowerSystemsBackX02 # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: X-02 has improved movespeed and resistances over the X-02 but less reflect chance
     reflects:
     - SmallCaliber
@@ -417,7 +417,7 @@
       head: N14ClothingHeadHelmetPowerArmorHellfire
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: Small-caliber rounds (sub-5.56mm) ricochet off power armor at 40% chance. Innate - always active regardless of movement.
     reflects:
     - SmallCaliber
@@ -461,7 +461,7 @@
       head: N14ClothingHeadHelmetPowerArmorT45 # Forge-Change
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: Raider power armor ricochets small-caliber rounds at 30% (innate).
     reflects:
       - SmallCaliber
@@ -487,7 +487,7 @@
       head: N14ClothingHeadHelmetPowerArmorMidwest
       gloves: N14ClothingPAGauntletsMBoS
       shoes: N14ClothingPABootsMBoS
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 #Misfit
 
@@ -506,7 +506,7 @@
       head: N14ClothingHeadHelmetPowerArmorMidwestSilver
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 #MIsfit
 
@@ -525,7 +525,7 @@
       head: N14ClothingHeadHelmetPowerArmorMidwestCommander
       gloves: N14ClothingPAGauntletsMBoS
       shoes: N14ClothingPABootsMBoS
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 - type: entity
   parent: N14ClothingOuterPowerArmorT45
@@ -574,7 +574,7 @@
       head: N14ClothingHeadHelmetPowerArmorT51BC
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: T-51BC ricochets small-caliber rounds at 30% (innate).
     reflects:
       - SmallCaliber
@@ -619,7 +619,7 @@
       head: N14ClothingHeadHelmetPowerArmorT45NCR
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: Salvaged NCR T-45 ricochets small-caliber rounds at 30% (innate).
     reflects:
       - SmallCaliber
@@ -700,7 +700,7 @@
       head: N14ClothingHeadHelmetPowerArmorT51Wash
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Reflect # #Misfits Change Tweak: Washington BoS T-51 ricochets small-caliber rounds at 30% (innate).
     reflects:
       - SmallCaliber
@@ -751,4 +751,4 @@
       head: N14ClothingHeadHelmetPowerArmorT51WashElite
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot

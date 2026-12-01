@@ -244,6 +244,13 @@ public abstract partial class InventorySystem
             return false;
 
         DebugTools.Assert(slotDefinition.Name == slot);
+
+        // #Cythisiax Added - slots that need something on the wearer, like the Pack Mule extra back slot
+        if (slotDefinition.WearerComponents is { } wearerComponents)
+            foreach (var (_, entry) in wearerComponents)
+                if (!HasComp(target, entry.Component.GetType()))
+                    return false;
+
         if (slotDefinition.DependsOn != null)
         {
             if (!TryGetSlotEntity(target, slotDefinition.DependsOn, out EntityUid? slotEntity, inventory))

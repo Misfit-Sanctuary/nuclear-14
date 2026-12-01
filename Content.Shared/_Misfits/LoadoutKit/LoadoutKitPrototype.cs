@@ -13,6 +13,7 @@
 
 using Content.Shared.Players.PlayTimeTracking;
 using Content.Shared.Roles;
+using Content.Shared.Traits;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Serialization.TypeSerializers.Implementations.Custom.Prototype.Array;
 
@@ -100,6 +101,10 @@ public sealed partial class LoadoutKitPrototype : IPrototype, IInheritingPrototy
         var result = new List<(EntProtoId Id, int Tier, bool Allowed, int Hours, string? Tracker)>();
         if (!JobTiers.ContainsKey(job))
             return result;
+
+        // #Cythisiax Added - a slot that shares another slot's list, like the extra bag
+        if (TryGetSlot(slot, out var slotDef) && slotDef.ItemsFrom is { } source)
+            slot = source;
 
         var level = LevelFor(job, pin);
 
@@ -235,6 +240,14 @@ public sealed partial class LoadoutKitSlot
     // #Cythisiax Added - which weapon this slot holds, the primary goes on the back or suit storage at spawn
     [DataField]
     public LoadoutKitWeapon Weapon = LoadoutKitWeapon.None;
+
+    // #Cythisiax Added - the perk a character needs before this slot can be used, like Pack Mule for the extra bag
+    [DataField]
+    public ProtoId<TraitPrototype>? Trait;
+
+    // #Cythisiax Added - the slot whose gear list this one shares, the extra bag offers the same bags as the backpack
+    [DataField]
+    public string? ItemsFrom;
 }
 
 public enum LoadoutKitWeapon : byte

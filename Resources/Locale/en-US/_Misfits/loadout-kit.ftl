@@ -53,3 +53,8 @@ loadout-sheet-not-saved = Loadout Not Saved
 loadout-sheet-saved = Saved
 # #Cythisiax Added - gear that needs hours in a role
 loadout-kit-hours-locked = Needs {$hours} more hours as {$role}
+
+# #Cythisiax Added - the Pack Mule extra bag slot
+loadout-kit-slot-extra-backpack = Extra bag
+loadout-sheet-perk-needed = The {$perk} perk is needed for the extra bag slot
+loadout-sheet-perk-owned = Unlocked by your {$perk} perk

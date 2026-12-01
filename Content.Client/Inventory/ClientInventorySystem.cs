@@ -126,6 +126,12 @@ namespace Content.Client.Inventory
         /// </summary>
         private bool AreSlotDepsMet(EntityUid uid, SlotDefinition definition)
         {
+            // #Cythisiax Added - slots that need something on the wearer, like the Pack Mule extra back slot
+            if (definition.WearerComponents != null)
+                foreach (var (_, entry) in definition.WearerComponents)
+                    if (!HasComp(uid, entry.Component.GetType()))
+                        return false;
+
             if (definition.DependsOn == null)
                 return true;
 

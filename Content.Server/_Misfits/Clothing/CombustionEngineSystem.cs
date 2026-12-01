@@ -101,13 +101,13 @@ public sealed class CombustionEngineSystem : EntitySystem
 
     private void OnInserted(Entity<CombustionEngineComponent> ent, ref EntInsertedIntoContainerMessage args)
     {
-        if (args.Container.ID == "back")
+        if (args.Container.ID is "back" or "powersystems" /* #Cythisiax Edited - the engine rides in the hidden power slot now */)
             SetEngineState(ent, false); // engine off when equipped
     }
 
     private void OnRemoved(Entity<CombustionEngineComponent> ent, ref EntRemovedFromContainerMessage args)
     {
-        if (args.Container.ID == "back")
+        if (args.Container.ID is "back" or "powersystems" /* #Cythisiax Edited - the engine rides in the hidden power slot now */)
             SetEngineState(ent, false); // engine off when unequipped
     }
 

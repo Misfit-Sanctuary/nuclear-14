@@ -28,3 +28,17 @@
     components:
     - type: GibModifier
       ungibbable: true
+
+# #Cythisiax Added - Pack Mule, an extra back slot for a second bag, needs 8 Strength
+- type: trait
+  id: MisfitsPackMule
+  category: Physical
+  points: -6
+  requirements:
+  - !type:CharacterSpecialRequirement
+    stat: Strength
+    min: 8
+  functions:
+  - !type:TraitAddComponent
+    components:
+    - type: N14BosBackpackSlot

@@ -34,7 +34,7 @@
       head: MisfitsNCRHeavyTrooperLeadT51Helmet
       gloves: N14ClothingPAGauntlets
       shoes: N14ClothingPABoots
-      back: MisfitsCombustionEnginePowerSystemsBack
+      powersystems: MisfitsCombustionEnginePowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
   - type: Explosive
     explosionType: N14DefaultStructural
     totalIntensity: 5
@@ -110,7 +110,7 @@
       head: MisfitsNCRX01Helmet
       gloves: N14ClothingPAGauntletsDark
       shoes: N14ClothingPABootsDark
-      back: N14ClothingPowerSystemsBack
+      powersystems: N14ClothingPowerSystemsBack # #Cythisiax Edited - power systems ride in their own hidden slot
 
 - type: entity
   parent: N14ClothingHeadHelmetPowerArmorX01

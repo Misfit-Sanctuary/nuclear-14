@@ -156,7 +156,8 @@ public sealed class LoadoutKitSystem : EntitySystem
 
         foreach (var pick in worn)
         {
-            if (kit.TryGetSlot(pick.Slot, out var slot) && slot.EquipSlot is { } equipSlot)
+            if (kit.TryGetSlot(pick.Slot, out var slot) && slot.EquipSlot is { } equipSlot
+                && WearerCanUse(mob, equipSlot)) // #Cythisiax Added - no extra bag without the Pack Mule perk
                 SwapWorn(mob, equipSlot, pick.Item);
         }
 
@@ -355,6 +356,24 @@ public sealed class LoadoutKitSystem : EntitySystem
 
         if (!_hands.TryPickupAnyHand(mob, item))
             _transform.DropNextTo(item, mob);
+    }
+
+    // #Cythisiax Added - whether the wearer has what the slot asks of them, like Pack Mule for the extra bag
+    private bool WearerCanUse(EntityUid mob, string equipSlot)
+    {
+        if (!_inventory.TryGetSlot(mob, equipSlot, out var definition))
+            return false;
+
+        if (definition.WearerComponents is not { } needed)
+            return true;
+
+        foreach (var (_, entry) in needed)
+        {
+            if (!HasComp(mob, entry.Component.GetType()))
+                return false;
+        }
+
+        return true;
     }
 
     private void RemoveRankKit(EntityUid mob)

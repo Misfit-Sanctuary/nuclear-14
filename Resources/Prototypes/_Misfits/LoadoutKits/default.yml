@@ -12,6 +12,8 @@
   - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
   - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
   - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
+  # #Cythisiax Added - the extra bag, only with the Pack Mule perk, offers the same bags as the backpack
+  - { id: ExtraBackpack, name: loadout-kit-slot-extra-backpack, equipSlot: back2, column: Left, icon: back, trait: MisfitsPackMule, itemsFrom: Backpack }
   - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
   - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
   - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }

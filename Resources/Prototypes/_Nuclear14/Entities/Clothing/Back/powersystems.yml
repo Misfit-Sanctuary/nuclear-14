@@ -5,6 +5,10 @@
   description: The power systems of a suit of armour, they ensure that you can even move.
   categories: [ HideSpawnMenu ]
   components:
+  - type: Tag # #Cythisiax Added - lets it ride in the hidden power slot
+    tags:
+    - WhitelistChameleon
+    - PowerArmorPowerSystems
   - type: Sprite
     sprite: _Nuclear14/Clothing/Back/PowerSystems/basic.rsi
     state: icon

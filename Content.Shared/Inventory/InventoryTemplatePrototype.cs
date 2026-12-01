@@ -37,6 +37,9 @@ public sealed partial class SlotDefinition
 
     [DataField("dependsOnComponents")] public ComponentRegistry? DependsOnComponents { get; private set; }
 
+    // #Cythisiax Added - the slot only opens when the wearer has these, like the Pack Mule perk for the extra back slot
+    [DataField("wearerComponents")] public ComponentRegistry? WearerComponents { get; private set; }
+
     /// <summary>
     ///     When true, the slot UI button is hidden entirely until its <see cref="DependsOn"/> slot is
     ///     occupied by an entity that satisfies <see cref="DependsOnComponents"/>.
