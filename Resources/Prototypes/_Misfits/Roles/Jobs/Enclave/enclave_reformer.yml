@@ -17,7 +17,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Add - admin-only leadership timelock
       department: Enclave
       min: 144000 # 40 hours — admin role
