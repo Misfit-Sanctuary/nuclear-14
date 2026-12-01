@@ -24,6 +24,7 @@ namespace Content.Client.Administration.UI.CustomControls
 
         protected override void EnteredTree()
         {
+            base.EnteredTree(); // #Cythisiax Fixed - engine 297 needs this for cleanup
             if (!CanPress())
             {
                 Visible = false;
