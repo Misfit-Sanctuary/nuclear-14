@@ -7,6 +7,7 @@ using Robust.Client.Graphics;
 using Robust.Client.Player;
 using Robust.Client.ResourceManagement;
 using Robust.Client.UserInterface;
+using Robust.Client.Utility; // #Cythisiax Added - sandbox safe pixel reads
 using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Maths;
@@ -163,11 +164,13 @@ public sealed class MapViewerControl : Control
         {
             using var image = SixLabors.ImageSharp.Image.Load<SixLabors.ImageSharp.PixelFormats.Rgba32>(stream);
             var mask = new bool[image.Width, image.Height];
+            // #Cythisiax Fixed - the sandbox blocks image[x, y] and crashed the client on start, the pixel span is allowed
+            var pixels = image.GetPixelSpan();
             for (var py = 0; py < image.Height; py++)
             {
                 for (var px = 0; px < image.Width; px++)
                 {
-                    mask[px, py] = image[px, py].R > 127;
+                    mask[px, py] = pixels[py * image.Width + px].R > 127;
                 }
             }
 
