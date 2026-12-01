@@ -83,6 +83,8 @@ public sealed partial class RequirementsSelector : BoxContainer
         OptionsContainer.AddChild(_lockStripe);
     }
 
+    public bool Locked => _lockStripe.Visible; // #Cythisiax Added - tier rows need to know which jobs are locked
+
     public void LockRequirements(FormattedMessage requirements)
     {
         var tooltip = new Tooltip();

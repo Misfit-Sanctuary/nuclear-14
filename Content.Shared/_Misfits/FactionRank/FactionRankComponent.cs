@@ -2,6 +2,7 @@
 // front of their name in chat, the paygrade and the color. It sits on every rank pin, so whoever
 // wears the pin gets that rank. Factions without pins get it stamped on their ID tag at spawn,
 // copied from the rank block in their job yaml.
+// A pin can also say how many people may wear it at once in a round, like one Major, whatever job they're in.
 // The job yaml rank block lives here too. Pin jobs list the pins they work up through and how many
 // hours each one takes. Jobs without pins just write the rank out right there.
 
@@ -25,6 +26,10 @@ public sealed partial class FactionRankComponent : Component
 
     [DataField, AutoNetworkedField]
     public Color? Color;
+
+    // #Cythisiax Added - how many living people may wear this pin at once in a round, 0 for no limit
+    [DataField]
+    public int Max;
 }
 
 [DataDefinition]

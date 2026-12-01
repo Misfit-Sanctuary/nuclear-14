@@ -1,0 +1,13 @@
+# #Cythisiax Added - Enclave job tiers, bundles the jobs into three rows in the job lists by the rank they wear
+
+- type: jobTier
+  id: EnclaveOfficer
+  name: job-tier-enclave-officer
+
+- type: jobTier
+  id: EnclaveNCO
+  name: job-tier-enclave-nco
+
+- type: jobTier
+  id: EnclaveEnlisted
+  name: job-tier-enclave-enlisted

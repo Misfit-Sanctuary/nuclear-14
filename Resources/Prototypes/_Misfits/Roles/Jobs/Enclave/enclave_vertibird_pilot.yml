@@ -3,6 +3,7 @@
 
 - type: job
   id: EnclaveVertibirdPilot
+  tier: EnclaveNCO # #Cythisiax Added - tier row in the job lists
   setPreference: true
   jobWhitelistBypassesRoleTimers: true
   weight: 106

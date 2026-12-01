@@ -1220,7 +1220,7 @@ namespace Content.Client.Lobby.UI
                 var playTimes = _requirements.GetRawPlayTimeTrackers();
                 var serverWhitelisted = _requirements.IsWhitelisted();
 
-                var jobs = department.Roles.Select(jobId => _prototypeManager.Index<JobPrototype>(jobId))
+                var jobs = Content.Shared._Misfits.JobTier.JobTierPrototype.ListedRoles(department, _prototypeManager).Select(jobId => _prototypeManager.Index<JobPrototype>(jobId)) // #Cythisiax Edited - tier rows can pull jobs in from other departments
                     .Where(job => job.SetPreference)
                     .Where(job => !job.HideWithoutWhitelist || _requirements.IsWhitelisted() || (job.Whitelisted && _requirements.IsJobWhitelisted(job.ID))) // #Misfits Change
                     .Where(job => !job.HideWithoutJobWhitelist || _requirements.IsJobWhitelisted(job.ID)) // #Misfits Change
@@ -1354,6 +1354,9 @@ namespace Content.Client.Lobby.UI
                     else
                         selector.UnlockRequirements();
 
+                    if (tierGroup != null && selector.Locked) // #Cythisiax Added - locked ranks show as locked in the tier dropdown
+                        tierGroup.LockedJobs.Add(job.ID);
+
                     selector.OnSelected += selectedPrio =>
                     {
                         var selectedJobPrio = (JobPriority) selectedPrio;
@@ -1415,7 +1418,7 @@ namespace Content.Client.Lobby.UI
                 var playTimes = _requirements.GetRawPlayTimeTrackers();
                 var serverWhitelisted = _requirements.IsWhitelisted();
 
-                var jobs = department.Roles.Select(jobId => _prototypeManager.Index(jobId))
+                var jobs = Content.Shared._Misfits.JobTier.JobTierPrototype.ListedRoles(department, _prototypeManager).Select(jobId => _prototypeManager.Index(jobId)) // #Cythisiax Edited - tier rows can pull jobs in from other departments
                     .Where(job => job.SetPreference)
                     .Where(job => !job.HideWithoutWhitelist || _requirements.IsWhitelisted() || (job.Whitelisted && _requirements.IsJobWhitelisted(job.ID))) // #Misfits Change
                     .Where(job => !job.HideWithoutJobWhitelist || _requirements.IsJobWhitelisted(job.ID)) // #Misfits Change
@@ -1556,6 +1559,9 @@ namespace Content.Client.Lobby.UI
                         selector.LockRequirements(_characterRequirementsSystem.GetRequirementsText(reasons));
                     else
                         selector.UnlockRequirements();
+
+                    if (tierGroup != null && selector.Locked) // #Cythisiax Added - locked ranks show as locked in the tier dropdown
+                        tierGroup.LockedJobs.Add(job.ID);
 
                     selector.OnSelected += priority =>
                     {
@@ -3890,6 +3896,10 @@ namespace Content.Client.Lobby.UI
                         && !currentSpecies.AllowedLoadoutCategories.Contains(loadout.Category))
                         continue;
                 }
+
+                // #Cythisiax Added - the role marker gives nothing and has no item to preview, keep it off the list
+                if (loadout.ID == HumanoidCharacterProfile.RoleLoadoutMarker)
+                    continue;
 
                 _loadouts.Add(loadout, usable);
 

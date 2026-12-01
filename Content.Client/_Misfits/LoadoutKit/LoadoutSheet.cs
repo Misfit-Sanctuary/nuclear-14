@@ -633,7 +633,6 @@ public sealed class LoadoutSheet : BoxContainer
                 new Label
                 {
                     Text = ShortName(name),
-                    ClipText = true,
                     HorizontalExpand = true,
                     Align = Label.AlignMode.Center,
                     StyleClasses = { "LabelSubText" },
@@ -1006,11 +1005,42 @@ public sealed class LoadoutSheet : BoxContainer
 
     #endregion
 
-    // long names get cut with dots so the start always shows, the full name is in the tooltip
+    // long names go over two lines, anything past that gets cut with dots, the full name is in the tooltip
     private static string ShortName(string name)
     {
-        const int max = 18;
-        return name.Length <= max ? name : name[..(max - 1)].TrimEnd() + "…";
+        const int width = 15;
+        const int maxLines = 2;
+        var lines = new List<string>();
+        var line = string.Empty;
+        foreach (var word in name.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+        {
+            var next = line.Length == 0 ? word : line + " " + word;
+            if (next.Length <= width)
+            {
+                line = next;
+                continue;
+            }
+
+            if (line.Length > 0)
+                lines.Add(line);
+            line = word;
+        }
+
+        if (line.Length > 0)
+            lines.Add(line);
+
+        var cut = lines.Count > maxLines;
+        if (cut)
+            lines = lines.GetRange(0, maxLines);
+
+        for (var i = 0; i < lines.Count; i++)
+        {
+            var last = i == lines.Count - 1;
+            if (lines[i].Length > width || last && cut)
+                lines[i] = lines[i][..Math.Min(lines[i].Length, width - 1)].TrimEnd() + "…";
+        }
+
+        return string.Join("\n", lines);
     }
 
     private string ItemName(string id)

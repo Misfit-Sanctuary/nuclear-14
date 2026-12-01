@@ -4,6 +4,7 @@
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true
   weight: 10
+  displayWeight: 5 # #Cythisiax Added - sits at the very bottom of the Brotherhood, under the Initiate row
   overrideConsoleVisibility: true
   canBeAntag: false
   name: job-name-bos-off-duty

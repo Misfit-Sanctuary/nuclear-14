@@ -758,6 +758,10 @@ public sealed class FactionRosterSystem : EntitySystem
         if (!_player.TryGetSessionById(target, out var session) || session.AttachedEntity is not { } body)
             return Loc.GetString("faction-roster-status-not-member");
 
+        // #Cythisiax Added - no promoting into a rank that's already full this round
+        if (promote && _factionRank.PromotionFull(body, out var fullRank))
+            return Loc.GetString("faction-roster-status-rank-full", ("name", DisplayName(target, record)), ("rank", fullRank));
+
         if (!_factionRank.TryStepPinRank(body, session, promote, out var newRank))
         {
             return Loc.GetString(promote ? "faction-roster-status-max-rank" : "faction-roster-status-min-pin",

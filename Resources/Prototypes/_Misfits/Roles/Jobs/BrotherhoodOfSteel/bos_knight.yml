@@ -51,6 +51,7 @@
 #Misfits Change /Add/: New consolidated Brotherhood Knight job.
 - type: job
   id: BoSKnight
+  tier: BoSKnights # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true

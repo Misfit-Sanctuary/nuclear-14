@@ -1,0 +1,21 @@
+# #Cythisiax Added - Brotherhood caste rows in the job lists, each caste is one row and its rank is picked from the dropdown
+
+- type: jobTier
+  id: BoSPaladins
+  name: job-tier-bos-paladin
+  department: BrotherhoodOfSteel
+
+- type: jobTier
+  id: BoSKnights
+  name: job-tier-bos-knight
+  department: BrotherhoodOfSteel # the Knight-Lancer joins this row from the Lancers
+
+- type: jobTier
+  id: BoSScribes
+  name: job-tier-bos-scribe
+  department: BrotherhoodOfSteel
+
+- type: jobTier
+  id: BoSAspirants
+  name: job-tier-bos-initiate
+  department: BrotherhoodOfSteel

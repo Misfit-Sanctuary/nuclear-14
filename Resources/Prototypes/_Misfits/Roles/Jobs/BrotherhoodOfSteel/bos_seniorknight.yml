@@ -1,5 +1,6 @@
 - type: job
   id: BoSMidKnight
+  tier: BoSKnights # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection
   jobWhitelistBypassesRoleTimers: true # #Misfits Change

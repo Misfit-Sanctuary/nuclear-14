@@ -189,6 +189,7 @@
     name: First Sergeant
     prefix: 1SG
     paygrade: E-8
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRPrivate
@@ -207,6 +208,7 @@
     name: Sergeant Major
     prefix: SGM
     paygrade: E-9
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRPrivate
@@ -225,6 +227,7 @@
     name: Command Sergeant Major
     prefix: CSM
     paygrade: E-9
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRPrivate
@@ -356,6 +359,7 @@
     name: Captain
     prefix: CPT
     paygrade: O-3
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRPrivate
@@ -374,6 +378,7 @@
     name: Major
     prefix: MAJ
     paygrade: O-4
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRFirstLieutenant
@@ -392,6 +397,7 @@
     name: Lieutenant Colonel
     prefix: LTC
     paygrade: O-5
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinNCRPrivate

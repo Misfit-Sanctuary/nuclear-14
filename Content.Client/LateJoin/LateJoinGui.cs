@@ -250,7 +250,7 @@ namespace Content.Client.LateJoin
                     var stationAvailable = _gameTicker.JobsAvailable[id];
                     var jobsAvailable = new List<JobPrototype>();
 
-                    foreach (var jobId in department.Roles)
+                    foreach (var jobId in Content.Shared._Misfits.JobTier.JobTierPrototype.ListedRoles(department, _prototypeManager)) // #Cythisiax Edited - tier rows can pull jobs in from other departments
                     {
                         if (!stationAvailable.ContainsKey(jobId))
                             continue;

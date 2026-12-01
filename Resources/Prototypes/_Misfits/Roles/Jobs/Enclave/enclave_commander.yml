@@ -2,6 +2,7 @@
 
 - type: job
   id: EnclaveCommander
+  tier: EnclaveOfficer # #Cythisiax Added - tier row in the job lists
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 120

@@ -112,3 +112,6 @@ faction-roster-pin-rank = Pin: {$rank}
 faction-roster-pin-label = Pin
 faction-roster-pin-promote-tooltip = Promote their rank pin one step. It's saved on their character.
 faction-roster-pin-demote-tooltip = Demote their rank pin one step. If that's below what their playtime earned, it stays that way until command changes it.
+
+# #Cythisiax Added - rank caps
+faction-roster-status-rank-full = {$name} can't be promoted, the {$rank} rank is full this round.

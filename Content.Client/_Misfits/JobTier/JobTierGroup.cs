@@ -4,10 +4,16 @@
 // it and the jobs open right there in the list. Which tiers are open is remembered for both lists.
 // Open it and a rank dropdown sits on top, every rank the tier's jobs can wear. Pick a rank, then pick
 // a role under it. Roles that can't wear that rank go grey with the reason under them.
+// Tiers where every job is its own rank, like the Brotherhood castes, don't have pins. There the
+// dropdown lists the jobs themselves, lowest first, locked ones show the faction hours they need,
+// and only the picked one shows under it. Switching rank moves your priority over to the new job.
 // It only changes how the list looks, the jobs inside work the same as always.
 
+using System.Linq;
 using Content.Client._Misfits.FactionRank;
 using Content.Shared._Misfits.JobTier;
+using Content.Shared.Customization.Systems;
+using Content.Shared.Preferences;
 using Content.Shared.Roles;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -29,7 +35,13 @@ public sealed class JobTierGroup : BoxContainer
     private readonly Label _detail;
     private readonly RichTextLabel _summary;
     private readonly BoxContainer _rankRow;
-    private readonly List<(JobPrototype Job, Control Row, Label Reason, Action<string?>? OnBlocked)> _roles = new();
+    private readonly List<(JobPrototype Job, Control Holder, Control Row, Label Reason, Action<string?>? OnBlocked)> _roles = new();
+
+    // the job picked as rank in a tier without pins, per character, kept while the game is open
+    private static readonly Dictionary<(string Character, string Tier), string> JobRankPicks = new();
+
+    // tiers without pins, the lobby hands this in so the priority follows the picked job
+    public Action<JobTierGroup, JobPrototype>? OnRankJobPicked;
     private bool _hasSummary;
     private string? _detailText;
     private string? _rankName;
@@ -141,19 +153,29 @@ public sealed class JobTierGroup : BoxContainer
             Margin = new Thickness(24f, 0f, 0f, 2f),
         };
 
-        Jobs.AddChild(new BoxContainer
+        var holder = new BoxContainer
         {
             Orientation = LayoutOrientation.Vertical,
             Children = { row, reason },
-        });
-        _roles.Add((job, row, reason, onBlocked));
+        };
+        Jobs.AddChild(holder);
+        _roles.Add((job, holder, row, reason, onBlocked));
     }
 
     // Builds the tier's rank dropdown and greys the roles that can't wear what's picked. Pending is
     // true while the server hasn't sent the ranks yet, so the caller knows to redraw later.
-    public void SetupRank(FactionRankPreferenceSystem ranks, string? characterName, out bool pending)
+    public void SetupRank(FactionRankPreferenceSystem ranks, string? characterName, out bool pending,
+        IReadOnlyDictionary<string, JobPriority>? priorities = null)
     {
         _rankRow.RemoveAllChildren();
+        if (!TierJobs.Any(j => j.Rank is { Pins.Count: > 0 }))
+        {
+            pending = false;
+            SetupJobRank(characterName, priorities);
+            UpdateOpen();
+            return;
+        }
+
         var picker = ranks.BuildTierPicker(characterName, Tier.ID, TierJobs, 205, out pending, out var picked,
             (pin, name) => ShowRank(ranks, characterName, pin, name));
 
@@ -188,7 +210,7 @@ public sealed class JobTierGroup : BoxContainer
         _rankName = rankName;
         UpdateHeader();
 
-        foreach (var (job, row, reasonLabel, onBlocked) in _roles)
+        foreach (var (job, _, row, reasonLabel, onBlocked) in _roles)
         {
             var reason = pin == null || rankName == null
                 ? null
@@ -199,6 +221,118 @@ public sealed class JobTierGroup : BoxContainer
             reasonLabel.Visible = reason != null;
             onBlocked?.Invoke(reason);
         }
+    }
+
+    // the rank dropdown for tiers where each job is its own rank
+    private void SetupJobRank(string? characterName, IReadOnlyDictionary<string, JobPriority>? priorities)
+    {
+        var choices = TierJobs.OrderBy(j => j.RealDisplayWeight).ToList();
+        if (choices.Count < 2)
+        {
+            ShowJobRank(null);
+            return;
+        }
+
+        var key = (characterName ?? string.Empty, Tier.ID);
+
+        // the pick from this session, then the job you already put a priority on, then the highest unlocked one
+        JobPrototype? picked = null;
+        if (JobRankPicks.TryGetValue(key, out var remembered))
+            picked = choices.FirstOrDefault(j => j.ID == remembered);
+
+        if (picked == null && priorities != null)
+        {
+            picked = choices
+                .Where(j => priorities.TryGetValue(j.ID, out var p) && p != JobPriority.Never)
+                .OrderByDescending(j => priorities[j.ID])
+                .ThenByDescending(j => j.RealDisplayWeight)
+                .FirstOrDefault();
+        }
+
+        picked ??= choices.LastOrDefault(j => !LockedJobs.Contains(j.ID));
+
+        var picker = new OptionButton
+        {
+            MinWidth = 205,
+            VerticalAlignment = VAlignment.Center,
+            ToolTip = Loc.GetString("job-tier-rank-tooltip"),
+        };
+
+        picker.AddItem(Loc.GetString("job-tier-rank-none"), 0);
+        picker.SetItemDisabled(0, true);
+        picker.SelectId(0);
+
+        for (var i = 0; i < choices.Count; i++)
+        {
+            var job = choices[i];
+            var name = RankName(job);
+            var locked = LockedJobs.Contains(job.ID);
+            var hours = FactionHours(job);
+            var label = !locked
+                ? name
+                : hours > 0
+                    ? Loc.GetString("faction-rank-picker-locked", ("rank", name), ("hours", hours))
+                    : Loc.GetString("job-tier-rank-locked", ("rank", name));
+
+            picker.AddItem(label, i + 1);
+            picker.SetItemDisabled(i + 1, locked && job != picked);
+            if (job == picked)
+                picker.SelectId(i + 1);
+        }
+
+        picker.OnItemSelected += args =>
+        {
+            if (args.Id <= 0)
+                return;
+
+            picker.SelectId(args.Id);
+            var job = choices[args.Id - 1];
+            JobRankPicks[key] = job.ID;
+            ShowJobRank(job);
+            OnRankJobPicked?.Invoke(this, job);
+        };
+
+        _rankRow.AddChild(new Label
+        {
+            Text = Loc.GetString("job-tier-rank-label"),
+            VerticalAlignment = VAlignment.Center,
+        });
+        _rankRow.AddChild(picker);
+        ShowJobRank(picked);
+    }
+
+    // only the picked job shows, the others in the tier are other ranks
+    private void ShowJobRank(JobPrototype? picked)
+    {
+        _rankName = picked == null ? null : RankName(picked);
+        UpdateHeader();
+
+        foreach (var (job, holder, row, reasonLabel, onBlocked) in _roles)
+        {
+            var shown = picked == null || job == picked;
+            holder.Visible = shown;
+            row.Modulate = Color.White;
+            reasonLabel.Visible = false;
+            onBlocked?.Invoke(shown ? null : Loc.GetString("job-tier-role-no-rank", ("rank", _rankName ?? string.Empty)));
+        }
+    }
+
+    private static string RankName(JobPrototype job)
+    {
+        return string.IsNullOrWhiteSpace(job.Rank?.Name) ? job.LocalizedName : job.Rank.Name;
+    }
+
+    // the faction hours a job asks for, the number players know the ranks by
+    private static int FactionHours(JobPrototype job)
+    {
+        var hours = 0d;
+        foreach (var requirement in job.Requirements ?? new())
+        {
+            if (requirement is CharacterDepartmentTimeRequirement { Inverted: false } department)
+                hours = Math.Max(hours, department.Min.TotalHours);
+        }
+
+        return (int) Math.Ceiling(hours);
     }
 
     public void SetSummary(IReadOnlyCollection<string> parts)

@@ -474,6 +474,7 @@
 
 - type: job
   id: SuperMutantEnclave
+  tier: EnclaveEnlisted # #Cythisiax Added - tier row in the job lists
   jobWhitelistBypassesRoleTimers: true
   name: job-name-supermutant-enclave # #Cythisiax Fixed - plain-text name triggered "Unknown messageId" loc warnings
   description: job-description-supermutant-enclave # #Cythisiax Fixed - plain-text description triggered "Unknown messageId" loc warnings
@@ -507,15 +508,10 @@
         - type: PowerArmorProficiency
   # #Cythisiax Added - rank pins this job works up through, by hours played
   rank:
-    pins:
+    pins: # #Cythisiax Edited - enlisted ranks only, NCO ranks belong to the NCO jobs
     - { pin: ClothingNeckPinEnclavePrivate }
     - { pin: ClothingNeckPinEnclavePFC, hours: 20 }
     - { pin: ClothingNeckPinEnclaveSpecialist, hours: 40 }
-    - { pin: ClothingNeckPinEnclaveSergeant, hours: 60 }
-    - { pin: ClothingNeckPinEnclaveStaffSergeant, hours: 80 }
-    - { pin: ClothingNeckPinEnclaveSFC, hours: 100 }
-    - { pin: ClothingNeckPinEnclaveMasterSergeant, hours: 120 }
-    - { pin: ClothingNeckPinEnclaveSergeantMajor, hours: 140 }
 - type: startingGear # Enclave will give the Enlisted mutant their weapons
   id: SuperMutantEnclaveGear
   equipment:

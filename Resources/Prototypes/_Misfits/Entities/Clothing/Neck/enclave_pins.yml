@@ -120,6 +120,7 @@
     name: Master Sergeant
     prefix: MSG
     paygrade: E-8
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 # pins.rsi has no E-9 art, so this borrows the sergeantmajor state like the NCR senior NCO pins do.
 - type: entity
@@ -136,6 +137,7 @@
     name: Sergeant Major
     prefix: SGM
     paygrade: E-9
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 # Junior Officer ranks
 - type: entity
@@ -188,6 +190,7 @@
     name: Captain
     prefix: CPT
     paygrade: O-3
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinEnclaveSecondLieutenant
@@ -203,6 +206,7 @@
     name: Major
     prefix: MAJ
     paygrade: O-4
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 # Commander ranks
 - type: entity
@@ -219,6 +223,7 @@
     name: Lieutenant Colonel
     prefix: LTC
     paygrade: O-5
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinEnclaveSecondLieutenant
@@ -234,6 +239,7 @@
     name: Colonel
     prefix: COL
     paygrade: O-6
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 - type: entity
   parent: ClothingNeckPinEnclaveSecondLieutenant
@@ -249,6 +255,7 @@
     name: General
     prefix: GEN
     paygrade: O-7
+    max: 1 # #Cythisiax Added - only one wearer at a time per round
 
 # Science ranks
 - type: entity

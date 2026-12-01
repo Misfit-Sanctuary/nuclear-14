@@ -1,0 +1,13 @@
+# #Cythisiax Added - NCR Military Police job tiers, one row each for officer, NCO and enlisted
+
+- type: jobTier
+  id: NCRMPOfficer
+  name: job-tier-ncrmp-officer
+
+- type: jobTier
+  id: NCRMPNCO
+  name: job-tier-ncrmp-nco
+
+- type: jobTier
+  id: NCRMPEnlisted
+  name: job-tier-ncrmp-enlisted

@@ -1,5 +1,6 @@
 - type: job
   id: BoSMidPaladinCommander
+  tier: BoSPaladins # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideWithoutJobWhitelist: false # #Misfits Tweak - BoS Heads not whitelisted
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection

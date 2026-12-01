@@ -1,5 +1,6 @@
 - type: job
   id: NCRMilitaryPoliceRecruit
+  tier: NCRMPEnlisted # #Cythisiax Added - tier row in the job lists
   setPreference: true # #Misfits Tweak - visible in job selection
   hideWithoutJobWhitelist: false # #Misfits Tweak - visible in all menus
   hideIfPlaytimeRequirementsNotMet: false # #Misfits Tweak - all jobs visible in selection

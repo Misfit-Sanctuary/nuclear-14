@@ -5,6 +5,7 @@
 
 - type: job
   id: BoSLancerKnight
+  tier: BoSKnights # #Cythisiax Added - tier row in the job lists
   setPreference: true
   hideIfPlaytimeRequirementsNotMet: false
   jobWhitelistBypassesRoleTimers: true
