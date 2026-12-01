@@ -1,8 +1,8 @@
-// #Cythisiax Added - Custom loadout kit list. Each faction gets one of these with the slots a player
-// fills in the lobby kit builder (a primary, a secondary, one of each clothing piece and a few misc
-// items) and the items allowed in them. It works like the NCR req vendors. Each job has an authority
-// level, an item is only offered when the job's level is at least the item's tier, and sections or
-// single items can be kept to certain jobs. These are free extras, nothing comes out of vendor stock.
+// #Cythisiax Added - Faction loadout list. Each faction gets one of these with the slots a player fills
+// on the lobby Loadout sheet (a primary, a secondary, one of each clothing piece and a few misc items) and
+// the items allowed in them. Whatever they pick is what they spawn wearing and carrying as that role. It
+// works like the NCR req vendors. Each job has an authority level, an item is only offered when the job's
+// level is at least the item's tier, and sections or single items can be kept to certain jobs.
 
 using Content.Shared.Roles;
 using Robust.Shared.Prototypes;
@@ -28,15 +28,6 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     // the slot layout every role without a faction kit uses on the Loadout sheet, it hands out nothing itself
     [DataField]
     public bool Default;
-
-    // when on, picked clothing replaces what the role spawns wearing in that spot instead of coming as a
-    // spare in the pocket kit, weapons and misc still come in the kit
-    [DataField]
-    public bool SwapStartingGear;
-
-    // the item handed out at spawn that unpacks the kit
-    [DataField]
-    public EntProtoId KitItem = "MisfitsCustomLoadoutKit";
 
     public bool TryGetSlot(string id, out LoadoutKitSlot slot)
     {
@@ -122,11 +113,11 @@ public sealed partial class LoadoutKitPrototype : IPrototype
         return true;
     }
 
-    // whether this pick can go in this slot, an empty pick is fine on any worn spot when gear gets swapped
+    // whether this pick can go in this slot, an empty pick is fine on any worn spot
     public bool Allows(string job, string slot, string item)
     {
         if (item == LoadoutKitPick.Empty)
-            return SwapStartingGear && TryGetSlot(slot, out var worn) && worn.EquipSlot != null;
+            return TryGetSlot(slot, out var worn) && worn.EquipSlot != null;
 
         return ItemsFor(job, slot).Contains(item);
     }

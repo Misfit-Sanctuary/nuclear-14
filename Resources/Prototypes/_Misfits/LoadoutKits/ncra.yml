@@ -1,4 +1,4 @@
-# #Cythisiax Added - NCRA custom loadout kit list, free extras built in the lobby kit builder. The whole
+# #Cythisiax Added - NCRA loadout list, the gear they spawn with picked on the lobby Loadout sheet. The whole
 # NCR armory from both req vendors in one pool that every NCRA role can pick from. Each item keeps the
 # lowest tier any vendor sells it at, 1 Enlisted, 2 NCO, 3 Officer, so officer gear stays with officers.
 - type: loadoutKit
@@ -140,7 +140,7 @@
     - { id: N14ClothingEyesGlassesPilot, slot: Eyes, tier: 2 }
     - { id: ClothingEyesGlassesSunglasses, slot: Eyes, tier: 2 }
     - { id: N14ClothingHeadsetNCR, slot: Radio, tier: 1 }
-    - { id: RadioHandheld, slot: Radio, tier: 1 }
+    - { id: RadioHandheld, slot: Misc, tier: 1 }
     - { id: MisfitsClothingHeadsetNCRMaster, slot: Radio, tier: 3 }
     - { id: SmokeGrenade, slot: Misc, tier: 1 }
     - { id: C4, slot: Misc, tier: 1 }
@@ -175,18 +175,14 @@
     - { id: N14Binoculars, slot: Misc, tier: 3 }
     - { id: SyndicateWhistle, slot: Misc, tier: 3 }
     - { id: SprayPaintDesertTan, slot: Misc, tier: 3 }
-
-# #Cythisiax Added - the pocket kit a player spawns with, use it in hand to unpack what they built in the lobby
-- type: entity
-  id: MisfitsCustomLoadoutKit
-  name: custom loadout kit
-  description: The gear you packed before deploying. Use it in hand to unpack it.
-  parent: BaseItem
-  categories: [ HideSpawnMenu ]
-  components:
-  - type: Sprite
-    sprite: _Nuclear14/Objects/Misc/kits.rsi
-    state: rifleman
-  - type: Item
-    size: Small
-  - type: CustomLoadoutKit
+    # gear from the old rank kits that the vendors never sold, kept for the jobs that used to get it
+    - { id: N14WeaponSniper50NCRRifle, slot: Primary, tier: 1, jobs: [NCRWS] }
+    - { id: ClothingEyesNightVisionGoggles, slot: Eyes, tier: 1, jobs: [NCRWS] }
+    - { id: N14WeaponLMGAutoRifle, slot: Primary, tier: 2, jobs: [NCRHeavyTrooper, NCRHeavyTrooperLead] }
+    - { id: N14WeaponMinigun, slot: Primary, tier: 2, jobs: [NCRHeavyTrooperLead] }
+    - { id: N14ClothingBeltMedicalFilled, slot: Belt, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: ClothingBackpackDuffelSurgeryFilled, slot: Backpack, tier: 1, jobs: [NCRMedic, NCRDoctor] }
+    - { id: SheetSteel, slot: Misc, tier: 1, jobs: [NCREngineer] }
+    - { id: MaterialWoodPlank, slot: Misc, tier: 1, jobs: [NCREngineer] }
+    - { id: ClothingBeltRevolverfilled, slot: Belt, tier: 2, jobs: [NCRPlatoonLeader, NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }
+    - { id: ClothingBeltRevolverCaptainfilled, slot: Belt, tier: 2, jobs: [NCRPlatoonLeader, NCRCommander, NCRLTCol, NCRExecutiveOfficer, NCRRO, NCRVertibirdPilot] }

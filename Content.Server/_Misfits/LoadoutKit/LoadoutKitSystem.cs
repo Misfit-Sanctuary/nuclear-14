@@ -1,32 +1,37 @@
-// #Cythisiax Added - Custom loadout kits. Players build a kit per character per role in the lobby,
-// picking from that faction's kit list (same items and the same job and tier gates as the req
+// #Cythisiax Added - Faction loadouts. Players pick the gear for every slot per character per role on the
+// Loadout sheet in the lobby, from that faction's list (with the same job and tier gates as the req
 // vendors). It's saved here, and every pick gets checked against the list again before it's kept.
-// When they spawn as that role they get a kit in their pocket, using it in hand unpacks the items.
-// They're free extras, nothing is taken out of vendor stock. Items that came off the list since they
-// saved just get left out. Factions set to swap gear (the Brotherhood) get their picked clothing put on in
-// place of what the role spawns wearing instead, whatever was inside the old piece moves into the new one
-// or their bag, and anything that fell off with it, like the ID and belt with a uniform, goes back on.
-// Picking a primary or secondary there also takes away the rank weapon kit, they get the weapons they
-// picked instead, with the ammo from whichever of the faction's rank kit sets each weapon comes in, their
-// own rank's sets first. The first weapon also brings that set's gauze, stimpak and food, but never its
-// armor, clothing or grenades.
+// When they spawn as that role they come in wearing it, there's nothing to unpack.
+//  - Clothing goes on in place of what the role normally wears there. Whatever was inside the old piece
+//    moves into the new one or their bag, and anything that fell off with it, like the ID and belt with a
+//    uniform, goes back on. Picking Nothing leaves that spot empty. A rank pin on the neck is never lost,
+//    it gets pinned to their armor or uniform when a neck pick takes its spot.
+//  - The primary goes on their suit storage or back, the secondary on their belt, misc in their pockets,
+//    and whatever doesn't fit goes in the bag.
+//  - Picking a primary or secondary takes away the rank weapon kit. They get the ammo from whichever of the
+//    faction's rank kit sets each weapon comes in, their own rank's sets first, in their bag. The first
+//    weapon also brings that set's gauze, stimpak and food, never its armor, clothing or grenades.
+// Items that came off the list since they saved just get left out.
 
 using System.Linq;
 using System.Threading.Tasks;
+using Content.Server._Misfits.Clothing.Pins;
+using Content.Server._Misfits.FactionRank;
 using Content.Server.Database;
-using Content.Server.GameTicking;
-using Content.Shared._Misfits.LoadoutKit;
-using Content.Shared.Clothing.Components;
-using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Interaction.Events;
-using Content.Shared.Inventory;
-using Content.Shared.Popups;
-using Content.Shared.Roles;
 using Content.Server.Explosion.Components;
+using Content.Server.GameTicking;
 using Content.Server.Power.Components;
-using Content.Shared.Explosion.Components;
 using Content.Server.Storage.Components;
 using Content.Server.UndecidedLoadout.Components;
+using Content.Shared._Misfits.Clothing.Pins;
+using Content.Shared._Misfits.FactionRank;
+using Content.Shared._Misfits.LoadoutKit;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
+using Content.Shared.Roles;
+using Content.Shared.Storage;
 using Content.Shared.Storage.EntitySystems;
 using Content.Shared.UndecidedLoadout;
 using Content.Shared.Weapons.Melee;
@@ -44,22 +49,23 @@ public sealed class LoadoutKitSystem : EntitySystem
     [Dependency] private readonly InventorySystem _inventory = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
     [Dependency] private readonly SharedTransformSystem _transform = default!;
-    [Dependency] private readonly SharedPopupSystem _popup = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedStorageSystem _storage = default!;
     [Dependency] private readonly IComponentFactory _factory = default!;
+    [Dependency] private readonly FactionRankSystem _rank = default!;
+    [Dependency] private readonly ClothingPinSystem _pins = default!;
 
-    // more than every slot filled is never a real kit
+    // more than every slot filled is never a real loadout
     private const int MaxPicks = 40;
 
     private static readonly string[] PocketSlots = { "pocket1", "pocket2" };
+    private static readonly string[] PrimarySlots = { "suitstorage", "back" };
 
     public override void Initialize()
     {
         SubscribeNetworkEvent<RequestLoadoutKitEvent>(OnRequest);
         SubscribeNetworkEvent<SaveLoadoutKitEvent>(OnSave);
         SubscribeLocalEvent<PlayerSpawnCompleteEvent>(OnPlayerSpawnComplete);
-        SubscribeLocalEvent<CustomLoadoutKitComponent, UseInHandEvent>(OnUseInHand);
     }
 
     private async void OnRequest(RequestLoadoutKitEvent ev, EntitySessionEventArgs args)
@@ -81,7 +87,7 @@ public sealed class LoadoutKitSystem : EntitySystem
 
         if (ev.Picks.Count > MaxPicks || !kit.IsValid(ev.Job, ev.Picks))
         {
-            // send back what's really saved so the window doesn't show a kit that was turned down
+            // send back what's really saved so the sheet doesn't show picks that were turned down
             var current = await LoadPicks(session, ev.CharacterName, ev.Job, kit);
             RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, current, false), session);
             return;
@@ -106,6 +112,8 @@ public sealed class LoadoutKitSystem : EntitySystem
         RaiseNetworkEvent(new LoadoutKitStateEvent(ev.CharacterName, ev.Job, ev.Picks.ToList(), true), session);
     }
 
+    #region Spawn
+
     private async void OnPlayerSpawnComplete(PlayerSpawnCompleteEvent args)
     {
         if (args.JobId == null
@@ -118,69 +126,61 @@ public sealed class LoadoutKitSystem : EntitySystem
         if (picks.Count == 0 || TerminatingOrDeleted(mob))
             return;
 
-        if (kit.SwapStartingGear)
-        {
-            // uniform first so whatever hangs off it gets put back onto the new one
-            foreach (var pick in picks.OrderByDescending(p => kit.TryGetSlot(p.Slot, out var s) && s.EquipSlot == "jumpsuit").ToList())
-            {
-                if (kit.TryGetSlot(pick.Slot, out var slot) && slot.EquipSlot is { } equipSlot
-                    && SwapWorn(mob, equipSlot, pick.Item))
-                    picks.Remove(pick);
-            }
+        // worn gear first, uniform before the rest so whatever hangs off it gets put back onto the new one
+        var worn = picks
+            .Where(p => kit.TryGetSlot(p.Slot, out var s) && s.EquipSlot != null)
+            .OrderByDescending(p => kit.TryGetSlot(p.Slot, out var s) && s.EquipSlot == "jumpsuit")
+            .ToList();
 
-            if (picks.Count == 0)
-                return;
+        foreach (var pick in worn)
+        {
+            if (kit.TryGetSlot(pick.Slot, out var slot) && slot.EquipSlot is { } equipSlot)
+                SwapWorn(mob, equipSlot, pick.Item);
         }
 
-        var items = picks.Where(p => p.Item != LoadoutKitPick.Empty).Select(p => new EntProtoId(p.Item)).ToList();
-
-        if (kit.SwapStartingGear)
+        var weapons = new List<(string Item, bool Primary)>();
+        var misc = new List<string>();
+        foreach (var pick in picks)
         {
-            var weapons = picks
-                .Where(p => kit.TryGetSlot(p.Slot, out var s) && s.Column == LoadoutKitColumn.Weapons)
-                .Select(p => p.Item)
-                .ToList();
+            if (!kit.TryGetSlot(pick.Slot, out var slot) || slot.EquipSlot != null || pick.Item == LoadoutKitPick.Empty)
+                continue;
 
-            if (weapons.Count > 0)
-            {
-                RemoveRankKit(mob);
-                items.AddRange(WeaponSupplies(weapons, args.JobId, kit));
-            }
+            if (slot.Column == LoadoutKitColumn.Weapons)
+                weapons.Add((pick.Item, slot.Id == "Primary"));
+            else
+                misc.Add(pick.Item);
         }
 
-        var kitItem = Spawn(kit.KitItem, _transform.GetMapCoordinates(mob));
-        var comp = EnsureComp<CustomLoadoutKitComponent>(kitItem);
-        comp.Items = items;
-
-        var placed = false;
-        foreach (var slot in PocketSlots)
+        if (weapons.Count > 0)
         {
-            if (_inventory.TryEquip(mob, kitItem, slot, silent: true))
-            {
-                placed = true;
-                break;
-            }
+            RemoveRankKit(mob);
+            foreach (var (item, primary) in weapons)
+                PlaceWeapon(mob, item, primary);
+
+            foreach (var supply in WeaponSupplies(weapons.Select(w => w.Item).ToList(), args.JobId, kit))
+                Stash(mob, Spawn(supply, _transform.GetMapCoordinates(mob)));
         }
 
-        if (!placed && !_hands.TryPickupAnyHand(mob, kitItem))
-            _transform.DropNextTo(kitItem, mob);
-
-        _popup.PopupEntity(Loc.GetString("loadout-kit-spawned"), mob, mob);
+        foreach (var item in misc)
+        {
+            if (_proto.HasIndex<EntityPrototype>(item))
+                PlaceInPocket(mob, Spawn(item, _transform.GetMapCoordinates(mob)));
+        }
     }
 
-    // Puts the picked item on in place of whatever's in that spot. Gives up and leaves the old one on when
-    // the new one can't be worn, it goes in the pocket kit instead then. An empty pick just takes the old
-    // one off, anything in it or hanging off it goes in the bag or their hands.
-    private bool SwapWorn(EntityUid mob, string equipSlot, string item)
+    #endregion
+
+    #region Worn gear
+
+    // Puts the picked item on in place of whatever's in that spot. When the new one can't be worn the old
+    // one stays on and the new one goes in the bag. An empty pick just takes the old one off.
+    private void SwapWorn(EntityUid mob, string equipSlot, string item)
     {
-        if (item == LoadoutKitPick.Empty)
-            return StripWorn(mob, equipSlot);
+        if (item != LoadoutKitPick.Empty && !_proto.HasIndex<EntityPrototype>(item))
+            return;
 
-        if (!_proto.HasIndex<EntityPrototype>(item) || !_inventory.TryGetSlots(mob, out var slots))
-            return false;
-
-        var coords = _transform.GetMapCoordinates(mob);
-        var replacement = Spawn(item, coords);
+        if (!_inventory.TryGetSlots(mob, out var slots))
+            return;
 
         // what comes off along with it, worn in spots that need this one
         var hanging = new List<(string Slot, EntityUid Item)>();
@@ -191,57 +191,148 @@ public sealed class LoadoutKitSystem : EntitySystem
         }
 
         EntityUid? old = null;
-        if (_inventory.TryGetSlotEntity(mob, equipSlot, out _))
+        if (_inventory.TryGetSlotEntity(mob, equipSlot, out var current))
         {
+            // Nothing on the neck never takes the rank pin off
+            if (item == LoadoutKitPick.Empty && IsRankPin(current.Value))
+                return;
+
             if (!_inventory.TryUnequip(mob, equipSlot, out old, silent: true, force: true))
+                return;
+        }
+
+        EntityUid? replacement = null;
+        if (item != LoadoutKitPick.Empty)
+        {
+            replacement = Spawn(item, _transform.GetMapCoordinates(mob));
+            if (!_inventory.TryEquip(mob, replacement.Value, equipSlot, silent: true))
             {
-                Del(replacement);
-                return false;
+                if (old != null)
+                    _inventory.TryEquip(mob, old.Value, equipSlot, silent: true, force: true);
+                PutBack(mob, hanging);
+                Stash(mob, replacement.Value);
+                return;
             }
         }
 
-        if (!_inventory.TryEquip(mob, replacement, equipSlot, silent: true))
-        {
-            Del(replacement);
-            if (old != null)
-                _inventory.TryEquip(mob, old.Value, equipSlot, silent: true, force: true);
-            PutBack(mob, hanging);
-            return false;
-        }
-
         PutBack(mob, hanging);
 
-        if (old != null)
+        if (old == null)
+            return;
+
+        // a rank pin that was on the neck goes onto their armor or uniform instead
+        if (IsRankPin(old.Value))
         {
-            MoveContents(mob, old.Value, replacement);
-            Del(old.Value);
+            _rank.WearPin(mob, old.Value);
+            return;
         }
 
-        return true;
+        MoveContents(mob, old.Value, replacement);
+        Del(old.Value);
     }
 
-    private bool StripWorn(EntityUid mob, string equipSlot)
+    private bool IsRankPin(EntityUid item)
     {
-        if (!_inventory.TryGetSlots(mob, out var slots))
-            return false;
+        return HasComp<FactionRankComponent>(item) && HasComp<ClothingPinComponent>(item);
+    }
 
-        if (!_inventory.TryGetSlotEntity(mob, equipSlot, out _))
-            return true;
-
-        var hanging = new List<(string Slot, EntityUid Item)>();
-        foreach (var def in slots)
+    private void PutBack(EntityUid mob, List<(string Slot, EntityUid Item)> hanging)
+    {
+        foreach (var (slot, item) in hanging)
         {
-            if (def.DependsOn == equipSlot && _inventory.TryGetSlotEntity(mob, def.Name, out var dependent))
-                hanging.Add((def.Name, dependent.Value));
+            if (TerminatingOrDeleted(item) || _inventory.TryGetSlotEntity(mob, slot, out _))
+                continue;
+
+            if (!_inventory.TryEquip(mob, item, slot, silent: true, force: true))
+                Stash(mob, item);
+        }
+    }
+
+    // Whatever was inside the old piece goes into the new one, or the bag, or their hands. Pins move over
+    // to the new piece, a rank pin that won't fit there goes wherever a rank pin can go.
+    private void MoveContents(EntityUid mob, EntityUid from, EntityUid? to)
+    {
+        if (!TryComp<ContainerManagerComponent>(from, out var manager))
+            return;
+
+        foreach (var container in manager.Containers.Values.ToList())
+        {
+            foreach (var inside in container.ContainedEntities.ToList())
+            {
+                // power armor helmets and the like belong to the old piece and go with it
+                if (HasComp<AttachedClothingComponent>(inside))
+                    continue;
+
+                if (!_container.Remove(inside, container, force: true))
+                    continue;
+
+                if (TryComp<ClothingPinComponent>(inside, out var pin))
+                {
+                    if (to != null && TryComp<ClothingComponent>(to, out var clothing)
+                        && _pins.TryAttachPin(inside, pin, (to.Value, clothing), mob))
+                        continue;
+
+                    if (IsRankPin(inside))
+                    {
+                        _rank.WearPin(mob, inside);
+                        continue;
+                    }
+                }
+
+                if (to == null || !_storage.Insert(to.Value, inside, out _, playSound: false))
+                    Stash(mob, inside);
+            }
+        }
+    }
+
+    #endregion
+
+    #region Weapons and misc
+
+    private void PlaceWeapon(EntityUid mob, string item, bool primary)
+    {
+        if (!_proto.HasIndex<EntityPrototype>(item))
+            return;
+
+        var weapon = Spawn(item, _transform.GetMapCoordinates(mob));
+        if (primary)
+        {
+            foreach (var slot in PrimarySlots)
+            {
+                if (!_inventory.TryGetSlotEntity(mob, slot, out _)
+                    && _inventory.TryEquip(mob, weapon, slot, silent: true))
+                    return;
+            }
+        }
+        else if (_inventory.TryGetSlotEntity(mob, "belt", out var belt)
+                 && _storage.Insert(belt.Value, weapon, out _, playSound: false))
+        {
+            return;
         }
 
-        if (!_inventory.TryUnequip(mob, equipSlot, out var old, silent: true, force: true))
-            return false;
+        PlaceInPocket(mob, weapon);
+    }
 
-        PutBack(mob, hanging);
-        MoveContents(mob, old.Value, null);
-        Del(old.Value);
-        return true;
+    private void PlaceInPocket(EntityUid mob, EntityUid item)
+    {
+        foreach (var slot in PocketSlots)
+        {
+            if (!_inventory.TryGetSlotEntity(mob, slot, out _)
+                && _inventory.TryEquip(mob, item, slot, silent: true))
+                return;
+        }
+
+        Stash(mob, item);
+    }
+
+    // into the bag, then their hands, then the floor at their feet
+    private void Stash(EntityUid mob, EntityUid item)
+    {
+        if (_inventory.TryGetSlotEntity(mob, "back", out var bag) && _storage.Insert(bag.Value, item, out _, playSound: false))
+            return;
+
+        if (!_hands.TryPickupAnyHand(mob, item))
+            _transform.DropNextTo(item, mob);
     }
 
     private void RemoveRankKit(EntityUid mob)
@@ -253,7 +344,8 @@ public sealed class LoadoutKitSystem : EntitySystem
         }
     }
 
-    // The ammo and supplies that come with each picked weapon in its usual rank kit set
+    // The ammo and supplies that come with each picked weapon in its usual rank kit set. Looks in the
+    // faction's rank kits first. A weapon none of them carry falls back to any set in the game, ammo only.
     private List<EntProtoId> WeaponSupplies(List<string> weapons, string job, LoadoutKitPrototype kit)
     {
         var sets = RankKitSets(job);
@@ -266,17 +358,25 @@ public sealed class LoadoutKitSystem : EntitySystem
             }
         }
 
+        var allSets = _proto.EnumeratePrototypes<UndecidedLoadoutBackpackSetPrototype>().Select(s => s.ID).ToList();
         var result = new List<EntProtoId>();
         var first = true;
         foreach (var weapon in weapons)
         {
-            if (FindSetKit(weapon, sets) is not { } kitItems)
-                continue;
+            var own = true;
+            var kitItems = FindSetKit(weapon, sets);
+            if (kitItems == null)
+            {
+                own = false;
+                kitItems = FindSetKit(weapon, allSets);
+                if (kitItems == null)
+                    continue;
+            }
 
             foreach (var entry in kitItems)
             {
                 if (entry.PrototypeId is not { } id || !_proto.TryIndex<EntityPrototype>(id, out var proto)
-                    || IsWeapon(proto) || !IsAmmo(proto) && (!first || !IsSupply(proto)))
+                    || IsWeapon(proto) || !IsAmmo(proto) && (!first || !own || !IsSupply(proto)))
                     continue;
 
                 for (var i = 0; i < Math.Max(1, entry.Amount); i++)
@@ -311,7 +411,7 @@ public sealed class LoadoutKitSystem : EntitySystem
         return result;
     }
 
-    private List<Content.Shared.Storage.EntitySpawnEntry>? FindSetKit(string weapon, List<string> sets)
+    private List<EntitySpawnEntry>? FindSetKit(string weapon, List<string> sets)
     {
         foreach (var setId in sets)
         {
@@ -351,76 +451,9 @@ public sealed class LoadoutKitSystem : EntitySystem
             || proto.TryComp<BatteryComponent>(out _, _factory);
     }
 
-    private void PutBack(EntityUid mob, List<(string Slot, EntityUid Item)> hanging)
-    {
-        foreach (var (slot, item) in hanging)
-        {
-            if (TerminatingOrDeleted(item) || _inventory.TryGetSlotEntity(mob, slot, out _))
-                continue;
+    #endregion
 
-            if (!_inventory.TryEquip(mob, item, slot, silent: true, force: true))
-                Stash(mob, item);
-        }
-    }
-
-    // whatever was inside the old piece goes into the new one, or the bag, or their hands
-    private void MoveContents(EntityUid mob, EntityUid from, EntityUid? to)
-    {
-        if (!TryComp<ContainerManagerComponent>(from, out var manager))
-            return;
-
-        foreach (var container in manager.Containers.Values.ToList())
-        {
-            foreach (var inside in container.ContainedEntities.ToList())
-            {
-                // power armor helmets and the like belong to the old piece and go with it
-                if (HasComp<AttachedClothingComponent>(inside))
-                    continue;
-
-                if (!_container.Remove(inside, container, force: true))
-                    continue;
-
-                if (to == null || !_storage.Insert(to.Value, inside, out _, playSound: false))
-                    Stash(mob, inside);
-            }
-        }
-    }
-
-    private void Stash(EntityUid mob, EntityUid item)
-    {
-        if (_inventory.TryGetSlotEntity(mob, "back", out var bag) && _storage.Insert(bag.Value, item, out _, playSound: false))
-            return;
-
-        if (!_hands.TryPickupAnyHand(mob, item))
-            _transform.DropNextTo(item, mob);
-    }
-
-    private void OnUseInHand(Entity<CustomLoadoutKitComponent> ent, ref UseInHandEvent args)
-    {
-        if (args.Handled)
-            return;
-
-        args.Handled = true;
-        var user = args.User;
-        var coords = _transform.GetMapCoordinates(user);
-
-        // empty the hand the kit is in first so the first item can land there
-        _hands.TryDrop(user, ent.Owner, checkActionBlocker: false);
-
-        foreach (var item in ent.Comp.Items)
-        {
-            if (!_proto.HasIndex<EntityPrototype>(item))
-                continue;
-
-            var spawned = Spawn(item, coords);
-            if (!_hands.TryPickupAnyHand(user, spawned))
-                _transform.DropNextTo(spawned, user);
-        }
-
-        _popup.PopupEntity(Loc.GetString("loadout-kit-unpacked"), user, user);
-        ent.Comp.Items.Clear();
-        QueueDel(ent.Owner);
-    }
+    #region Saved picks
 
     private async Task<List<LoadoutKitPick>> LoadPicks(ICommonSession session, string characterName, string job, LoadoutKitPrototype kit)
     {
@@ -471,4 +504,6 @@ public sealed class LoadoutKitSystem : EntitySystem
             yield return new LoadoutKitPick(part[..split], part[(split + 1)..]);
         }
     }
+
+    #endregion
 }

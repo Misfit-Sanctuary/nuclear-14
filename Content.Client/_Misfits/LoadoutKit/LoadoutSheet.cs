@@ -3,10 +3,10 @@
 // suit storage when it fits. The slots sit around them using the same slot pictures as the real
 // inventory, head and face down the left, body down the right, primary and secondary under their feet
 // like hands, and the misc pockets under that.
-// Every slot can take one thing from either of two places. Faction gear is the free kit for the role
-// (NCRA and so on), higher tier gear shows greyed with the tier it needs. Loadout gear is the normal
+// Every slot can take one thing from either of two places. Faction gear is the role's own gear list
+// (NCRA and so on), gear above their rank shows red. Loadout gear is the normal
 // loadout list, it costs points from the character's budget and checks the same requirements it always
-// has. Click a slot to see both lists for it, right click a slot to empty it. Picking a loadout item
+// has. Click a slot to see both lists for it, right click a slot to go back to the default. Picking a loadout item
 // shows its name, description, tint and heirloom options above the list when the item allows them.
 // The sheet only holds the picks, whoever opens it decides how they get saved.
 
@@ -39,7 +39,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._Misfits.LoadoutKit;
 
-// one filled spot, either a free kit item or a loadout pick, Entity is what gets drawn
+// one filled spot, either a faction gear item or a loadout pick, Entity is what gets drawn
 public sealed record SheetPick(string Entity, string? KitItem, LoadoutPreference? Loadout);
 
 public sealed class LoadoutSheet : BoxContainer
@@ -491,8 +491,8 @@ public sealed class LoadoutSheet : BoxContainer
         var filter = _search.Text.Trim();
 
         var top = new GridContainer { Columns = 4, HSeparationOverride = 4, VSeparationOverride = 4 };
-        // factions that swap gear get two choices, keep what the role normally wears or wear nothing there
-        if (_kit is { SwapStartingGear: true } && _layout.TryGetSlot(_selectedSlot, out var worn) && worn.EquipSlot != null)
+        // faction roles get two choices on worn spots, keep what the role normally wears or wear nothing there
+        if (_kit != null && _layout.TryGetSlot(_selectedSlot, out var worn) && worn.EquipSlot != null)
         {
             top.AddChild(BuildTile(null, Loc.GetString("loadout-kit-default"), null, true, current == null,
                 Loc.GetString("loadout-sheet-default-tooltip"), () => SetSpot(null)));
@@ -513,7 +513,7 @@ public sealed class LoadoutSheet : BoxContainer
         }
         _lists.AddChild(top);
 
-        // faction gear, free
+        // faction gear, what the role spawns with
         if (_kit != null)
         {
             var grid = NewGrid();
