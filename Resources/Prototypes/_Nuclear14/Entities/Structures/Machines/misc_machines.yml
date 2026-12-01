@@ -178,6 +178,7 @@
   - type: Construction
     graph: N14WaterTreatment
     node: broken
+    deconstructionTarget: null # #Cythisiax Fixed - the graph has no start node so the deconstruct verb crashed the right click menu
 
 - type: entity
   parent: N14MachineWaterTreatmentBroken
@@ -194,6 +195,7 @@
   - type: Construction
     graph: N14WaterTreatment
     node: working
+    deconstructionTarget: null # #Cythisiax Fixed - same as the broken one, no start node to deconstruct to
   - type: Destructible
     thresholds:
     - trigger:
