@@ -7,7 +7,11 @@ using Robust.Shared.Serialization;
 namespace Content.Shared._Misfits.LoadoutKit;
 
 [Serializable, NetSerializable]
-public sealed record LoadoutKitPick(string Slot, string Item);
+public sealed record LoadoutKitPick(string Slot, string Item)
+{
+    // picked "Nothing" on a faction that swaps gear, the role spawns with that spot left empty
+    public const string Empty = "Empty";
+}
 
 [Serializable, NetSerializable]
 public sealed class RequestLoadoutKitEvent(string characterName, string job) : EntityEventArgs

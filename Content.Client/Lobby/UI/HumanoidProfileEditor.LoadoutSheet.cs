@@ -92,8 +92,8 @@ namespace Content.Client.Lobby.UI
         // a different character or a reset throws away faction gear edits that weren't saved
         private void ResetLoadoutSheet()
         {
+            // the picked role stays when it's still on the list, so saving doesn't flip to another role
             _pendingKits.Clear();
-            _sheetRole = null;
             if (LoadoutsTab.Visible)
                 RefreshLoadoutSheet();
         }

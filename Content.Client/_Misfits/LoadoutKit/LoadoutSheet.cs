@@ -491,7 +491,26 @@ public sealed class LoadoutSheet : BoxContainer
         var filter = _search.Text.Trim();
 
         var top = new GridContainer { Columns = 4, HSeparationOverride = 4, VSeparationOverride = 4 };
-        top.AddChild(BuildTile(null, Loc.GetString("loadout-kit-none"), null, true, current == null, null, () => SetSpot(null)));
+        // factions that swap gear get two choices, keep what the role normally wears or wear nothing there
+        if (_kit is { SwapStartingGear: true } && _layout.TryGetSlot(_selectedSlot, out var worn) && worn.EquipSlot != null)
+        {
+            top.AddChild(BuildTile(null, Loc.GetString("loadout-kit-default"), null, true, current == null,
+                Loc.GetString("loadout-sheet-default-tooltip"), () => SetSpot(null)));
+            var nothingPicked = current?.KitItem == LoadoutKitPick.Empty;
+            var nothing = BuildTile(null, Loc.GetString("loadout-kit-none"), null, true, nothingPicked,
+                Loc.GetString("loadout-sheet-nothing-tooltip"),
+                () => SetSpot(new SheetPick(LoadoutKitPick.Empty, LoadoutKitPick.Empty, null)));
+
+            // picked Nothing shows red like the empty slot, not the usual green
+            if (nothingPicked && nothing is ContainerButton nothingButton)
+                nothingButton.StyleBoxOverride = new StyleBoxFlat { BackgroundColor = Color.FromHex("#7a2424") };
+
+            top.AddChild(nothing);
+        }
+        else
+        {
+            top.AddChild(BuildTile(null, Loc.GetString("loadout-kit-none"), null, true, current == null, null, () => SetSpot(null)));
+        }
         _lists.AddChild(top);
 
         // faction gear, free
@@ -507,7 +526,7 @@ public sealed class LoadoutSheet : BoxContainer
                 // gear above this role's rank shows red and says so on the tile
                 var rankLock = allowed ? null : Loc.GetString("loadout-kit-tier-locked");
                 var item = id.Id;
-                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item, rankLock ?? name,
+                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item, name,
                     () => SetSpot(new SheetPick(item, item, null)), rankLock));
             }
 
@@ -594,9 +613,10 @@ public sealed class LoadoutSheet : BoxContainer
                 icon,
                 new Label
                 {
-                    Text = name,
+                    Text = ShortName(name),
                     ClipText = true,
-                    HorizontalAlignment = HAlignment.Center,
+                    HorizontalExpand = true,
+                    Align = Label.AlignMode.Center,
                     StyleClasses = { "LabelSubText" },
                 },
             },
@@ -618,7 +638,8 @@ public sealed class LoadoutSheet : BoxContainer
             {
                 Text = rankLock,
                 ClipText = true,
-                HorizontalAlignment = HAlignment.Center,
+                HorizontalExpand = true,
+                Align = Label.AlignMode.Center,
                 FontColorOverride = RankLockColor,
                 StyleClasses = { "LabelSubText" },
             });
@@ -825,6 +846,11 @@ public sealed class LoadoutSheet : BoxContainer
             {
                 button.SetEntity(null);
             }
+
+            // a spot picked to be left empty goes red so it doesn't look like the role's normal gear
+            var empty = _picks[slot][index]?.KitItem == LoadoutKitPick.Empty;
+            button.Modulate = empty ? RankLockTint : Color.White;
+            button.ToolTip = empty ? Loc.GetString("loadout-sheet-nothing-tooltip") : null;
         }
     }
 
@@ -841,12 +867,18 @@ public sealed class LoadoutSheet : BoxContainer
 
         foreach (var slot in _layout.Slots)
         {
-            if (slot.EquipSlot is not { } equipSlot || _picks[slot.Id][0] is not { } pick
-                || !_prototypes.HasIndex<EntityPrototype>(pick.Entity))
+            if (slot.EquipSlot is not { } equipSlot || _picks[slot.Id][0] is not { } pick)
+                continue;
+
+            var empty = pick.KitItem == LoadoutKitPick.Empty;
+            if (!empty && !_prototypes.HasIndex<EntityPrototype>(pick.Entity))
                 continue;
 
             if (inventory.TryUnequip(_dummy, equipSlot, out var old, silent: true, force: true, reparent: false))
                 _entities.DeleteEntity(old.Value);
+
+            if (empty)
+                continue;
 
             var spawned = _entities.SpawnEntity(pick.Entity, MapCoordinates.Nullspace);
             if (!inventory.TryEquip(_dummy, spawned, equipSlot, silent: true, force: true))
@@ -954,6 +986,13 @@ public sealed class LoadoutSheet : BoxContainer
     }
 
     #endregion
+
+    // long names get cut with dots so the start always shows, the full name is in the tooltip
+    private static string ShortName(string name)
+    {
+        const int max = 18;
+        return name.Length <= max ? name : name[..(max - 1)].TrimEnd() + "…";
+    }
 
     private string ItemName(string id)
     {

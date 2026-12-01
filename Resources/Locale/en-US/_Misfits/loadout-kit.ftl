@@ -42,3 +42,6 @@ loadout-sheet-heirloom = Heirloom
 loadout-sheet-overflow = Also picked, no room on the sheet. {$items}
 loadout-sheet-role = Loadout for
 loadout-sheet-no-roles = Turn on a role in the Jobs tab to set up its loadout
+loadout-kit-default = Default
+loadout-sheet-default-tooltip = Spawn with what this role normally wears here
+loadout-sheet-nothing-tooltip = Spawn with nothing here

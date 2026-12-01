@@ -11,6 +11,8 @@
 //  - Factions without pins (Rangers, Legion, BoS) write the rank right in the job, and it's stamped
 //    on their ID tag at spawn. Whoever has that ID tag gets its prefix.
 // A worn pin wins over the ID tag. The ID's job title stays as it is either way.
+// The pin goes on the neck. When their loadout already put something on the neck it gets pinned to their
+// armor or uniform instead, and only ends up in their hand when none of those take it.
 // In chat and radio the prefix goes in front of their name, like 1SG John Doe, but only when
 // they're talking as themselves. Masked, disguised or no-ID speakers keep whatever name they show as.
 
@@ -23,7 +25,9 @@ using Content.Server.GameTicking;
 using Content.Server.IdentityManagement;
 using Content.Server.Inventory;
 using Content.Server.Players.PlayTimeTracking;
+using Content.Server._Misfits.Clothing.Pins;
 using Content.Shared._Misfits.Clothing.Pins;
+using Content.Shared.Clothing.Components;
 using Content.Shared._Misfits.FactionRank;
 using Content.Shared.Chat;
 using Content.Shared.Examine;
@@ -50,6 +54,7 @@ public sealed class FactionRankSystem : EntitySystem
     [Dependency] private readonly IComponentFactory _factory = default!;
     [Dependency] private readonly IServerDbManager _db = default!;
     [Dependency] private readonly IChatManager _chat = default!;
+    [Dependency] private readonly ClothingPinSystem _pins = default!; // #Cythisiax Added
 
     private const string InsigniaSlot = "neck";
 
@@ -440,15 +445,32 @@ public sealed class FactionRankSystem : EntitySystem
         if (WornPins(mob).Any(p => MetaData(p).EntityPrototype?.ID == insignia))
             return;
 
-        var newPin = Spawn(insignia, Transform(mob).Coordinates);
+        WearPin(mob, Spawn(insignia, Transform(mob).Coordinates));
+    }
 
+    // Neck first, then pinned to their armor or uniform, then their hand
+    public void WearPin(EntityUid mob, EntityUid pin)
+    {
         if (!_inventory.TryGetSlotEntity(mob, InsigniaSlot, out _) &&
-            _inventory.TryEquip(mob, newPin, InsigniaSlot, silent: true, force: true))
+            _inventory.TryEquip(mob, pin, InsigniaSlot, silent: true, force: true))
         {
             return;
         }
 
-        _hands.TryPickupAnyHand(mob, newPin, checkActionBlocker: false);
+        if (TryComp<ClothingPinComponent>(pin, out var pinComp))
+        {
+            foreach (var slot in new[] { "outerClothing", "jumpsuit" })
+            {
+                if (_inventory.TryGetSlotEntity(mob, slot, out var clothing)
+                    && TryComp<ClothingComponent>(clothing, out var clothingComp)
+                    && _pins.TryAttachPin(pin, pinComp, (clothing.Value, clothingComp), mob))
+                {
+                    return;
+                }
+            }
+        }
+
+        _hands.TryPickupAnyHand(mob, pin, checkActionBlocker: false);
     }
 
     private IEnumerable<EntityUid> WornPins(EntityUid wearer)

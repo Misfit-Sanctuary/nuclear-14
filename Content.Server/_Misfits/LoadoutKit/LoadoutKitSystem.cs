@@ -132,7 +132,7 @@ public sealed class LoadoutKitSystem : EntitySystem
                 return;
         }
 
-        var items = picks.Select(p => new EntProtoId(p.Item)).ToList();
+        var items = picks.Where(p => p.Item != LoadoutKitPick.Empty).Select(p => new EntProtoId(p.Item)).ToList();
 
         if (kit.SwapStartingGear)
         {
@@ -169,9 +169,13 @@ public sealed class LoadoutKitSystem : EntitySystem
     }
 
     // Puts the picked item on in place of whatever's in that spot. Gives up and leaves the old one on when
-    // the new one can't be worn, it goes in the pocket kit instead then.
+    // the new one can't be worn, it goes in the pocket kit instead then. An empty pick just takes the old
+    // one off, anything in it or hanging off it goes in the bag or their hands.
     private bool SwapWorn(EntityUid mob, string equipSlot, string item)
     {
+        if (item == LoadoutKitPick.Empty)
+            return StripWorn(mob, equipSlot);
+
         if (!_proto.HasIndex<EntityPrototype>(item) || !_inventory.TryGetSlots(mob, out var slots))
             return false;
 
@@ -213,6 +217,30 @@ public sealed class LoadoutKitSystem : EntitySystem
             Del(old.Value);
         }
 
+        return true;
+    }
+
+    private bool StripWorn(EntityUid mob, string equipSlot)
+    {
+        if (!_inventory.TryGetSlots(mob, out var slots))
+            return false;
+
+        if (!_inventory.TryGetSlotEntity(mob, equipSlot, out _))
+            return true;
+
+        var hanging = new List<(string Slot, EntityUid Item)>();
+        foreach (var def in slots)
+        {
+            if (def.DependsOn == equipSlot && _inventory.TryGetSlotEntity(mob, def.Name, out var dependent))
+                hanging.Add((def.Name, dependent.Value));
+        }
+
+        if (!_inventory.TryUnequip(mob, equipSlot, out var old, silent: true, force: true))
+            return false;
+
+        PutBack(mob, hanging);
+        MoveContents(mob, old.Value, null);
+        Del(old.Value);
         return true;
     }
 
@@ -336,7 +364,7 @@ public sealed class LoadoutKitSystem : EntitySystem
     }
 
     // whatever was inside the old piece goes into the new one, or the bag, or their hands
-    private void MoveContents(EntityUid mob, EntityUid from, EntityUid to)
+    private void MoveContents(EntityUid mob, EntityUid from, EntityUid? to)
     {
         if (!TryComp<ContainerManagerComponent>(from, out var manager))
             return;
@@ -352,7 +380,7 @@ public sealed class LoadoutKitSystem : EntitySystem
                 if (!_container.Remove(inside, container, force: true))
                     continue;
 
-                if (!_storage.Insert(to, inside, out _, playSound: false))
+                if (to == null || !_storage.Insert(to.Value, inside, out _, playSound: false))
                     Stash(mob, inside);
             }
         }
@@ -417,7 +445,7 @@ public sealed class LoadoutKitSystem : EntitySystem
         {
             if (!kit.TryGetSlot(pick.Slot, out var slot)
                 || counts.GetValueOrDefault(pick.Slot) >= slot.Count
-                || !kit.ItemsFor(job, pick.Slot).Contains(pick.Item))
+                || !kit.Allows(job, pick.Slot, pick.Item))
                 continue;
 
             counts[pick.Slot] = counts.GetValueOrDefault(pick.Slot) + 1;

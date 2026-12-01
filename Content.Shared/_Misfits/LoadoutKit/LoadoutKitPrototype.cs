@@ -115,11 +115,20 @@ public sealed partial class LoadoutKitPrototype : IPrototype
             if (counts[pick.Slot] > slot.Count)
                 return false;
 
-            if (!ItemsFor(job, pick.Slot).Contains(pick.Item))
+            if (!Allows(job, pick.Slot, pick.Item))
                 return false;
         }
 
         return true;
+    }
+
+    // whether this pick can go in this slot, an empty pick is fine on any worn spot when gear gets swapped
+    public bool Allows(string job, string slot, string item)
+    {
+        if (item == LoadoutKitPick.Empty)
+            return SwapStartingGear && TryGetSlot(slot, out var worn) && worn.EquipSlot != null;
+
+        return ItemsFor(job, slot).Contains(item);
     }
 
     public static LoadoutKitPrototype? ForJob(IPrototypeManager prototypes, string job)
