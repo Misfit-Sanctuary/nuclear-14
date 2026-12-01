@@ -1,0 +1,175 @@
+# #Cythisiax Added - Brotherhood loadout kit. Each caste only sees its own gear, built from what its ranks
+# already spawn with and the weapon sets in their rank kits. Higher ranks in a caste can pick everything
+# the ranks under them get, so a Head Paladin can take any Paladin gear but a Paladin only gets their own.
+# Lancer gear is for Lancers and the Knights above them. The Elder can pick from every caste.
+- type: loadoutKit
+  id: BrotherhoodOfSteel
+  swapStartingGear: true
+  jobTiers:
+    BoSInitiate: 1
+    BoSMidSquire: 2
+    BoSKnight: 1
+    BoSLancerKnight: 1
+    BoSMidKnight: 2
+    BoSHeadKnight: 3
+    BoSPaladin: 1
+    BoSMidPaladin: 2
+    BoSMidPaladinCommander: 3
+    BoSHonorGuard: 3
+    BoSScribe: 1
+    BoSMidScribe: 2
+    BoSWestScribe: 3
+    BoSArchivist: 3
+    BoSOffDuty: 1
+    BoSWestElderCommander: 3
+  slots:
+  - { id: Primary, name: loadout-kit-slot-primary, column: Weapons, icon: hand_r }
+  - { id: Secondary, name: loadout-kit-slot-secondary, column: Weapons, icon: hand_l }
+  - { id: Helmet, name: loadout-kit-slot-helmet, equipSlot: head, column: Left, icon: head }
+  - { id: Eyes, name: loadout-kit-slot-eyes, equipSlot: eyes, column: Left, icon: glasses }
+  - { id: Mask, name: loadout-kit-slot-mask, equipSlot: mask, column: Left, icon: mask }
+  - { id: Neck, name: loadout-kit-slot-neck, equipSlot: neck, column: Left, icon: neck }
+  - { id: Radio, name: loadout-kit-slot-radio, equipSlot: ears, column: Left, icon: ears }
+  - { id: Backpack, name: loadout-kit-slot-backpack, equipSlot: back, column: Left, icon: back }
+  - { id: Uniform, name: loadout-kit-slot-uniform, equipSlot: jumpsuit, column: Right, icon: uniform }
+  - { id: Armor, name: loadout-kit-slot-armor, equipSlot: outerClothing, column: Right, icon: suit }
+  - { id: Gloves, name: loadout-kit-slot-gloves, equipSlot: gloves, column: Right, icon: gloves }
+  - { id: Belt, name: loadout-kit-slot-belt, equipSlot: belt, column: Right, icon: belt }
+  - { id: Boots, name: loadout-kit-slot-boots, equipSlot: shoes, column: Right, icon: shoes }
+  - { id: Misc, name: loadout-kit-slot-misc, count: 5, column: Misc, icon: pocket }
+  sections:
+  - name: Aspirants
+    jobs: [BoSInitiate, BoSMidSquire, BoSWestElderCommander]
+    entries:
+    - { id: N14WeaponSMG10mm, slot: Primary, tier: 2 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14CombatKnife, slot: Secondary, tier: 2 }
+    - { id: N14ClothingBrotherhoodSidecap, slot: Helmet, tier: 1 }
+    - { id: N14ClothingEyesGlassesWelding, slot: Eyes, tier: 2 }
+    - { id: N14ClothingHeadsetBrotherhoodOfSteel, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: MisfitsClothingBackpackSquire, slot: Backpack, tier: 2 }
+    - { id: M14ClothingUniformBrotherhoodInitiate, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodSquire, slot: Uniform, tier: 2 }
+    - { id: MisfitsBoSInitiateArmor, slot: Armor, tier: 1 }
+    - { id: MisfitsBoSSquireArmor, slot: Armor, tier: 2 }
+    - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
+    - { id: MisfitsClothingBeltSquireWebbingBlack, slot: Belt, tier: 2 }
+    - { id: N14ClothingBootsLeatherFilled, slot: Boots, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 2 }
+  - name: Knights
+    jobs: [BoSKnight, BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander]
+    entries:
+    - { id: N14WeaponLaserRifleCrude, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifle556CarbineOld, slot: Primary, tier: 1 }
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 2 }
+    - { id: N14WeaponRifle556Carbine, slot: Primary, tier: 2 }
+    - { id: N14WeaponShotgunNeosteadBoS, slot: Primary, tier: 3 }
+    - { id: N14WeaponPistol12mm, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14WeaponRevolver44Magnum, slot: Secondary, tier: 2 }
+    - { id: N14WeaponPistolT60, slot: Secondary, tier: 3 }
+    - { id: N14ClothingHeadHatCapkhighBoS, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatBrotherhoodHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingHeadHatBrotherhoodBeret, slot: Helmet, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    - { id: N14ClothingHeadHatBrotherhoodLancerHelmet, slot: Helmet, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    - { id: N14ClothingHeadHatBrotherhoodHelmetSeniorKnight, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadHatBrotherhoodMidwestHelmetRecon, slot: Helmet, tier: 2 }
+    - { id: N14ClothingHeadKnightBeret, slot: Helmet, tier: 3 }
+    - { id: N14ClothingHeadHatBrotherhoodHelmetHeadKnight, slot: Helmet, tier: 3 }
+    - { id: N14ClothingEyesGlassesPilot, slot: Eyes, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    - { id: N14ClothingHeadsetBrotherhoodOfSteel, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodKnight, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodKnightLancer, slot: Uniform, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    - { id: M14ClothingUniformBrotherhoodSeniorKnight, slot: Uniform, tier: 2 }
+    - { id: MisfitsBoSKnightArmor, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterBrotherhoodLancer, slot: Armor, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+    - { id: MisfitsBoSSeniorKnightArmor, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterMidwestReconArmor, slot: Armor, tier: 2 }
+    - { id: MisfitsBoSHeadKnightArmor, slot: Armor, tier: 3 }
+    - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
+    - { id: ClothingBeltBoSWebbing, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
+    - { id: N14Binoculars, slot: Misc, tier: 1 }
+    - { id: Welder, slot: Misc, tier: 1, jobs: [BoSLancerKnight, BoSMidKnight, BoSHeadKnight, BoSWestElderCommander] }
+  - name: Paladins
+    jobs: [BoSPaladin, BoSMidPaladin, BoSMidPaladinCommander, BoSHonorGuard, BoSWestElderCommander]
+    entries:
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 1 }
+    - { id: N14WeaponRifle556HeavyAssault, slot: Primary, tier: 1 }
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 1 }
+    - { id: N14WeaponPistolT60, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14WeaponPistol12mm, slot: Secondary, tier: 1 }
+    - { id: MisfitsPlasmaCutter, slot: Secondary, tier: 3 }
+    - { id: N14ClothingPaladinBeret, slot: Helmet, tier: 3 }
+    - { id: N14ClothingMaskBrotherhoodHeadCover, slot: Mask, tier: 1 }
+    - { id: N14ClothingHeadsetBrotherhoodOfSteel, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodPaladin, slot: Uniform, tier: 1 }
+    - { id: MisfitsT45ClothingOuterPowerArmorBoS, slot: Armor, tier: 1 }
+    - { id: N14ClothingOuterPowerArmorT60BOS, slot: Armor, tier: 2 }
+    - { id: N14ClothingOuterPowerArmorWashT51Elite, slot: Armor, tier: 3 }
+    - { id: MisfitsClothingOuterPowerArmorBoS509HonorGuard, slot: Armor, tier: 3 }
+    - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
+    - { id: MisfitsClothingBeltPaladinWebbing, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
+  - name: Scribes
+    jobs: [BoSScribe, BoSMidScribe, BoSWestScribe, BoSArchivist, BoSWestElderCommander]
+    entries:
+    - { id: N14WeaponLaserRifleRecharger, slot: Primary, tier: 1 }
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 3 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 1 }
+    - { id: N14WeaponLaserPistolRecharger, slot: Secondary, tier: 3 }
+    - { id: ClothingHeadBrotherhoodScribeScienceHelmet, slot: Helmet, tier: 1 }
+    - { id: N14ClothingScribeBeret, slot: Helmet, tier: 3 }
+    - { id: N14ClothingEyesGlassesWelding, slot: Eyes, tier: 1 }
+    - { id: ClothingMaskSterile, slot: Mask, tier: 1 }
+    - { id: N14ClothingMaskBrotherhoodHeadCover, slot: Mask, tier: 1 }
+    - { id: N14ClothingHeadsetBrotherhoodOfSteelScribe, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackSatchelMilitary, slot: Backpack, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodScribe, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodMedicalScribe, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodFieldScribe, slot: Uniform, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodScienceScribe, slot: Uniform, tier: 1 }
+    - { id: MisfitsClothingOuterBrotherhoodMagnifier, slot: Armor, tier: 1 }
+    - { id: MisfitsClothingOuterBrotherhoodFieldCoat, slot: Armor, tier: 1 }
+    - { id: ClothingHandsGlovesChemist, slot: Gloves, tier: 1 }
+    - { id: N14ClothingHandsGlovesDriver, slot: Gloves, tier: 1 }
+    - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 1 }
+    - { id: N14ClothingBeltMedicalFilled, slot: Belt, tier: 1 }
+    - { id: MisfitsClothingBeltMedicalScribeBelt, slot: Belt, tier: 1 }
+    - { id: MisfitsClothingBeltFieldScribeWebbing, slot: Belt, tier: 1 }
+    - { id: MisfitsClothingBeltScienceScribeBelt, slot: Belt, tier: 1 }
+    - { id: N14ClothingBeltUtilityFilled, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsCombatFilled, slot: Boots, tier: 1 }
+    - { id: N14HandheldHealthAnalyzer, slot: Misc, tier: 1 }
+    - { id: MisfitsMilitaryDetonator, slot: Misc, tier: 1 }
+  - name: Off duty
+    jobs: [BoSOffDuty, BoSWestElderCommander]
+    entries:
+    - { id: N14ClothingHeadHatBrotherhoodFieldCap, slot: Helmet, tier: 1 }
+    - { id: MisfitsClothingHeadsetWastelandScrap, slot: Radio, tier: 1 }
+    - { id: N14ClothingBackpackSatchelMilitary, slot: Backpack, tier: 1 }
+    - { id: M14ClothingUniformBrotherhoodCasual, slot: Uniform, tier: 1 }
+    - { id: ClothingBeltMilitary, slot: Belt, tier: 1 }
+    - { id: N14ClothingBootsLeatherFilled, slot: Boots, tier: 1 }
+  - name: Elder
+    jobs: [BoSWestElderCommander]
+    entries:
+    - { id: N14WeaponLaserRifleAuto, slot: Primary, tier: 3 }
+    - { id: N14WeaponLaserRifle, slot: Primary, tier: 3 }
+    - { id: N14WeaponShotgunAuto, slot: Primary, tier: 3 }
+    - { id: N14WeaponRifle556HeavyAssault, slot: Primary, tier: 3 }
+    - { id: N14WeaponRifleBozarGRA, slot: Primary, tier: 3 }
+    - { id: N14WeaponPistol12mm, slot: Secondary, tier: 3 }
+    - { id: N14WeaponPistolT60, slot: Secondary, tier: 3 }
+    - { id: N14WeaponLaserPistol, slot: Secondary, tier: 3 }
+    - { id: N14ClothingHeadsetBrotherhoodOfSteel, slot: Radio, tier: 3 }
+    - { id: N14ClothingBackpackMilitary, slot: Backpack, tier: 3 }
+    - { id: M14ClothingUniformBrotherhoodParade, slot: Uniform, tier: 3 }
+    - { id: MisfitsClothingOuterBrotherhoodElderBomber, slot: Armor, tier: 3 }
+    - { id: N14ClothingHandsGlovesCombat, slot: Gloves, tier: 3 }
+    - { id: N14ClothingBeltBoSWebbing, slot: Belt, tier: 3 }
+    - { id: N14ClothingBootsCombatMK2Filled, slot: Boots, tier: 3 }

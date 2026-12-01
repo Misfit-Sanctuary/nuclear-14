@@ -63,6 +63,9 @@ public sealed class LoadoutSheet : BoxContainer
 
     public readonly JobPrototype Job;
 
+    private static readonly Color RankLockColor = Color.FromHex("#ff5555");
+    private static readonly Color RankLockTint = new(1f, 0.45f, 0.45f, 0.85f);
+
     public event Action? KitChanged;
     public event Action? LoadoutChanged;
 
@@ -183,16 +186,6 @@ public sealed class LoadoutSheet : BoxContainer
                 },
             },
         };
-
-        if (kit != null)
-        {
-            center.AddChild(new Label
-            {
-                Text = Loc.GetString("loadout-kit-your-tier", ("tier", TierName(kit.LevelFor(job.ID)))),
-                HorizontalAlignment = HAlignment.Center,
-                StyleClasses = { "LabelSubText" },
-            });
-        }
 
         _overflowLabel = new Label { HorizontalExpand = true, ClipText = true, StyleClasses = { "LabelSubText" } };
         var overflowClear = new Button { Text = Loc.GetString("loadout-kit-clear") };
@@ -511,10 +504,11 @@ public sealed class LoadoutSheet : BoxContainer
                 if (filter.Length > 0 && !name.Contains(filter, StringComparison.OrdinalIgnoreCase))
                     continue;
 
-                var tooltip = allowed ? name : Loc.GetString("loadout-kit-tier-locked", ("tier", TierName(tier)));
+                // gear above this role's rank shows red and says so on the tile
+                var rankLock = allowed ? null : Loc.GetString("loadout-kit-tier-locked");
                 var item = id.Id;
-                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item, tooltip,
-                    () => SetSpot(new SheetPick(item, item, null))));
+                grid.AddChild(BuildTile(id, name, null, allowed, current?.KitItem == item, rankLock ?? name,
+                    () => SetSpot(new SheetPick(item, item, null)), rankLock));
             }
 
             AddSection(Loc.GetString("loadout-sheet-faction-gear"), grid);
@@ -580,7 +574,7 @@ public sealed class LoadoutSheet : BoxContainer
         _lists.AddChild(grid);
     }
 
-    private Control BuildTile(EntProtoId? id, string name, int? cost, bool allowed, bool picked, string? tooltip, Action onPick)
+    private Control BuildTile(EntProtoId? id, string name, int? cost, bool allowed, bool picked, string? tooltip, Action onPick, string? rankLock = null)
     {
         var icon = new EntityPrototypeView
         {
@@ -618,6 +612,18 @@ public sealed class LoadoutSheet : BoxContainer
             });
         }
 
+        if (rankLock != null)
+        {
+            box.AddChild(new Label
+            {
+                Text = rankLock,
+                ClipText = true,
+                HorizontalAlignment = HAlignment.Center,
+                FontColorOverride = RankLockColor,
+                StyleClasses = { "LabelSubText" },
+            });
+        }
+
         var tile = new ContainerButton
         {
             ToggleMode = true,
@@ -627,7 +633,7 @@ public sealed class LoadoutSheet : BoxContainer
             MaxWidth = 132,
             ToolTip = tooltip,
             StyleClasses = { ContainerButton.StyleClassButton },
-            Modulate = allowed ? Color.White : new Color(1f, 1f, 1f, 0.4f),
+            Modulate = rankLock != null ? RankLockTint : allowed ? Color.White : new Color(1f, 1f, 1f, 0.4f),
             Children = { box },
         };
 
@@ -954,8 +960,4 @@ public sealed class LoadoutSheet : BoxContainer
         return _prototypes.TryIndex<EntityPrototype>(id, out var proto) ? proto.Name : id;
     }
 
-    private static string TierName(int tier)
-    {
-        return Loc.GetString($"loadout-kit-tier-{Math.Clamp(tier, 1, 3)}");
-    }
 }

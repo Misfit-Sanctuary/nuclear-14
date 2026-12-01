@@ -29,6 +29,11 @@ public sealed partial class LoadoutKitPrototype : IPrototype
     [DataField]
     public bool Default;
 
+    // when on, picked clothing replaces what the role spawns wearing in that spot instead of coming as a
+    // spare in the pocket kit, weapons and misc still come in the kit
+    [DataField]
+    public bool SwapStartingGear;
+
     // the item handed out at spawn that unpacks the kit
     [DataField]
     public EntProtoId KitItem = "MisfitsCustomLoadoutKit";
