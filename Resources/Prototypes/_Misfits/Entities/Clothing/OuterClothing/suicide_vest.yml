@@ -32,6 +32,7 @@
     canCreateVacuum: false
   - type: ExplodeOnTrigger
   - type: GibOnTrigger
+    deleteItems: true # #Cythisiax Fixed - your gear used to survive blowing yourself up
   - type: Appearance
   - type: GenericVisualizer
     visuals:

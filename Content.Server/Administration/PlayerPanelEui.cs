@@ -54,7 +54,8 @@ public sealed class PlayerPanelEui : BaseEui
         try
         {
             _adminLog.Add(LogType.AdminAudit, LogImpact.Medium,
-                $"{Player:actor} viewed player panel for {_targetPlayer.Username} ({_targetPlayer.UserId.UserId:targetPlayerId})");
+                // #Cythisiax Fixed - the label got read as a guid format and threw, so this audit never got logged
+                $"{Player:actor} viewed player panel for {_targetPlayer.Username} ({_targetPlayer.UserId.UserId.ToString():targetPlayerId})");
         }
         catch (Exception e)
         {
