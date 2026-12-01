@@ -36,8 +36,9 @@ public sealed class StressTestMovementSystem : EntitySystem
                 stressTest.Progress -= 1;
             }
 
-            var x = MathF.Sin(stressTest.Progress * MathHelper.TwoPi);
-            var y = MathF.Cos(stressTest.Progress * MathHelper.TwoPi);
+            // #Cythisiax Fixed - engine 297 removed its own full circle constant
+            var x = MathF.Sin(stressTest.Progress * MathF.Tau);
+            var y = MathF.Cos(stressTest.Progress * MathF.Tau);
 
             _transform.SetWorldPosition(transform, stressTest.Origin + new Vector2(x, y) * 5);
         }

@@ -67,6 +67,7 @@ public sealed partial class SpawnExplosionWindow : DefaultWindow
 
     protected override void EnteredTree()
     {
+        base.EnteredTree(); // #Cythisiax Fixed - engine 297 needs this for cleanup
         SetLocation();
         UpdateExplosionTypeOptions();
     }
