@@ -10,6 +10,7 @@ using Content.Shared.Verbs;
 using Content.Shared.Whitelist;
 using Robust.Shared.Containers;
 using Robust.Shared.Network;
+using Robust.Shared.Timing; // #Cythisiax Added - for the engine 297 view fix
 
 namespace Content.Shared.Storage.EntitySystems;
 
@@ -19,6 +20,7 @@ namespace Content.Shared.Storage.EntitySystems;
 public sealed class BinSystem : EntitySystem
 {
     [Dependency] private readonly INetManager _net = default!;
+    [Dependency] private readonly IGameTiming _timing = default!; // #Cythisiax Added - for the engine 297 view fix
     [Dependency] private readonly ISharedAdminLogManager _admin = default!;
     [Dependency] private readonly SharedContainerSystem _container = default!;
     [Dependency] private readonly SharedHandsSystem _hands = default!;
@@ -68,6 +70,10 @@ public sealed class BinSystem : EntitySystem
 
     private void OnEntRemoved(EntityUid uid, BinComponent component, EntRemovedFromContainerMessage args)
     {
+        // #Cythisiax Fixed - same engine 297 view issue as storage, keep the list when it's just leaving view
+        if (_timing.ApplyingState)
+            return;
+
         component.Items.Remove(args.Entity);
     }
 

@@ -821,8 +821,13 @@ public abstract partial class SharedStorageSystem : EntitySystem
         if (args.Container.ID != StorageComponent.ContainerId)
             return;
 
-        entity.Comp.StoredItems.Remove(args.Entity);
-        Dirty(entity, entity.Comp);
+        // #Cythisiax Fixed - engine 297 stopped resending storage state when stuff comes back into view,
+        // so if the client drops the item here because it walked out of view, the bag opens empty later
+        if (!Timing.ApplyingState)
+        {
+            entity.Comp.StoredItems.Remove(args.Entity);
+            Dirty(entity, entity.Comp);
+        }
 
         UpdateAppearance((entity, entity.Comp, null));
         UpdateUI((entity, entity.Comp));
