@@ -802,6 +802,19 @@
       - state: green
       - state: lt
 
+# #Misfits Add - Inteo Officer spawn point.
+- type: entity
+  parent: MisfitsSpawnPointEnclaveCommander
+  id: MisfitsSpawnPointEnclaveIntelOfficer
+  name: Enclave ISO
+  components:
+  - type: SpawnPoint
+    job_id: EnclaveIntelOfficer
+  - type: Sprite
+    layers:
+      - state: green
+      - state: lt
+
 # #Misfits Add - Vertibird Pilot spawn point.
 - type: entity
   parent: MisfitsSpawnPointEnclaveCommander

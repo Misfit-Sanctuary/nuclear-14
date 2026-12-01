@@ -175,7 +175,8 @@
           EnclaveReformer: [ 1, 0 ]      # admin-only leader (The Reformer/General); 0 active latejoin slots
           EnclaveCommander: [ 1, 1 ]
           EnclaveSeniorOfficer: [ 1, 1 ]
-          EnclaveJuniorOfficer: [ 1, 1 ]
+          EnclaveJuniorOfficer: [ 1, 1 ] 
+          EnclaveIntelOfficer: [ 1, 1 ] # #Misfits Add: JCO Ranked Infiltration/Recon Intel Officer.
           EnclaveVertibirdPilot: [ 1, 1 ] # #Misfits Add
           EnclaveNCO: [ 2, 2 ]
           EnclaveEnlisted: [ 4, 4 ]

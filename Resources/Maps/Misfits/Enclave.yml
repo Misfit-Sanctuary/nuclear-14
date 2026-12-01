@@ -35049,6 +35049,18 @@ entities:
     - type: Transform
       parent: 2
       pos: 25.5,35.5
+- proto: MisfitsSpawnPointEnclaveIntelOfficer
+  entities:
+  - uid: 20866
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,40
+  - uid: 20867
+    components:
+    - type: Transform
+      parent: 2
+      pos: 39.5,38
 - proto: MisfitsSpawnPointEnclaveVertibirdPilot
   entities:
   - uid: 18463
