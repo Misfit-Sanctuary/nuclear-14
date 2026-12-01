@@ -21,6 +21,7 @@ namespace Content.Client.Administration.UI.Tabs.AdminbusTab
 
         protected override void EnteredTree()
         {
+            base.EnteredTree(); // #Cythisiax Fixed - engine 297 needs this for cleanup
             var mapManager = IoCManager.Resolve<IEntitySystemManager>().GetEntitySystem<SharedMapSystem>();
 
             foreach (var mapId in mapManager.GetAllMapIds())

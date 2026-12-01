@@ -1,21 +1,41 @@
-﻿# Misfits - Psychiatric / psychic-treatment and pain-management reagent branches
+# Misfits - Psychiatric / psychic-treatment and pain-management reagent branches
 
 # ============================================================================
 # PSYCHIATRIC / HALLUCINATION TREATMENT
 # ============================================================================
 
 - type: reagent
-  id: MisfitsClearhead
-  name: reagent-name-misfits-clearhead
+  id: Clearhead
+  name: reagent-name-clearhead
   group: Medicine
-  desc: reagent-desc-misfits-clearhead
+  desc: reagent-desc-clearhead
   physicalDesc: reagent-physical-desc-clear
   flavor: medicine
   color: "#dbe8e8"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.2
+    - !type:PlantAdjustToxins
+      amount: -1
   metabolisms:
     Medicine:
       metabolismRate: 0.2
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: ClearheadAmbient
+        cooldown: 65
+        messageKeys:
+        - psychic-pain-clearhead-1
+        - psychic-pain-clearhead-2
+        - psychic-pain-clearhead-3
+        - psychic-pain-clearhead-4
+        - psychic-pain-clearhead-5
+        - psychic-pain-clearhead-6
+        - psychic-pain-clearhead-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 1
+        intelligenceBoost: 1
+        statusLifetime: 6.5
       # Entry-level psychiatric stabilizer.
       - !type:GenericStatusEffect
         key: SeeingRainbows
@@ -28,6 +48,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.25
@@ -42,17 +63,38 @@
         refresh: false
 
 - type: reagent
-  id: MisfitsChlorpromazine
-  name: reagent-name-misfits-chlorpromazine
+  id: Chlorpromazine
+  name: reagent-name-chlorpromazine
   group: Medicine
-  desc: reagent-desc-misfits-chlorpromazine
+  desc: reagent-desc-chlorpromazine
   physicalDesc: reagent-physical-desc-crystalline
   flavor: medicine
   color: "#e4e0ca"
+  plantMetabolism:
+    - !type:PlantAdjustPests
+      amount: -1
+    - !type:PlantAffectGrowth
+      amount: -1
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: ChlorpromazineAmbient
+        cooldown: 70
+        messageKeys:
+        - psychic-pain-chlorpromazine-1
+        - psychic-pain-chlorpromazine-2
+        - psychic-pain-chlorpromazine-3
+        - psychic-pain-chlorpromazine-4
+        - psychic-pain-chlorpromazine-5
+        - psychic-pain-chlorpromazine-6
+        - psychic-pain-chlorpromazine-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: -1
+        intelligenceBoost: -1
+        agilityBoost: -2
+        statusLifetime: 11.5
       - !type:GenericStatusEffect
         key: SeeingRainbows
         time: 15
@@ -73,6 +115,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 20
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.4
@@ -85,19 +128,45 @@
         time: 6
         type: Add
         refresh: false
+      - !type:ChemVomit # : additional overdose symptom
+        conditions:
+        - !type:ReagentThreshold
+          min: 20
+        probability: 0.06
 
 - type: reagent
-  id: MisfitsLucidine
-  name: reagent-name-misfits-lucidine
+  id: Lucidine
+  name: reagent-name-lucidine
   group: Medicine
-  desc: reagent-desc-misfits-lucidine
+  desc: reagent-desc-lucidine
   physicalDesc: reagent-physical-desc-gleaming
   flavor: medicine
   color: "#a7d9db"
+  plantMetabolism:
+    - !type:PlantAdjustHealth
+      amount: 0.25
+    - !type:PlantAdjustMutationMod
+      amount: -0.3
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: LucidineAmbient
+        cooldown: 70
+        messageKeys:
+        - psychic-pain-lucidine-1
+        - psychic-pain-lucidine-2
+        - psychic-pain-lucidine-3
+        - psychic-pain-lucidine-4
+        - psychic-pain-lucidine-5
+        - psychic-pain-lucidine-6
+        - psychic-pain-lucidine-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 1
+        intelligenceBoost: 2
+        agilityBoost: -1
+        statusLifetime: 11.5
       - !type:GenericStatusEffect
         key: SeeingRainbows
         time: 20
@@ -115,22 +184,44 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.5
 
 - type: reagent
-  id: MisfitsPsychocline
-  name: reagent-name-misfits-psychocline
+  id: Psychocline
+  name: reagent-name-psychocline
   group: Medicine
-  desc: reagent-desc-misfits-psychocline
+  desc: reagent-desc-psychocline
   physicalDesc: reagent-physical-desc-cloudy
   flavor: medicine
   color: "#b7a9c8"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.45
+    - !type:PlantAdjustHealth
+      amount: -0.4
   metabolisms:
     Medicine:
       metabolismRate: 0.2
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: PsychoclineAmbient
+        cooldown: 70
+        messageKeys:
+        - psychic-pain-psychocline-1
+        - psychic-pain-psychocline-2
+        - psychic-pain-psychocline-3
+        - psychic-pain-psychocline-4
+        - psychic-pain-psychocline-5
+        - psychic-pain-psychocline-6
+        - psychic-pain-psychocline-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 2
+        intelligenceBoost: 1
+        agilityBoost: -2
+        statusLifetime: 6.5
       - !type:GenericStatusEffect
         key: SeeingRainbows
         time: 30
@@ -158,22 +249,48 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.75
+      - !type:ChemVomit # : additional overdose symptom
+        conditions:
+        - !type:ReagentThreshold
+          min: 25
+        probability: 0.07
 
 - type: reagent
-  id: MisfitsNeurostatic
-  name: reagent-name-misfits-neurostatic
+  id: Neurostatic
+  name: reagent-name-neurostatic
   group: Medicine
-  desc: reagent-desc-misfits-neurostatic
+  desc: reagent-desc-neurostatic
   physicalDesc: reagent-physical-desc-gleaming
   flavor: medicine
   color: "#83c5d6"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.8
+    - !type:PlantAdjustHealth
+      amount: -0.5
   metabolisms:
     Medicine:
       metabolismRate: 0.05
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: NeurostaticAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-neurostatic-1
+        - psychic-pain-neurostatic-2
+        - psychic-pain-neurostatic-3
+        - psychic-pain-neurostatic-4
+        - psychic-pain-neurostatic-5
+        - psychic-pain-neurostatic-6
+        - psychic-pain-neurostatic-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 2
+        intelligenceBoost: 2
+        statusLifetime: 21.5
       - !type:GenericStatusEffect
         key: SeeingRainbows
         time: 30
@@ -186,44 +303,102 @@
         conditions:
         - !type:ReagentThreshold
           min: 20
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.35
             Cellular: 0.10
+      - !type:ChemVomit # : additional overdose symptom
+        conditions:
+        - !type:ReagentThreshold
+          min: 20
+        probability: 0.05
 
 # ============================================================================
 # PAIN MANAGEMENT
 # ============================================================================
 
 - type: reagent
-  id: MisfitsWillowbark
-  name: reagent-name-misfits-willowbark
+  id: Willowbark
+  name: reagent-name-willowbark
   group: Medicine
-  desc: reagent-desc-misfits-willowbark
+  desc: reagent-desc-willowbark
   physicalDesc: reagent-physical-desc-powdery
   flavor: bitter
   color: "#8c7045"
+  plantMetabolism:
+    - !type:PlantAdjustPests
+      amount: -2
+    - !type:PlantAdjustHealth
+      amount: 0.25
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: WillowbarkAmbient
+        cooldown: 85
+        messageKeys:
+        - psychic-pain-willowbark-1
+        - psychic-pain-willowbark-2
+        - psychic-pain-willowbark-3
+        - psychic-pain-willowbark-4
+        - psychic-pain-willowbark-5
+        - psychic-pain-willowbark-6
+        - psychic-pain-willowbark-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 1
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 180
       - !type:ChemVomit
         probability: 0.03
+      - !type:HealthChange # : overdose
+        conditions:
+        - !type:ReagentThreshold
+          min: 30
+        - !type:MobStateCondition
+        damage:
+          types:
+            Poison: 0.7
+      - !type:ChemVomit # : additional overdose symptom
+        conditions:
+        - !type:ReagentThreshold
+          min: 30
+        probability: 0.07
 
 - type: reagent
-  id: MisfitsAnodyne
-  name: reagent-name-misfits-anodyne
+  id: Anodyne
+  name: reagent-name-anodyne
   group: Medicine
-  desc: reagent-desc-misfits-anodyne
+  desc: reagent-desc-anodyne
   physicalDesc: reagent-physical-desc-soothing
   flavor: medicine
   color: "#b8a879"
+  plantMetabolism:
+    - !type:PlantAdjustHealth
+      amount: 0.25
+    - !type:PlantAdjustWeeds
+      amount: -1
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: AnodyneAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-anodyne-1
+        - psychic-pain-anodyne-2
+        - psychic-pain-anodyne-3
+        - psychic-pain-anodyne-4
+        - psychic-pain-anodyne-5
+        - psychic-pain-anodyne-6
+        - psychic-pain-anodyne-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 1
+        agilityBoost: -1
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 300
       - !type:GenericStatusEffect
@@ -232,19 +407,48 @@
         time: 1
         type: Add
         refresh: false
+      - !type:HealthChange # : overdose
+        conditions:
+        - !type:ReagentThreshold
+          min: 25
+        - !type:MobStateCondition
+        damage:
+          types:
+            Poison: 0.5
 
 - type: reagent
-  id: MisfitsAnalgesine
-  name: reagent-name-misfits-analgesine
+  id: Analgesine
+  name: reagent-name-analgesine
   group: Medicine
-  desc: reagent-desc-misfits-analgesine
+  desc: reagent-desc-analgesine
   physicalDesc: reagent-physical-desc-clear
   flavor: medicine
   color: "#d7d7cf"
+  plantMetabolism:
+    - !type:PlantAdjustPests
+      amount: -1
+    - !type:PlantAdjustHealth
+      amount: -0.15
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: AnalgesineAmbient
+        cooldown: 75
+        messageKeys:
+        - psychic-pain-analgesine-1
+        - psychic-pain-analgesine-2
+        - psychic-pain-analgesine-3
+        - psychic-pain-analgesine-4
+        - psychic-pain-analgesine-5
+        - psychic-pain-analgesine-6
+        - psychic-pain-analgesine-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 2
+        perceptionBoost: -1
+        agilityBoost: -1
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 600
       - !type:GenericStatusEffect
@@ -257,22 +461,44 @@
         conditions:
         - !type:ReagentThreshold
           min: 30
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.4
 
 - type: reagent
-  id: MisfitsNerveblock
-  name: reagent-name-misfits-nerveblock
+  id: Nerveblock
+  name: reagent-name-nerveblock
   group: Medicine
-  desc: reagent-desc-misfits-nerveblock
+  desc: reagent-desc-nerveblock
   physicalDesc: reagent-physical-desc-viscous
   flavor: medicine
   color: "#b6c7d2"
+  plantMetabolism:
+    - !type:PlantAdjustWeeds
+      amount: -2
+    - !type:PlantAffectGrowth
+      amount: -1
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: NerveblockAmbient
+        cooldown: 75
+        messageKeys:
+        - psychic-pain-nerveblock-1
+        - psychic-pain-nerveblock-2
+        - psychic-pain-nerveblock-3
+        - psychic-pain-nerveblock-4
+        - psychic-pain-nerveblock-5
+        - psychic-pain-nerveblock-6
+        - psychic-pain-nerveblock-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 2
+        perceptionBoost: -1
+        agilityBoost: -2
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 900
       - !type:GenericStatusEffect
@@ -288,23 +514,44 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Asphyxiation: 1
             Poison: 0.4
 
 - type: reagent
-  id: MisfitsTraumadol
-  name: reagent-name-misfits-traumadol
+  id: Traumadol
+  name: reagent-name-traumadol
   group: Medicine
-  desc: reagent-desc-misfits-traumadol
+  desc: reagent-desc-traumadol
   physicalDesc: reagent-physical-desc-cloudy
   flavor: medicine
   color: "#cfb28b"
+  plantMetabolism:
+    - !type:PlantAdjustHealth
+      amount: 0.4
+    - !type:PlantAdjustToxins
+      amount: 0.5
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: TraumadolAmbient
+        cooldown: 75
+        messageKeys:
+        - psychic-pain-traumadol-1
+        - psychic-pain-traumadol-2
+        - psychic-pain-traumadol-3
+        - psychic-pain-traumadol-4
+        - psychic-pain-traumadol-5
+        - psychic-pain-traumadol-6
+        - psychic-pain-traumadol-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 2
+        agilityBoost: -1
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 600
       - !type:HealthChange
@@ -318,22 +565,45 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 1
 
 - type: reagent
-  id: MisfitsAnesthezine
-  name: reagent-name-misfits-anesthezine
+  id: Anesthezine
+  name: reagent-name-anesthezine
   group: Medicine
-  desc: reagent-desc-misfits-anesthezine
+  desc: reagent-desc-anesthezine
   physicalDesc: reagent-physical-desc-thick
   flavor: medicine
   color: "#c7c1dc"
+  plantMetabolism:
+    - !type:PlantAffectGrowth
+      amount: -2
+    - !type:PlantAdjustHealth
+      amount: -0.5
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: AnesthezineAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-anesthezine-1
+        - psychic-pain-anesthezine-2
+        - psychic-pain-anesthezine-3
+        - psychic-pain-anesthezine-4
+        - psychic-pain-anesthezine-5
+        - psychic-pain-anesthezine-6
+        - psychic-pain-anesthezine-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 2
+        perceptionBoost: -2
+        intelligenceBoost: -1
+        agilityBoost: -3
+        statusLifetime: 11.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 1200
       - !type:GenericStatusEffect
@@ -356,23 +626,49 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Asphyxiation: 2
             Poison: 0.5
 
+      - !type:ChemVomit # : additional overdose symptom
+        conditions:
+        - !type:ReagentThreshold
+          min: 25
+        probability: 0.05
 - type: reagent
-  id: MisfitsNeuroblock
-  name: reagent-name-misfits-neuroblock
+  id: Neuroblock
+  name: reagent-name-neuroblock
   group: Medicine
-  desc: reagent-desc-misfits-neuroblock
+  desc: reagent-desc-neuroblock
   physicalDesc: reagent-physical-desc-gleaming
   flavor: medicine
   color: "#a8d0d5"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.4
+    - !type:PlantAdjustHealth
+      amount: -0.3
   metabolisms:
     Medicine:
       metabolismRate: 0.05
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: NeuroblockAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-neuroblock-1
+        - psychic-pain-neuroblock-2
+        - psychic-pain-neuroblock-3
+        - psychic-pain-neuroblock-4
+        - psychic-pain-neuroblock-5
+        - psychic-pain-neuroblock-6
+        - psychic-pain-neuroblock-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 3
+        perceptionBoost: -1
+        statusLifetime: 21.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 1800
       # Minimal sedation, but dangerous if stacked.
@@ -380,6 +676,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 20
+        - !type:MobStateCondition
         damage:
           types:
             Asphyxiation: 0.75
@@ -390,17 +687,37 @@
 # ============================================================================
 
 - type: reagent
-  id: MisfitsNeuroreguline
-  name: reagent-name-misfits-neuroreguline
+  id: Neuroreguline
+  name: reagent-name-neuroreguline
   group: Medicine
-  desc: reagent-desc-misfits-neuroreguline
+  desc: reagent-desc-neuroreguline
   physicalDesc: reagent-physical-desc-gleaming
   flavor: medicine
   color: "#91d9d0"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.65
+    - !type:PlantAdjustHealth
+      amount: 0.35
   metabolisms:
     Medicine:
       metabolismRate: 0.05
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: NeuroregulineAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-neuroreguline-1
+        - psychic-pain-neuroreguline-2
+        - psychic-pain-neuroreguline-3
+        - psychic-pain-neuroreguline-4
+        - psychic-pain-neuroreguline-5
+        - psychic-pain-neuroreguline-6
+        - psychic-pain-neuroreguline-7
+      - !type:SpecialStatBoostEffect
+        enduranceBoost: 3
+        intelligenceBoost: 1
+        statusLifetime: 21.5
       - !type:SuppressChronicPainReagent
         SuppressionTime: 1800
       - !type:GenericStatusEffect
@@ -418,6 +735,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 15
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.5
@@ -428,17 +746,38 @@
 # ============================================================================
 
 - type: reagent
-  id: MisfitsWakeguard
-  name: reagent-name-misfits-wakeguard
+  id: Wakeguard
+  name: reagent-name-wakeguard
   group: Medicine
-  desc: reagent-desc-misfits-wakeguard
+  desc: reagent-desc-wakeguard
   physicalDesc: reagent-physical-desc-clear
   flavor: medicine
   color: "#d9e9cf"
+  plantMetabolism:
+    - !type:PlantAffectGrowth
+      amount: 1
+    - !type:PlantAdjustNutrition
+      amount: -0.3
   metabolisms:
     Medicine:
       metabolismRate: 0.1
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: WakeguardAmbient
+        cooldown: 70
+        messageKeys:
+        - psychic-pain-wakeguard-1
+        - psychic-pain-wakeguard-2
+        - psychic-pain-wakeguard-3
+        - psychic-pain-wakeguard-4
+        - psychic-pain-wakeguard-5
+        - psychic-pain-wakeguard-6
+        - psychic-pain-wakeguard-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 1
+        agilityBoost: 1
+        enduranceBoost: -1
+        statusLifetime: 11.5
       - !type:ResetNarcolepsy
         TimerReset: 900
       - !type:GenericStatusEffect
@@ -451,6 +790,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 25
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.50
@@ -461,17 +801,37 @@
 # ============================================================================
 
 - type: reagent
-  id: MisfitsSomnoreguline
-  name: reagent-name-misfits-somnoreguline
+  id: Somnoreguline
+  name: reagent-name-somnoreguline
   group: Medicine
-  desc: reagent-desc-misfits-somnoreguline
+  desc: reagent-desc-somnoreguline
   physicalDesc: reagent-physical-desc-gleaming
   flavor: medicine
   color: "#b9d8c8"
+  plantMetabolism:
+    - !type:PlantAdjustMutationMod
+      amount: -0.25
+    - !type:PlantAdjustHealth
+      amount: 0.15
   metabolisms:
     Medicine:
       metabolismRate: 0.05
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: SomnoregulineAmbient
+        cooldown: 80
+        messageKeys:
+        - psychic-pain-somnoreguline-1
+        - psychic-pain-somnoreguline-2
+        - psychic-pain-somnoreguline-3
+        - psychic-pain-somnoreguline-4
+        - psychic-pain-somnoreguline-5
+        - psychic-pain-somnoreguline-6
+        - psychic-pain-somnoreguline-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 1
+        intelligenceBoost: 1
+        statusLifetime: 21.5
       - !type:ResetNarcolepsy
         TimerReset: 2700
       - !type:GenericStatusEffect
@@ -486,6 +846,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 20
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.30
@@ -496,17 +857,40 @@
 # ============================================================================
 
 - type: reagent
-  id: MisfitsVigilazine
-  name: reagent-name-misfits-vigilazine
+  id: Vigilazine
+  name: reagent-name-vigilazine
   group: Medicine
-  desc: reagent-desc-misfits-vigilazine
+  desc: reagent-desc-vigilazine
   physicalDesc: reagent-physical-desc-powdery
   flavor: bitter
   color: "#d2fffa"
+  plantMetabolism:
+    - !type:PlantAffectGrowth
+      amount: 1
+    - !type:PlantAdjustNutrition
+      amount: -0.35
+    - !type:PlantAdjustHealth
+      amount: -0.15
   metabolisms:
     Medicine:
       metabolismRate: 0.2
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: VigilazineAmbient
+        cooldown: 70
+        messageKeys:
+        - psychic-pain-vigilazine-1
+        - psychic-pain-vigilazine-2
+        - psychic-pain-vigilazine-3
+        - psychic-pain-vigilazine-4
+        - psychic-pain-vigilazine-5
+        - psychic-pain-vigilazine-6
+        - psychic-pain-vigilazine-7
+      - !type:SpecialStatBoostEffect
+        perceptionBoost: 1
+        agilityBoost: 2
+        enduranceBoost: -1
+        statusLifetime: 6.5
       - !type:ResetNarcolepsy
         TimerReset: 600
       - !type:GenericStatusEffect
@@ -519,6 +903,7 @@
         conditions:
         - !type:ReagentThreshold
           min: 20
+        - !type:MobStateCondition
         damage:
           types:
             Poison: 0.50

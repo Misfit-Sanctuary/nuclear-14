@@ -1,10 +1,10 @@
 #MARK: Healing
 - type: reagent
-  id: HealingMixture #used in regular stimpacks
+  id: Stimpak #used in regular stimpacks
   #Misfits Change /Fix:/ aligned metabolism effects list items under the same sequence.
-  name: reagent-name-healing-mixture
+  name: reagent-name-stimpak
   group: Chems
-  desc: reagent-desc-healing-mixture
+  desc: reagent-desc-stimpak
   physicalDesc: reagent-physical-desc-soothing
   color: "#934435"
   metabolisms:
@@ -12,11 +12,16 @@
       metabolismRate: 1.0
       effects:
         - !type:AmbientDrugFlavorText
-          cooldownId: HealingMixtureAmbient
+          cooldownId: StimpakAmbient
           cooldown: 45
           messageKeys:
-          - drug-ambience-healing-mixture-1
-          - drug-ambience-healing-mixture-2
+          - stimpak-1
+          - stimpak-2
+          - stimpak-3
+          - stimpak-4
+          - stimpak-5
+          - stimpak-6
+          - stimpak-7
         - !type:HealthChange
           damage:
             groups:
@@ -44,8 +49,13 @@
         cooldownId: DirtyStimpakAmbient
         cooldown: 45
         messageKeys:
-        - drug-ambience-dirty-stimpak-1
-        - drug-ambience-dirty-stimpak-2
+        - dirty-stimpak-1
+        - dirty-stimpak-2
+        - dirty-stimpak-3
+        - dirty-stimpak-4
+        - dirty-stimpak-5
+        - dirty-stimpak-6
+        - dirty-stimpak-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
         component: RecoveryDrugActiveComponent
@@ -98,26 +108,24 @@
         cooldownId: HealingPowderAmbient
         cooldown: 150 # Misfits Tweak: raised from 55 — was flooding chat when multiple doses stacked
         messageKeys:
-        - drug-ambience-healing-powder-1
-        - drug-ambience-healing-powder-2
-        - drug-ambience-healing-powder-3
+        - healing-powder-1
+        - healing-powder-2
+        - healing-powder-3
+        - healing-powder-4
+        - healing-powder-5
+        - healing-powder-6
+        - healing-powder-7
       - !type:GenericStatusEffect
         key: HealingPowderHaze
         component: HealingPowderHaze
         type: Add
         time: 14
         refresh: true # Misfits Fix: was false — caused 14s effect to expire then re-add on every metabolism tick, looping the blur forever
-      - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
-        key: RecoveryDrugActive
-        component: RecoveryDrugActiveComponent
-        type: Add
-        time: 3
-        refresh: true
       - !type:HealthChange
-        damage:
+        damage: # Healing Powder is quite cheap to produce, and thus should not be as effective as it was, especially with more alternatives now in the game.
           groups:
-            Burn: -1.5
-            Brute: -2.5
+            Burn: -1
+            Brute: -1.75
       - !type:ModifyBleedAmount
         amount: -0.5
       - !type:ChemVomit
@@ -125,42 +133,45 @@
         - !type:ReagentThreshold
           min: 30
       - !type:SuppressChronicPainReagent
-        SuppressionTime: 300
+        SuppressionTime: 180
 
 # Strong overtime healing
 - type: reagent
   id: TraumaPowder
-  name: reagent-name-healing-powder
+  name: reagent-name-trauma-powder
   group: Medicine
-  desc: reagent-desc-healing-powder
-  physicalDesc: reagent-physical-desc-soothing
-  color: "#00e5ff"
+  desc: reagent-desc-trauma-powder
+  physicalDesc: reagent-physical-desc-exotic-smelling
+  flavor: lostfriendship
+  color: "#990000"
   metabolisms:
     Medicine:
-      metabolismRate: 0.1 # Slow
+      metabolismRate: 0.1
       effects:
       - !type:AmbientDrugFlavorText
         cooldownId: TraumaPowderAmbient
         cooldown: 55
         messageKeys:
-        - drug-ambience-trauma-powder-1
-        - drug-ambience-trauma-powder-2
-      - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
-        key: RecoveryDrugActive
-        component: RecoveryDrugActiveComponent
-        type: Add
-        time: 3
-        refresh: true
+        - trauma-powder-1
+        - trauma-powder-2
+        - trauma-powder-3
+        - trauma-powder-4
+        - trauma-powder-5
+        - trauma-powder-6
+        - trauma-powder-7
       - !type:HealthChange
-        damage:
+        damage: # Trauma powder is a 2x2, and can only have 5u, non grindable, non dissolvable. it can be quite good.
           groups:
-            Burn: -1.5
-            Brute: -2.5
-            Airloss: -2
+            Burn: -9
+            Brute: -9
+            Airloss: -12
           types:
-            Poison: -1
+            Poison: -2
+            Radiation: -1.5
       - !type:ModifyBleedAmount
-        amount: -0.5
+        amount: -2.5
+      - !type:SuppressChronicPainReagent
+        SuppressionTime: 3600
 
 # Poison
 - type: reagent
@@ -178,8 +189,13 @@
         cooldownId: AntidoteWeakAmbient
         cooldown: 50
         messageKeys:
-        - drug-ambience-antidote-mixture-1
-        - drug-ambience-antidote-mixture-2
+        - antidote-mixture-1
+        - antidote-mixture-2
+        - antidote-mixture-3
+        - antidote-mixture-4
+        - antidote-mixture-5
+        - antidote-mixture-6
+        - antidote-mixture-7
       - !type:HealthChange
         damage:
           types:
@@ -202,8 +218,13 @@
         cooldownId: AntidoteAmbient
         cooldown: 40
         messageKeys:
-        - drug-ambience-antidote-1
-        - drug-ambience-antidote-2
+        - antidote-1
+        - antidote-2
+        - antidote-3
+        - antidote-4
+        - antidote-5
+        - antidote-6
+        - antidote-7
       - !type:HealthChange
         damage:
           types:
@@ -212,21 +233,26 @@
 
 
 - type: reagent
-  id: RobustHealingMixture #used in super stimpacks
-  name: reagent-name-robust-healing-mixture
+  id: SuperStimpak #used in super stimpacks
+  name: reagent-name-super-stimpak
   group: Chems
-  desc: reagent-desc-robust-healing-mixture
+  desc: reagent-desc-super-stimpak
   physicalDesc: reagent-physical-desc-gleaming
   color: "#ff113a"
   metabolisms:
     Medicine:
       effects:
       - !type:AmbientDrugFlavorText
-        cooldownId: RobustHealingMixtureAmbient
+        cooldownId: SuperStimpakAmbient
         cooldown: 40
         messageKeys:
-        - drug-ambience-robust-healing-mixture-1
-        - drug-ambience-robust-healing-mixture-2
+        - super-stimpak-1
+        - super-stimpak-2
+        - super-stimpak-3
+        - super-stimpak-4
+        - super-stimpak-5
+        - super-stimpak-6
+        - super-stimpak-7
       - !type:HealthChange
         damage:
           groups:
@@ -276,8 +302,13 @@
         cooldownId: RadAwayAmbient
         cooldown: 50
         messageKeys:
-        - drug-ambience-radaway-1
-        - drug-ambience-radaway-2
+        - radaway-1
+        - radaway-2
+        - radaway-3
+        - radaway-4
+        - radaway-5
+        - radaway-6
+        - radaway-7
       - !type:HealthChange
         damage:
           types:
@@ -300,8 +331,13 @@
         cooldownId: RadAwayDilutedAmbient
         cooldown: 55
         messageKeys:
-        - drug-ambience-radaway-diluted-1
-        - drug-ambience-radaway-diluted-2
+        - radaway-diluted-1
+        - radaway-diluted-2
+        - radaway-diluted-3
+        - radaway-diluted-4
+        - radaway-diluted-5
+        - radaway-diluted-6
+        - radaway-diluted-7
       - !type:HealthChange
         damage:
           types:
@@ -324,8 +360,13 @@
         cooldownId: CleansingPowderAmbient
         cooldown: 25
         messageKeys:
-        - drug-ambience-cleansing-powder-1
-        - drug-ambience-cleansing-powder-2
+        - cleansing-powder-1
+        - cleansing-powder-2
+        - cleansing-powder-3
+        - cleansing-powder-4
+        - cleansing-powder-5
+        - cleansing-powder-6
+        - cleansing-powder-7
       - !type:HealthChange
         damage:
           types:
@@ -355,8 +396,13 @@
         cooldownId: RadXAmbient
         cooldown: 55
         messageKeys:
-        - drug-ambience-radx-1
-        - drug-ambience-radx-2
+        - radx-1
+        - radx-2
+        - radx-3
+        - radx-4
+        - radx-5
+        - radx-6
+        - radx-7
       - !type:HealthChange
         damage:
           types:
@@ -381,8 +427,13 @@
         cooldownId: FixerAmbient
         cooldown: 50
         messageKeys:
-        - drug-ambience-fixer-1
-        - drug-ambience-fixer-2
+        - fixer-1
+        - fixer-2
+        - fixer-3
+        - fixer-4
+        - fixer-5
+        - fixer-6
+        - fixer-7
       - !type:GenericStatusEffect # Remove this block when !type:CureAddiction is functional
         key: Drunk
         time: 6.0
@@ -423,8 +474,13 @@
         cooldownId: SmellingSaltsAmbient
         cooldown: 25
         messageKeys:
-        - drug-ambience-smelling-salts-1
-        - drug-ambience-smelling-salts-2
+        - smelling-salts-1
+        - smelling-salts-2
+        - smelling-salts-3
+        - smelling-salts-4
+        - smelling-salts-5
+        - smelling-salts-6
+        - smelling-salts-7
       - !type:HealthChange # Base Airloss fixing
         damage:
           types:
@@ -479,8 +535,13 @@
         cooldownId: HealingPoulticeAmbient
         cooldown: 150 # Misfits Tweak: raised from 50 — was flooding chat when multiple doses stacked
         messageKeys:
-        - drug-ambience-healing-poultice-1
-        - drug-ambience-healing-poultice-2
+        - healing-poultice-1
+        - healing-poultice-2
+        - healing-poultice-3
+        - healing-poultice-4
+        - healing-poultice-5
+        - healing-poultice-6
+        - healing-poultice-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
         component: RecoveryDrugActiveComponent
@@ -527,8 +588,13 @@
         cooldownId: BitterdrinkAmbient
         cooldown: 50
         messageKeys:
-        - drug-ambience-bitterdrink-1
-        - drug-ambience-bitterdrink-2
+        - bitterdrink-1
+        - bitterdrink-2
+        - bitterdrink-3
+        - bitterdrink-4
+        - bitterdrink-5
+        - bitterdrink-6
+        - bitterdrink-7
       - !type:HealthChange
         damage:
           types:
@@ -548,21 +614,26 @@
         minimumThreshold: 80
 
 - type: reagent
-  id: UltraRobustHealingMixture
-  name: reagent-name-ultra-robust-healing-mixture
+  id: UltraStimpak
+  name: reagent-name-ultra-stimpak
   group: Chems
-  desc: reagent-desc-ultra-robust-healing-mixture
+  desc: reagent-desc-ultra-stimpak
   physicalDesc: reagent-physical-desc-overpowering
   color: "#934435"
   metabolisms:
     Medicine:
       effects:
       - !type:AmbientDrugFlavorText
-        cooldownId: UltraRobustHealingMixtureAmbient
+        cooldownId: UltraStimpakAmbient
         cooldown: 35
         messageKeys:
-        - drug-ambience-ultra-robust-healing-mixture-1
-        - drug-ambience-ultra-robust-healing-mixture-2
+        - ultra-stimpak-1
+        - ultra-stimpak-2
+        - ultra-stimpak-3
+        - ultra-stimpak-4
+        - ultra-stimpak-5
+        - ultra-stimpak-6
+        - ultra-stimpak-7
       - !type:GenericStatusEffect # Misfits Add: mark entity as having an active recovery drug — enables 2s crit stand-up
         key: RecoveryDrugActive
         component: RecoveryDrugActiveComponent
@@ -611,6 +682,17 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: EpoetineMisfitsAmbient
+        cooldown: 55
+        messageKeys:
+        - misfits-chem-epoetine-1
+        - misfits-chem-epoetine-2
+        - misfits-chem-epoetine-3
+        - misfits-chem-epoetine-4
+        - misfits-chem-epoetine-5
+        - misfits-chem-epoetine-6
+        - misfits-chem-epoetine-7
       - !type:HealthChange
         damage:
           types:
@@ -634,6 +716,17 @@
   metabolisms:
     Medicine:
       effects:
+      - !type:AmbientDrugFlavorText
+        cooldownId: BetaEpoetineMisfitsAmbient
+        cooldown: 55
+        messageKeys:
+        - misfits-chem-beta-epoetine-1
+        - misfits-chem-beta-epoetine-2
+        - misfits-chem-beta-epoetine-3
+        - misfits-chem-beta-epoetine-4
+        - misfits-chem-beta-epoetine-5
+        - misfits-chem-beta-epoetine-6
+        - misfits-chem-beta-epoetine-7
       - !type:HealthChange
         damage:
           types:

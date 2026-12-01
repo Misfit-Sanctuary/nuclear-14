@@ -74,7 +74,7 @@
   quantized: true
   minTemp: 370
   reactants:
-    MovespeedMixture:
+    Jet:
       amount: 5
     Sugar:
       amount: 10
@@ -97,4 +97,3 @@
   effects:
     - !type:CreateEntityReactionEffect
       entity: MisfitsFoodChocolateBar
-      

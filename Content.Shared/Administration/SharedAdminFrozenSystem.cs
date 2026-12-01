@@ -26,7 +26,7 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
         SubscribeLocalEvent<AdminFrozenComponent, ThrowAttemptEvent>(OnAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, InteractionAttemptEvent>(OnInteractAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, ComponentStartup>(OnStartup);
-        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(UpdateCanMove);
+        SubscribeLocalEvent<AdminFrozenComponent, ComponentShutdown>(OnShutdown); // #Cythisiax Fixed - engine 297 made shutdown its own event type
         SubscribeLocalEvent<AdminFrozenComponent, UpdateCanMoveEvent>(OnUpdateCanMove);
         SubscribeLocalEvent<AdminFrozenComponent, PullAttemptEvent>(OnPullAttempt);
         SubscribeLocalEvent<AdminFrozenComponent, AttackAttemptEvent>(OnAttempt);
@@ -77,6 +77,12 @@ public abstract class SharedAdminFrozenSystem : EntitySystem
     }
 
     private void UpdateCanMove(EntityUid uid, AdminFrozenComponent component, EntityEventArgs args)
+    {
+        _blocker.UpdateCanMove(uid);
+    }
+
+    // #Cythisiax Added - lets them move again once unfrozen on the new engine
+    private void OnShutdown(EntityUid uid, AdminFrozenComponent component, ComponentShutdown args)
     {
         _blocker.UpdateCanMove(uid);
     }

@@ -80,6 +80,7 @@ public sealed class MenuButton : ContainerButton
 
     protected override void EnteredTree()
     {
+        base.EnteredTree(); // #Cythisiax Fixed - engine 297 needs this for cleanup
         _inputManager.OnKeyBindingAdded += OnKeyBindingChanged;
         _inputManager.OnKeyBindingRemoved += OnKeyBindingChanged;
         _inputManager.OnInputModeChanged += OnKeyBindingChanged;
@@ -87,6 +88,7 @@ public sealed class MenuButton : ContainerButton
 
     protected override void ExitedTree()
     {
+        base.ExitedTree(); // #Cythisiax Fixed - engine 297 needs this for cleanup
         _inputManager.OnKeyBindingAdded -= OnKeyBindingChanged;
         _inputManager.OnKeyBindingRemoved -= OnKeyBindingChanged;
         _inputManager.OnInputModeChanged -= OnKeyBindingChanged;
