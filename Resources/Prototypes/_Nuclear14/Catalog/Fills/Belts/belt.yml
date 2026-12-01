@@ -245,74 +245,77 @@
   suffix: 22lr pistol, randomfill
   id: M14ClothingBeltRaider22lrPistolRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14CartridgePistol22
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 8
+          maxAmount: 6
         - id: N14MagazinePistol22lr
           prob: 0.1
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14MagazinePistol22lrEmpty
           prob: 0.15
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: MagazineBox22
           prob: 0.05
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox22Empty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltRope
   suffix: 9mm rounds, randomfill
   id: M14ClothingBeltRaider9mmPistolRoundsRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14CartridgePistol9
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 10
+          maxAmount: 8
         - id: N14AmmoBox9mm
           prob: 0.05
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox9mmEmpty
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltRope
   suffix: 9mm pistol, randomfill
   id: M14ClothingBeltRaider9mmPistolRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14MagazinePistol9mmEmpty
           prob: 0.4
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14MagazinePistol9mm
           prob: 0.2
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14CartridgePistol9
           prob: 0.2
           orGroup: Ammunition3
@@ -322,12 +325,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox9mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -433,18 +436,19 @@
   suffix: 10mm pistol, randomfill
   id: M14ClothingBeltRaider10mmPistolRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14MagazinePistol10mm
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14MagazinePistol10mmEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14CartridgePistol10
           prob: 0.2
           orGroup: Ammunition3
@@ -454,12 +458,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14AmmoBox10mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -499,18 +503,19 @@
   suffix: 10mm SMG, randomfill
   id: M14ClothingBeltRaider10mmSMGRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14MagazineSMG10mm
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14MagazineSMG10mmEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14CartridgePistol10
           prob: 0.2
           orGroup: Ammunition3
@@ -520,12 +525,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14AmmoBox10mmEmpty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -565,18 +570,19 @@
   suffix: 762 long mag rifle, randomfill
   id: M14ClothingBeltRaider762RifleRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: Magazine762Rifle
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: Magazine762RifleEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14Cartridge762Rifle
           prob: 0.2
           orGroup: Ammunition3
@@ -586,12 +592,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14AmmoBox762Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltMilitary
@@ -631,18 +637,19 @@
   suffix: 545 rifle, randomfill
   id: M14ClothingBeltRaider545RifleRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: Magazine545Rifle
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: Magazine545RifleEmpty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14Cartridge545Rifle
           prob: 0.2
           orGroup: Ammunition3
@@ -652,12 +659,12 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox545Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -730,6 +737,7 @@
   suffix: 20gauge, randomfill
   id: M14ClothingBeltRaider20gShotgunRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14ShellShotgun20
@@ -741,17 +749,17 @@
           prob: 0.1
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox20gauge
           prob: 0.05
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox20gaugeEmpty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -796,44 +804,46 @@
   suffix: 20gauge drum, randomfill
   id: M14ClothingBeltRaider20gDrumShotgunRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14MagazineShotgun20
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14MagazineShotgun20Empty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14ShellShotgun20
           prob: 0.2
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 6
+          maxAmount: 4
         - id: MisfitsShellShotgun20Beanbag
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox20gauge
           prob: 0.05
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox20gaugeEmpty
           prob: 0.1
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltRope
   suffix: 12gauge, randomfill
   id: M14ClothingBeltRaider12gShotgunRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14ShellShotgun12
@@ -850,7 +860,7 @@
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltHolster
@@ -995,18 +1005,19 @@
   suffix: 44 pistol, randomfill
   id: M14ClothingBeltRaider44PistolRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14MagazinePistol44
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14MagazinePistol44Empty
           prob: 0.4
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14Cartridge44Magnum
           prob: 0.2
           orGroup: Ammunition3
@@ -1016,40 +1027,41 @@
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltRope
   suffix: 20gauge, randomfill
   id: M14ClothingBeltRaider556RifleRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14Cartridge556Rifle
           prob: 0.2
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 6
+          maxAmount: 4
         - id: Magazine556Rifle
           prob: 0.2
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: Magazine556RifleEmpty
           prob: 0.4
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: N14AmmoBox556
           prob: 0.05
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: N14AmmoBox556Empty
           prob: 0.1
           orGroup: Ammunition5
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: N14ClothingBeltLeatherPouches
@@ -1089,6 +1101,7 @@
   suffix: 308 rifle, randomfill
   id: M14ClothingBeltRaider308RifleRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors
     - type: StorageFill
       contents:
         - id: N14Cartridge308Rifle
@@ -1100,55 +1113,56 @@
           prob: 0.05
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox308Empty
           prob: 0.1
           orGroup: Ammunition3
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltRope
   suffix: 308 rifle, randomfill
   id: M14ClothingBeltRaider308MarkRifleRope
   components:
+    # #Cythisiax Fixed - trimmed max amounts so the worst roll still fits the 6x2 rope belt, extra items used to get deleted and spam errors, full and empty pairs share a group now so there's room for loose rounds
     - type: StorageFill
       contents:
         - id: N14Cartridge308Rifle
           prob: 0.4
           orGroup: Ammunition1
           amount: 0
-          maxAmount: 8
+          maxAmount: 6
         - id: Magazine308RifleSniper
           prob: 0.025
           orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: Magazine308RifleSniperEmpty
           prob: 0.05
-          orGroup: Ammunition3
+          orGroup: Ammunition2
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: MagazineOver308RifleSniper
           prob: 0.005
           orGroup: Ammunition4
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineOver308RifleSniperEmpty
           prob: 0.05
-          orGroup: Ammunition5
+          orGroup: Ammunition4
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
         - id: MagazineBox308
           prob: 0.05
           orGroup: Ammunition6
           amount: 0
-          maxAmount: 2
+          maxAmount: 1
         - id: MagazineBox308Empty
           prob: 0.1
-          orGroup: Ammunition7
+          orGroup: Ammunition6
           amount: 0
-          maxAmount: 3
+          maxAmount: 1
 
 - type: entity
   parent: ClothingBeltMilitary

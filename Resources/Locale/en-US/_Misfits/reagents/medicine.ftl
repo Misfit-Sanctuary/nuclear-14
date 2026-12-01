@@ -114,9 +114,7 @@ reagent-desc-helix9 = An experimental Med-Tek cellular repair serum. Restores ge
 reagent-name-clearhead = clearhead
 reagent-desc-clearhead = A basic psychiatric stabilizer used to clear drug haze and reduce mild perceptual disturbances.
 
-# Compatibility keys for the later psychiatric definition of MisfitsChlorpromazine.
-reagent-name-chlorpromazine = chlorpromazine
-reagent-desc-chlorpromazine = A sedating antipsychotic intended to control agitation, delirium and hallucinations.
+# #Cythisiax Removed - chlorpromazine keys were here a second time, they already exist further up
 
 reagent-name-lucidine = lucidine
 reagent-desc-lucidine = A refined neural stabilizer designed to suppress persistent hallucinations with less sedation than older antipsychotics.
