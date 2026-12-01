@@ -13513,3 +13513,20 @@ Entries:
   id: 6613
   time: '2026-12-01T16:03:17.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2234
+- author: Cythisiax
+  changes:
+    - type: Fix
+      message: Choke grabs work again and fixed audio .ogg spam
+    - type: Fix
+      message: Heavy swings don't stop half way anymore if mob dies during arc
+    - type: Fix
+      message: Right clicking the water treatment machine works again to view & verb it
+    - type: Fix
+      message: Opening admin notes logs now without more error spam
+    - type: Fix
+      message: >-
+        Ghost both admin and staff broke when summoned entities were between
+        loading
+  id: 6614
+  time: '2026-12-01T22:22:23.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2235
