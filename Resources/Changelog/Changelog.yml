@@ -13455,3 +13455,14 @@ Entries:
   id: 6611
   time: '2026-11-30T10:47:59.0000000+00:00'
   url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2230
+- author: cythisiax
+  changes:
+    - type: Tweak
+      message: >-
+        RTB 297.0.1 checkout introduced a few PVS related issues for storage
+        draws and sprite placement. Either people would be showing up as
+        crawling on the ground & no containers holding equipment until opened >
+        left > came back, or put an object into them.
+  id: 6612
+  time: '2026-12-01T06:49:06.0000000+00:00'
+  url: https://github.com/Misfit-Sanctuary/nuclear-14/pull/2232
