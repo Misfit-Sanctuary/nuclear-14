@@ -580,7 +580,8 @@ undecided-loadout-category-misfits-enclave-command-plasma-description =
     Includes an Enclave officer coat, a military belt,
     a plasma defender, 3 plasma cartridges, a handheld radio,
     2 smoke grenades, 1 stimpak, 1 super stimpak,
-    1 RadAway blood bag, and 1 gauze 
+    1 RadAway blood bag, and 1 gauze pack.
+
 undecided-loadout-category-misfits-enclave-recon-rifle-name = ISO Long Range Kit
 undecided-loadout-category-misfits-enclave-recon-rifle-description =
     Includes the ISO Light Armor, Hooded Enclave Helmet and poncho,
