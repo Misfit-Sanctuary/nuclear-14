@@ -8,6 +8,7 @@ using Robust.Server.Console;
 using Robust.Shared.Console;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
+using Robust.Shared.Map; // #Cythisiax Added - for the nullspace check
 
 namespace Content.Server._Misfits.Administration.Commands;
 
@@ -69,6 +70,16 @@ public sealed class GhostFollowEntityCommand : IConsoleCommand
                 shell.WriteError("You must be a ghost to use this command.");
                 return;
             }
+        }
+
+        // #Cythisiax Fixed - following something in nullspace, or with a ghost stuck there, crashed the command
+        if (!_entManager.TryGetComponent<TransformComponent>(targetUid, out var targetXform) ||
+            targetXform.MapID == MapId.Nullspace ||
+            !_entManager.TryGetComponent<TransformComponent>(followerUid, out var followerXform) ||
+            followerXform.MapID == MapId.Nullspace)
+        {
+            shell.WriteError("That target can't be followed right now.");
+            return;
         }
 
         if (_entManager.TrySystem<FollowerSystem>(out var follower))

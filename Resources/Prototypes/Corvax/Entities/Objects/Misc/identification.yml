@@ -37,6 +37,15 @@
     tags:
     - IdCardLegion
 
+# #Cythisiax Added - acolytes were getting the auxilia sign so their tag said auxilia, they get their own now
+- type: entity
+  parent: N14IDLegionaryBadgePriestessOfMars
+  id: N14IDLegionaryBadgeAcolyte
+  description: "This amulet marks an Acolyte of Mars, sworn to serve the Priestess and learn the will of the War God."
+  components:
+  - type: PresetIdCard
+    job: CaesarLegionAcolyteOfMars
+
 - type: entity
   parent: N14IDPassportBlank
   id: N14IDLegionaryBadgeCitizen

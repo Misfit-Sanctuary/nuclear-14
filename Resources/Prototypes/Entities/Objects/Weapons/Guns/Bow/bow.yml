@@ -22,6 +22,7 @@
     delay: 1
   - type: GunRequiresWield
   - type: Gun
+    clumsyProof: true # #Cythisiax Fixed - low luck made bows blow up in your face like guns, there's no gunpowder in a bow
     minAngle: 0
     maxAngle: 5
     fireRate: 1

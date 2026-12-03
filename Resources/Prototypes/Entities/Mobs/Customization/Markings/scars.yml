@@ -9,7 +9,7 @@
       fallbackColor: "#666666"
   sprites:
   - sprite: /Textures/Mobs/Customization/scars.rsi
-    state: scar_eye_right
+    state: scar_eye_left # #Cythisiax Fixed - left and right eye scar sprites were drawn on the wrong side, swapped
 
 - type: marking
   id: ScarEyeLeft
@@ -22,7 +22,7 @@
       fallbackColor: "#666666"
   sprites:
   - sprite: /Textures/Mobs/Customization/scars.rsi
-    state: scar_eye_left
+    state: scar_eye_right # #Cythisiax Fixed - left and right eye scar sprites were drawn on the wrong side, swapped
 
 - type: marking
   id: ScarTopSurgeryShort

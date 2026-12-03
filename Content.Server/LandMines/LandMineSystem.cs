@@ -275,6 +275,10 @@ public sealed class LandMineSystem : EntitySystem
     /// </summary>
     private void HandlePowerArmorMove(EntityUid uid, PowerArmorWornComponent component, ref MoveEvent args)
     {
+        // #Cythisiax Fixed - power armor moving into nowhere (deleted or getting stored) spammed bad coordinate errors
+        if (!args.NewPosition.IsValid(EntityManager))
+            return;
+
         _nearbyMines.Clear();
         _lookup.GetEntitiesInRange(args.NewPosition, 0.55f, _nearbyMines);
 

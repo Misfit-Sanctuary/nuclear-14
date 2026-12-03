@@ -122,7 +122,8 @@ public sealed class AdminNotesEui : BaseEui
         NotedPlayer = notedPlayer;
         await LoadFromDb();
         _adminLog.Add(LogType.AdminAudit, LogImpact.Medium,
-            $"{Player:actor} viewed admin notes for {NotedPlayerName} ({notedPlayer:targetPlayerId})");
+            // #Cythisiax Fixed - the label got read as a guid format and threw, same bug as the player panel
+            $"{Player:actor} viewed admin notes for {NotedPlayerName} ({notedPlayer.ToString():targetPlayerId})");
     }
 
     private void NoteModified(SharedAdminNote note)
