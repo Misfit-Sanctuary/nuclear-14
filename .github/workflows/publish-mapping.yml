@@ -7,6 +7,12 @@ on:
 
 jobs:
   build:
+    # #Cythisiax Fixed - publishing puts code on the live server, which runs it as root.
+    # Only Cythisiax can run this, only from master, and it waits for approval in the production environment.
+    if: github.ref == 'refs/heads/master' && github.actor == 'Cythisiax' && github.triggering_actor == 'Cythisiax'
+    environment: production
+    permissions:
+      contents: read
     runs-on: ubuntu-latest
 
     steps:

@@ -70,12 +70,7 @@ public sealed class GallowsSystem : SharedGallowsSystem
 
                 _audio.PlayPvs(gallows.IdleSound, uid);
 
-                if (gallows.StruggleEmotes.Count > 0)
-                {
-                    var line = Loc.GetString(_random.Pick(gallows.StruggleEmotes));
-                    _chat.TrySendInGameICMessage(victim, line, InGameICChatType.Emote, ChatTransmitRange.Normal,
-                        hideLog: true, ignoreActionBlocker: true);
-                }
+                // #Cythisiax Removed - the forced gasp and choke emote lines every few seconds while hanging were too much, the sound is enough
             }
         }
     }

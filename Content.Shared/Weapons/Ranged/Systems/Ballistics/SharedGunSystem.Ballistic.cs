@@ -339,7 +339,7 @@ public abstract partial class SharedGunSystem
         {
             foreach (var ammo in giverComp.ClientPredictedAmmoVisual)
             {
-                var uid = Spawn(ammo);
+                var uid = Spawn(ammo, args.Coordinates); // #Cythisiax Fixed - spawn at the shooter, not off map
                 FlagPredicted(uid);
                 args.Ammo.Add((uid, EnsureShootable(uid)));
             }
@@ -379,7 +379,9 @@ public abstract partial class SharedGunSystem
 
         for (int i = 0; i < ammoToSpawn; i++)
         {
-            var uid = Spawn(giverComp.Proto);
+            // #Cythisiax Fixed - this used to spawn off any map, so ammo that fires itself
+            // got shot from nowhere and the bullet never showed up in the world
+            var uid = Spawn(giverComp.Proto, args.Coordinates);
             FlagPredicted(uid);
             giverComp.ClientPredictedAmmoVisual.Add(giverComp.Proto);
 

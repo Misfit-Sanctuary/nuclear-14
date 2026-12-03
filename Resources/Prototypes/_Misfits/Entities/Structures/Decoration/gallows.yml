@@ -32,3 +32,23 @@
       path: /Audio/Effects/silence.ogg
   - type: NoSelfUnbuckle
   - type: Gallows
+  # #Cythisiax Fixed - gallows had no damage at all so the NCR ones couldn't be broken, now it's wood you can smash
+  - type: Damageable
+    damageModifierSet: Wood
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 150
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: WoodDestroy
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialWoodPlank1:
+            min: 2
+            max: 4
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]

@@ -103,7 +103,7 @@
     butcheringType: Knife
     spawned:
     - id: MaterialCloth1
-      amount: 2
+      amount: 1 # #Cythisiax Fixed - cutting clean gauze gave 2 cloth but the 9 int recipe only costs 1, infinite cloth
 
 - type: entity
   id: N14CleanGauze1

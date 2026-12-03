@@ -51,7 +51,9 @@ public sealed partial class MartialArtsKnowledgeComponent : GrabStagesOverrideCo
 public sealed partial class CanPerformComboComponent : Component
 {
     /// <summary>The entity this combatant is currently targeting (resets buffer if target changes).</summary>
-    [DataField, AutoNetworkedField]
+    // #Cythisiax Fixed - no longer networked, nothing on the client needs it and once the target got
+    // deleted every state send logged a can't resolve error, kept local just like LastAttacks
+    [DataField]
     public EntityUid? CurrentTarget;
 
     /// <summary>ID of the combo currently being performed (if any).</summary>
