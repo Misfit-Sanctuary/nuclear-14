@@ -112,6 +112,7 @@ public sealed class FactionWarSystem : EntitySystem
         "NCRTrader",
         "Townsperson",
         "BoSOffDuty",
+        "EnclaveIntelOfficer",
     };
 
     /// <summary>Major factions — each can only be in ONE war at a time.</summary>

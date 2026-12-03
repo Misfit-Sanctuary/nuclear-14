@@ -11,6 +11,7 @@ job-supervisors-enclave = the Enclave chain of command
 job-supervisors-enclave-commander = Enclave high command and your own judgment
 job-supervisors-enclave-senior-officer = the Enclave Commander
 job-supervisors-enclave-junior-officer = the Senior Officers and Commander
+job-supervisors-enclave-intel-officer = the Senior Officers and Commander
 job-supervisors-enclave-vertibird-pilot = the Senior Officers and Commander
 job-supervisors-enclave-nco = the officers and Commander
 job-supervisors-enclave-head-scientist = the Enclave Commander and your research mandate

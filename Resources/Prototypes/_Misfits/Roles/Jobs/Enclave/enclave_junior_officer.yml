@@ -5,7 +5,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 110
-  displayWeight: 127
+  displayWeight: 132
   overrideConsoleVisibility: false
   canBeAntag: false
   name: job-name-enclave-junior-officer
@@ -15,7 +15,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement
       department: Enclave
       min: 43200 # 12 hours

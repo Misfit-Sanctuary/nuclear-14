@@ -6,7 +6,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true
   weight: 106
-  displayWeight: 124
+  displayWeight: 127
   showBorder: true
   overrideConsoleVisibility: false
   canBeAntag: false
@@ -17,7 +17,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # longer than NCO as it's a 1 slot role
       department: Enclave
       min: 43200 # 12 hours

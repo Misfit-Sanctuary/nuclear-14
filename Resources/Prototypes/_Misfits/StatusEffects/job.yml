@@ -57,6 +57,13 @@
 
 - type: jobIcon
   parent: JobIcon
+  id: JobIconEnclaveIntelOfficer
+  icon:
+    sprite: /Textures/_Misfits/Interface/Misc/job_icons/Enclave.rsi
+    state: EnclaveIntelOfficer
+
+- type: jobIcon
+  parent: JobIcon
   id: JobIconEnclaveJuniorScientist
   icon:
     sprite: /Textures/_Misfits/Interface/Misc/job_icons/Enclave.rsi

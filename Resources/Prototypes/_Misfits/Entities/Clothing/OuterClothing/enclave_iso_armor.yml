@@ -1,0 +1,27 @@
+# #Misfits Add - Gear for the new ISO Job slot.
+# ISO Lightweight Combat Armor
+# Less protection in exchange for a 5% speedbuff
+
+- type: entity
+  parent: N14FalloutArmorBase
+  id: N14ClothingOuterEnclaveISOArmorLight
+  name: Enclave Light ISO Armor
+  description: Lightweight and efficient. A light armor worn by Enclave Intelligence Officers that prioritize speed and insulation over protection.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_light_iso_armor.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/OuterClothing/Armor/enclave_light_iso_armor.rsi
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.75
+        Slash: 0.75
+        Piercing: 0.75
+        Heat: 0.6
+    priceMultiplier: 0.5
+  - type: ExplosionResistance
+    damageCoefficient: 0.7
+  - type: ClothingSpeedModifier # Forge-Add
+    walkModifier: 1.05
+    sprintModifier: 1.05

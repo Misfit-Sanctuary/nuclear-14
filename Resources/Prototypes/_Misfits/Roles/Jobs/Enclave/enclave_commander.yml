@@ -5,7 +5,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 120
-  displayWeight: 129
+  displayWeight: 134
   showBorder: true
   overrideConsoleVisibility: false
   canBeAntag: false
@@ -16,7 +16,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - T7 faction timelock (40h Enclave)
       department: Enclave
       min: 144000 # 40 hours

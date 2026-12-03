@@ -6,7 +6,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 106
-  displayWeight: 125
+  displayWeight: 129
   overrideConsoleVisibility: false
   canBeAntag: false
   name: job-name-enclave-scientist
@@ -16,7 +16,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - BoS-equivalent specialist faction timelock
       department: Enclave
       min: 28800 # 8 hours

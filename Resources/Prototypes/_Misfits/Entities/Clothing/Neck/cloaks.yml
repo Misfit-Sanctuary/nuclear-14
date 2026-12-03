@@ -56,3 +56,16 @@
     sprite: _Misfits/Clothing/Neck/bos_tabard_white.rsi
   - type: Clothing
     sprite: _Misfits/Clothing/Neck/bos_tabard_white.rsi
+
+# Enclave Neckwear
+
+- type: entity
+  parent: ClothingNeckBase
+  id: M14ClothingNeckEnclavePonchoDark
+  name: Enclave Combat Poncho [dark]
+  description: A dark poncho to match the Enclave's Hooded Combat Helmet.
+  components:
+  - type: Sprite
+    sprite: _Misfits/Clothing/Neck/enclave_io_poncho.rsi
+  - type: Clothing
+    sprite: _Misfits/Clothing/Neck/enclave_io_poncho.rsi

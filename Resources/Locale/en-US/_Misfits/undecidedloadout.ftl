@@ -582,6 +582,35 @@ undecided-loadout-category-misfits-enclave-command-plasma-description =
     2 smoke grenades, 1 stimpak, 1 super stimpak,
     1 RadAway blood bag, and 1 gauze pack.
 
+undecided-loadout-category-misfits-enclave-recon-rifle-name = ISO Long Range Kit
+undecided-loadout-category-misfits-enclave-recon-rifle-description =
+    Includes the ISO Light Armor, Hooded Enclave Helmet and poncho,
+    1 .308 sniper rifle with 3 .308 mags and 2 spare .308 boxes,
+    1 military belt, night vision goggles, 2 smoke grenades,
+    1 stimpak, 1 Pyscho syringe, 1 gauze pack and 1 binoculars.
+
+undecided-loadout-category-misfits-enclave-recon-cqc-name = ISO Close Quarters Kit
+undecided-loadout-category-misfits-enclave-recon-cqc-description =
+    Includes the ISO Light Armor, Hooded Enclave Helmet and poncho,
+    1 combat shotgun with 1 drum and 1 box of 12 gauge shells, 
+    a military belt, night vision goggles, 2 smoke grenades,
+    2 stimpaks, 1 Pyscho syringe, and 1 gauze pack and 1 handheld radio.
+
+undecided-loadout-category-misfits-enclave-recon-laser-name = ISO Laser Precision Kit
+undecided-loadout-category-misfits-enclave-recon-laser-description =
+    Includes the ISO Light Armor, Hooded Enclave Helmet and poncho,
+    a Wattz 3000 laser rifle with 3 MF cells,
+    an AEP-7 Laser Pistol with 2 energy cells,
+    a military belt, night vision goggles, 2 smoke grenades,
+    2 stimpak, 1 super stimpak, and 1 gauze pack and 1 binoculars.
+
+undecided-loadout-category-misfits-enclave-recon-plasma-name = ISO Auxiliary Support Kit
+undecided-loadout-category-misfits-enclave-recon-plasma-description =
+    Includes the Enclave officer coat, 1 military belt,
+    1 plasma defender with 2 cartridges, 1 handheld radio,
+    2 smoke grenades, 1 stimpak, 1 super stimpak,
+    1 filled combat medkit and night vision goggles.
+
 undecided-loadout-category-misfits-enclave-rifleman-name = Trooper Rifleman Kit
 undecided-loadout-category-misfits-enclave-rifleman-description =
     Includes Peacekeeper armor, a military belt,

@@ -5,7 +5,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 115
-  displayWeight: 128
+  displayWeight: 133
   overrideConsoleVisibility: false
   canBeAntag: false
   name: job-name-enclave-senior-officer
@@ -15,7 +15,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - senior officer faction timelock
       department: Enclave
       min: 72000 # 20 hours

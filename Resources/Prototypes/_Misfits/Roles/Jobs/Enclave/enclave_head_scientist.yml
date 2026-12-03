@@ -5,7 +5,7 @@
   setPreference: true
   jobWhitelistBypassesRoleTimers: true # #Misfits Change
   weight: 112
-  displayWeight: 126
+  displayWeight: 130
   showBorder: true
   overrideConsoleVisibility: false
   canBeAntag: false
@@ -16,7 +16,6 @@
     - !type:CharacterSpeciesRequirement
       species:
       - Human
-      - Ghoul
     - !type:CharacterDepartmentTimeRequirement # #Misfits Tweak - leadership faction timelock
       department: Enclave
       min: 144000 # 40 hours

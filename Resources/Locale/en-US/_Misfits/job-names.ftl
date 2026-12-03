@@ -55,6 +55,10 @@ job-description-enclave-scientist = Conduct field research, maintain advanced eq
 job-name-enclave-junior-scientist = Enclave Junior Scientist
 job-description-enclave-junior-scientist = Assist senior scientists, learn Enclave protocols, and contribute to ongoing research. (WARNING YOU CAN BE RR'D FOR ANY REASON AS ENCLAVE BY YOUR COMMANDER)
 
+# #Misfits Add - Intelligence Specialist Officer (Previously known as ESI)
+job-name-enclave-intel-officer = Enclave ISO
+job-description-enclave-intel-officer = The shadows of the Wasteland. It is your duty as the ISO to collect intel and infiltrate enemy cells, as well as coordinate with your superiors and troopers to assess risks, exploit enemy vulnerabilities, and neutralize threats. (WARNING YOU CAN BE RR'D FOR ANY REASON AS ENCLAVE BY YOUR COMMANDER)
+
 # #Misfits Add - EnclaveRecruit: hidden job for per-round recruitment tracking.
 job-name-enclave-recruit = Enclave Recruit
 job-description-enclave-recruit = Per-round Enclave recruit. Playtime here counts toward Enclave department timers.

@@ -15,6 +15,21 @@
     - Enclave_CommandPlasmaSet
 
 - type: entity
+  id: EnclaveISOloadoutkits
+  name: Undecided Enclave Intel Officer Loadout Kit
+  parent: BaseLoadoutKit
+  components:
+  - type: Sprite
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: pointman
+  - type: UndecidedLoadoutBackpack
+    possibleSets:
+    - Enclave_ReconRifleSet
+    - Enclave_ReconCQCSet
+    - Enclave_ReconLaserSet
+    - Enclave_ReconPlasmaSet
+
+- type: entity
   id: EnclaveSoldierloadoutkits
   name: Undecided Enclave Soldier Loadout Kit
   parent: BaseLoadoutKit
@@ -71,6 +86,46 @@
     state: marksman
   content:
   - KitEnclave_CommandPlasma
+
+- type: UndecidedLoadoutBackpackSet
+  id: Enclave_ReconRifleSet
+  name: undecided-loadout-category-misfits-enclave-recon-rifle-name
+  description: undecided-loadout-category-misfits-enclave-recon-rifle-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: rifleman
+  content:
+  - KitEnclave_ReconRifle
+
+- type: UndecidedLoadoutBackpackSet
+  id: Enclave_ReconCQCSet
+  name: undecided-loadout-category-misfits-enclave-recon-cqc-name
+  description: undecided-loadout-category-misfits-enclave-recon-cqc-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: gunner
+  content:
+  - KitEnclave_CloseQuarter
+
+- type: UndecidedLoadoutBackpackSet
+  id: Enclave_ReconLaserSet
+  name: undecided-loadout-category-misfits-enclave-recon-laser-name
+  description: undecided-loadout-category-misfits-enclave-recon-laser-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: marksman
+  content:
+  - KitEnclave_LaserRifle
+
+- type: UndecidedLoadoutBackpackSet
+  id: Enclave_ReconPlasmaSet
+  name: undecided-loadout-category-misfits-enclave-recon-plasma-name
+  description: undecided-loadout-category-misfits-enclave-recon-plasma-description
+  sprite:
+    sprite: _Nuclear14/Objects/Misc/kits.rsi
+    state: medic
+  content:
+  - KitEnclave_AuxPlasma
 
 - type: UndecidedLoadoutBackpackSet
   id: Enclave_RiflemanSet
@@ -215,6 +270,128 @@
       - id: N14SuperStimpak
       - id: N14RadAwayBloodbag
       - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_ReconRifle
+  name: ISO Long Range Kit
+  parent: KitBase
+  description: A crate containing the basic recon tools for the Intelligence Officer.
+  components:
+  - type: Sprite
+    state: rifleman
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponRifle308SniperRifle
+      - id: Magazine308Rifle
+        amount: 3
+      - id: MagazineBox308
+        ammount: 2
+      - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Binoculars
+      - id: N14Stimpak
+      - id: N14Psycho
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_CloseQuarter
+  name: ISO Close Quarters Kit
+  parent: KitBase
+  description: A crate containing the basics for the Intelligence Officer's close quarter combat.
+  components:
+  - type: Sprite
+    state: gunner
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponShotgunAuto
+      - id: N14MagazineShotgun12
+      - id: MagazineBox12gauge
+      - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Stimpak
+        amount: 2
+      - id: N14Psycho
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_LaserRifle
+  name: ISO Laser Precision Kit
+  parent: KitBase
+  description: A crate containing the tools for the Intelligence Officer to strike from a distance.
+  components:
+  - type: Sprite
+    state: marksman
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponLaserRifleWattz3000
+      - id: N14MicrofusionCell
+        amount: 3
+      - id: N14WeaponLaserPistol
+      - id: N14PowerCellSmall
+        amount: 2
+      - id: N14Binoculars
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Stimpak
+        amount: 2
+      - id: N14SuperStimpak
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_AuxPlasma
+  name: ISO Auxiliary Support Kit
+  parent: KitBase
+  description: A crate containing the basics for the Intelligence Officer's base support and dwelling.
+  components:
+  - type: Sprite
+    state: medic
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaverOfficerCoat
+      - id: ClothingBeltMilitary
+      - id: N14WeaponPlasmaDefender
+      - id: N14PlasmaCartridge
+        amount: 2
+      - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Stimpak
+      - id: N14SuperStimpak
+      - id: N14MedkitCombatFilled
     sound:
       path: /Audio/Effects/unwrap.ogg
 
