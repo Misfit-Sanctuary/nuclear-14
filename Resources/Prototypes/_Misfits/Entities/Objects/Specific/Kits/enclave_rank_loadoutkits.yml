@@ -285,18 +285,113 @@
     size: Huge
   - type: SpawnItemsOnUse
     items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponRifle308SniperRifle
+      - id: Magazine308Rifle
+        amount: 3
+      - id: MagazineBox308
+        ammount: 2
+      - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Binoculars
+      - id: N14Stimpak
+      - id: N14Psycho
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_CloseQuarter
+  name: ISO Close Quarters Kit
+  parent: KitBase
+  description: A crate containing the basics for the Intelligence Officer's close quarter combat.
+  components:
+  - type: Sprite
+    state: gunner
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponShotgunAuto
+      - id: N14MagazineShotgun12
+      - id: MagazineBox12gauge
+      - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Stimpak
+        amount: 2
+      - id: N14Psycho
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_LaserRifle
+  name: ISO Laser Precision Kit
+  parent: KitBase
+  description: A crate containing the tools for the Intelligence Officer to strike from a distance.
+  components:
+  - type: Sprite
+    state: marksman
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
+      - id: N14ClothingOuterEnclaveISOArmorLight
+      - id: N14ClothingHeadHatEnclaveHelmetHood
+      - id: M14ClothingNeckEnclavePonchoDark
+      - id: ClothingBeltMilitary
+      - id: N14WeaponLaserRifleWattz3000
+      - id: N14MicrofusionCell
+        amount: 3
+      - id: N14WeaponLaserPistol
+      - id: N14PowerCellSmall
+        amount: 2
+      - id: N14Binoculars
+      - id: MisfitsClothingEyesVaultNVGs
+      - id: SmokeGrenade
+        amount: 2
+      - id: N14Stimpak
+        amount: 2
+      - id: N14SuperStimpak
+      - id: N14CleanGauze10
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  id: KitEnclave_AuxPlasma
+  name: ISO Auxiliary Support Kit
+  parent: KitBase
+  description: A crate containing the basics for the Intelligence Officer's base support and dwelling.
+  components:
+  - type: Sprite
+    state: medic
+  - type: Item
+    size: Huge
+  - type: SpawnItemsOnUse
+    items:
       - id: N14ClothingOuterEnclaverOfficerCoat
       - id: ClothingBeltMilitary
       - id: N14WeaponPlasmaDefender
       - id: N14PlasmaCartridge
         amount: 2
       - id: RadioHandheld
+      - id: MisfitsClothingEyesVaultNVGs
       - id: SmokeGrenade
         amount: 2
       - id: N14Stimpak
       - id: N14SuperStimpak
-      - id: N14RadAwayBloodbag
-      - id: N14CleanGauze10
+      - id: N14MedkitCombatFilled
     sound:
       path: /Audio/Effects/unwrap.ogg
 
